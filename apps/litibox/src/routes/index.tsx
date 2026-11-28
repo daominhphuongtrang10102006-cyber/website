@@ -67,6 +67,18 @@ function Home() {
           <ProductGrid products={PRODUCTS.filter(p => p.bestSeller)} />
         </section>
         <section>
+          <SectionTitle title="Set Mini" sub="Dùng thử nhỏ xinh · từ 229.000đ" />
+          <ProductGrid products={PRODUCTS.filter(p => p.type === 'Mini')} />
+        </section>
+        <section>
+          <SectionTitle title="Set Quà tặng" sub="Kèm cọ 13 món & thiệp viết tay theo lời chúc của bạn" />
+          <ProductGrid products={PRODUCTS.filter(p => p.type === 'Quà tặng')} />
+        </section>
+        <section>
+          <SectionTitle title="Mua kèm" sub="Bộ cọ trang điểm 13 món · 29.000đ" />
+          <ProductGrid products={PRODUCTS.filter(p => p.type === 'Dụng cụ')} />
+        </section>
+        <section>
           <SectionTitle title="Your Color, Your Set" sub="Gợi ý dành riêng theo Personal Color của bạn" />
           <YourColor />
         </section>
