@@ -95,15 +95,15 @@ export const getMyOrder = signedInFn({ method: 'GET', description: 'Chi tiết m
 
 const NEXT: Record<string, Record<string, string>> = {
   'Chờ xác nhận': { confirm: 'Đang đóng gói', cancel: 'Đã huỷ' },
-  'Đang đóng gói': { packed: 'Đang giao', cancel: 'Đã huỷ' },
-  'Đang giao': { delivered: 'Đã giao', cancel: 'Đã huỷ' },
+  'Đang đóng gói': { cancel: 'Đã huỷ' },
+  'Đang giao': { cancel: 'Đã huỷ' },
   'Đã giao': { return: 'Đổi trả' },
 };
 
 export const updateMyOrder = signedInFn({ method: 'POST', description: 'Chuyển trạng thái đơn hàng (xác nhận, huỷ, đóng gói, giao, đổi trả)' })
   .validator(z.object({
     id: z.string(),
-    action: z.enum(['confirm', 'cancel', 'packed', 'delivered', 'return']),
+    action: z.enum(['confirm', 'cancel', 'return']),
     paymentMethod: z.enum(['Tiền mặt', 'Thanh toán ngân hàng']).optional(),
     recipientName: z.string().max(120).optional(),
     recipientPhone: z.string().max(30).optional(),

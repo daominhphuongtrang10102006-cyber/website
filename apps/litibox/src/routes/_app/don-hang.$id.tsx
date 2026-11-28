@@ -103,8 +103,8 @@ function ConfirmForm({ order }: { order: OrderView }) {
 function Actions({ order }: { order: OrderView }) {
   const act = useOrderAction(order.id);
   if (order.status === 'Chờ xác nhận') return <ConfirmForm order={order} />;
-  if (order.status === 'Đang đóng gói') return <div className="flex gap-3"><CancelButton id={order.id} /><Button disabled={act.isPending} onClick={() => act.mutate({ action: 'packed' })}>Đã hoàn tất đóng gói</Button></div>;
-  if (order.status === 'Đang giao') return <div className="flex gap-3"><CancelButton id={order.id} /><Button disabled={act.isPending} onClick={() => act.mutate({ action: 'delivered' })}>Đã giao</Button></div>;
+  if (order.status === 'Đang đóng gói') return <CancelButton id={order.id} />;
+  if (order.status === 'Đang giao') return <CancelButton id={order.id} />;
   if (order.status === 'Đã giao') return <ReturnButton id={order.id} />;
   if (order.status === 'Đổi trả') return <p className="text-sm">Lý do đổi trả: <b>{order.returnReason}</b>. Litibox sẽ liên hệ bạn trong 24h.</p>;
   return null;
