@@ -8,7 +8,7 @@ export const Route = createFileRoute('/goc-phoi-mau')({
   component: ColorCorner,
 });
 
-const STEPS = ['Dặm má hồng từ gò má kéo nhẹ lên thái dương', 'Phấn mắt: màu sáng toàn bầu mắt, màu đậm ở đuôi mắt', 'Son: tán từ lòng môi ra ngoài để tự nhiên, hoặc kẻ viền cho buổi tối'];
+const STEPS = ['Dặm má hồng từ gò má kéo nhẹ lên thái dương', 'Phấn mắt: màu sáng toàn bầu mắt, màu đậm ở đuôi mắt', 'Son: tán từ lòng môi ra ngoài để tự nhiên'];
 
 function ColorCorner() {
   return (
