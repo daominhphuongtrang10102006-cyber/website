@@ -7,7 +7,7 @@ import { Markdown } from '@project/components/markdown';
 import { askLiti } from '../lib/shop.functions';
 
 type Msg = { role: 'user' | 'ai'; text: string };
-const GREETING: Msg = { role: 'ai', text: 'Chào bạn 💕 **Liti** đây!\n\nLiti có thể giúp bạn:\n- Tìm set hợp **tông da / Personal Color**\n- Gợi ý set **đi tiệc, đi làm**\n- Chọn **set quà tặng** kèm thiệp\n\nBạn cứ hỏi Liti nhé!' };
+const GREETING: Msg = { role: 'ai', text: 'Chào bạn 💕 Liti đây!\n\nBạn thuộc **Personal Color** nào nhỉ? (Spring Warm, Autumn Warm, Summer Cool hay Winter Cool)' };
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -39,12 +39,17 @@ export function ChatWidget() {
             <div className="flex-1"><p className="font-semibold leading-tight">Liti · Tư vấn màu AI</p><p className="text-xs opacity-80">Gợi ý set hợp Personal Color của bạn</p></div>
             <button aria-label="Đóng" onClick={() => setOpen(false)} className="p-1 rounded-full hover:bg-white/20"><X className="size-5" /></button>
           </div>
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-muted/40">
             {msgs.map((m, i) => (
               <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex'}>
                 {m.role === 'user'
                   ? <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-primary text-primary-foreground px-4 py-2.5 text-[15px] leading-relaxed">{m.text}</p>
-                  : <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-muted px-4 py-3"><Markdown className="prose-sm text-[15px] leading-relaxed text-foreground prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0.5 prose-strong:text-foreground">{m.text}</Markdown></div>}
+                  : <div className="flex items-end gap-2 max-w-[92%]">
+                      <span className="shrink-0 size-7 rounded-full bg-primary/15 text-primary grid place-items-center"><Sparkles className="size-3.5" /></span>
+                      <div className="rounded-2xl rounded-bl-sm bg-background border border-border shadow-sm px-4 py-3">
+                        <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-4 prose-li:my-1 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
+                      </div>
+                    </div>}
               </div>
             ))}
             {ask.isPending && <p className="bg-muted rounded-2xl rounded-bl-sm px-3 py-2 text-sm w-fit animate-pulse">Liti đang soạn…</p>}
