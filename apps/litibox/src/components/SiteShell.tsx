@@ -33,7 +33,7 @@ const NAV = [
 function AnnouncementBar() {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI(v => (v + 1) % ANNOUNCEMENTS.length), 5000);
+    const t = setInterval(() => setI(v => (v + 1) % ANNOUNCEMENTS.length), 9000);
     return () => clearInterval(t);
   }, [i]);
   const go = (d: number) => setI(v => (v + d + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length);
@@ -41,7 +41,9 @@ function AnnouncementBar() {
     <div className="bg-primary text-primary-foreground text-xs sm:text-sm">
       <div className="container mx-auto px-2 flex items-center gap-2 py-2">
         <button aria-label="Trước" onClick={() => go(-1)} className="p-1 rounded-full hover:bg-white/20"><ChevronLeft className="size-4" /></button>
-        <p key={i} className="flex-1 min-w-0 truncate whitespace-nowrap text-center text-[10px] sm:text-xs font-medium animate-in fade-in slide-in-from-bottom-1 duration-500">{ANNOUNCEMENTS[i]}</p>
+        <div className="flex-1 min-w-0 overflow-hidden text-center">
+          <p key={i} className="announce-marquee inline-block whitespace-nowrap text-[10px] sm:text-xs font-medium">{ANNOUNCEMENTS[i]}</p>
+        </div>
         <button aria-label="Sau" onClick={() => go(1)} className="p-1 rounded-full hover:bg-white/20"><ChevronRight className="size-4" /></button>
       </div>
     </div>
