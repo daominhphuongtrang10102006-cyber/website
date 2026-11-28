@@ -3,10 +3,11 @@ import { useMutation } from '@tanstack/react-query';
 import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
+import { Markdown } from '@project/components/markdown';
 import { askLiti } from '../lib/shop.functions';
 
 type Msg = { role: 'user' | 'ai'; text: string };
-const GREETING: Msg = { role: 'ai', text: 'Chào bạn 💕 Liti đây! Bạn muốn tìm set hợp tông da, đi tiệc hay làm quà? Cứ hỏi Liti nhé.' };
+const GREETING: Msg = { role: 'ai', text: 'Chào bạn 💕 **Liti** đây!\n\nLiti có thể giúp bạn:\n- Tìm set hợp **tông da / Personal Color**\n- Gợi ý set **đi tiệc, đi làm**\n- Chọn **set quà tặng** kèm thiệp\n\nBạn cứ hỏi Liti nhé!' };
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -41,7 +42,9 @@ export function ChatWidget() {
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {msgs.map((m, i) => (
               <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex'}>
-                <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-sm' : 'bg-muted rounded-bl-sm'}`}>{m.text}</p>
+                {m.role === 'user'
+                  ? <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-primary text-primary-foreground px-4 py-2.5 text-[15px] leading-relaxed">{m.text}</p>
+                  : <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-muted px-4 py-3"><Markdown className="prose-sm text-[15px] leading-relaxed text-foreground prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0.5 prose-strong:text-foreground">{m.text}</Markdown></div>}
               </div>
             ))}
             {ask.isPending && <p className="bg-muted rounded-2xl rounded-bl-sm px-3 py-2 text-sm w-fit animate-pulse">Liti đang soạn…</p>}
