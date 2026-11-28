@@ -1,12 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { MessageCircle, RotateCcw, Send, Sparkles, X } from 'lucide-react';
+import { useRouteContext } from '@tanstack/react-router';
+import { toast } from 'sonner';
+import { CheckCircle2, Headset, Mail, MessageCircle, Phone, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
+import { Textarea } from '@project/components/ui/textarea';
 import { Markdown } from '@project/components/markdown';
-import { askLiti } from '../lib/shop.functions';
+import { askLiti, requestSeller } from '../lib/shop.functions';
 
-type Msg = { role: 'user' | 'ai'; text: string; suggestions?: string[] };
+type Msg = { role: 'user' | 'ai'; text: string; suggestions?: string[]; handoff?: boolean };
+
+const HOTLINE = '0374108645';
+const EMAIL = 'litibox123@gmail.com';
+const HANDOFF_RE = /\[\[\s*chuy[ểe]n\s*ng[ưu][ờo]i\s*b[áa]n\s*\]\]/i;
+const SELLER_MSG: Msg = {
+  role: 'ai',
+  text: 'Okie, Liti kết nối bạn với chị chủ shop liền nha 💁‍♀️ Bạn chọn cách tiện nhất bên dưới nhé!',
+  handoff: true,
+};
 
 const STARTERS = [
   '💄 Set makeup daily dưới 300 ngàn',
@@ -15,7 +27,9 @@ const STARTERS = [
   '🤔 Mình chưa biết Personal Color',
   '🌱 Mới tập makeup nên mua gì?',
   '🚚 Phí ship và freeship thế nào?',
+  '👩‍💼 Nói chuyện với người bán',
 ];
+const SELLER_CHIP = 'Nói chuyện với người bán';
 
 const GREETING: Msg = {
   role: 'ai',
@@ -31,8 +45,61 @@ function parseReply(raw: string): Msg {
   const suggestions = match
     ? match[1].split('|').map(s => s.trim().replace(/^["“]|["”]$/g, '')).filter(Boolean).slice(0, 4)
     : [];
-  const text = raw.replace(SUGGEST_RE, '').trim();
-  return { role: 'ai', text, suggestions: suggestions.length ? suggestions : undefined };
+  const handoff = HANDOFF_RE.test(raw);
+  const text = raw.replace(SUGGEST_RE, '').replace(HANDOFF_RE, '').trim();
+  return { role: 'ai', text, suggestions: suggestions.length ? suggestions : undefined, handoff };
+}
+
+function SellerCard({ history }: { history: Msg[] }) {
+  const { user } = useRouteContext({ from: '__root__' });
+  const lastQuestion = [...history].reverse().find(m => m.role === 'user')?.text ?? '';
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState(user?.name ?? '');
+  const [phone, setPhone] = useState('');
+  const [question, setQuestion] = useState(lastQuestion);
+  const submit = useMutation({
+    mutationFn: () => requestSeller({
+      data: {
+        name, phone, question,
+        messages: history.filter(m => m !== GREETING && m !== SELLER_MSG).slice(-30).map(m => ({ role: m.role, text: m.text.slice(0, 2000) })),
+      },
+    }),
+    onError: e => toast.error(e.message || 'Chưa gửi được, bạn thử lại nha!'),
+  });
+
+  const link = 'flex flex-col items-center gap-1 rounded-xl border border-border bg-background px-2 py-2.5 text-xs font-medium hover:border-primary hover:text-primary transition';
+
+  return (
+    <div className="ml-9 rounded-2xl border border-primary/30 bg-primary/5 p-3 space-y-3">
+      <p className="text-xs font-semibold text-primary flex items-center gap-1.5"><Headset className="size-3.5" /> Liên hệ người bán · 8h–22h hằng ngày</p>
+      <div className="grid grid-cols-3 gap-2">
+        <a href={`tel:${HOTLINE}`} className={link}><Phone className="size-4" />Gọi ngay</a>
+        <a href={`https://zalo.me/${HOTLINE}`} target="_blank" rel="noopener noreferrer" className={link}><MessageCircle className="size-4" />Zalo</a>
+        <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Hỏi Litibox')}&body=${encodeURIComponent(lastQuestion)}`} className={link}><Mail className="size-4" />Email</a>
+      </div>
+
+      {submit.isSuccess ? (
+        <p className="flex items-start gap-2 rounded-xl bg-background border border-border p-3 text-sm">
+          <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
+          <span>Đã gửi cho shop rồi nha! Chị chủ shop sẽ gọi lại cho bạn qua số <b>{phone}</b> sớm nhất 💕</span>
+        </p>
+      ) : !showForm ? (
+        <Button type="button" variant="outline" size="sm" className="w-full rounded-full" onClick={() => setShowForm(true)}>
+          Để lại câu hỏi, shop gọi lại cho bạn
+        </Button>
+      ) : (
+        <form onSubmit={e => { e.preventDefault(); submit.mutate(); }} className="space-y-2">
+          <Input value={name} onChange={e => setName(e.target.value)} placeholder="Tên của bạn" maxLength={100} required />
+          <Input value={phone} onChange={e => setPhone(e.target.value)} placeholder="Số điện thoại" inputMode="tel" maxLength={15} required />
+          <Textarea value={question} onChange={e => setQuestion(e.target.value)} placeholder="Bạn cần shop hỗ trợ gì?" rows={3} maxLength={1000} required className="resize-none" />
+          <Button type="submit" size="sm" className="w-full rounded-full" disabled={submit.isPending}>
+            {submit.isPending ? 'Đang gửi…' : 'Gửi cho shop'}
+          </Button>
+          <p className="text-[11px] text-muted-foreground text-center">Shop sẽ xem cả đoạn chat này để hỗ trợ bạn nhanh hơn.</p>
+        </form>
+      )}
+    </div>
+  );
 }
 
 const stripEmoji = (s: string) => s.replace(/^[^\p{L}\p{N}]+/u, '').trim();
@@ -68,10 +135,17 @@ export function ChatWidget() {
       ask.mutate(trimmed.filter(m => m !== GREETING));
       return;
     }
+    if (q === SELLER_CHIP) { connectSeller(); return; }
     const next = [...msgs, { role: 'user' as const, text: q }];
     setMsgs(next);
     setText('');
-    ask.mutate(next.filter(m => m !== GREETING));
+    ask.mutate(next.filter(m => m !== GREETING && m !== SELLER_MSG));
+  };
+
+  const connectSeller = () => {
+    if (ask.isPending) return;
+    setOpen(true);
+    setMsgs(m => (m[m.length - 1] === SELLER_MSG ? m : [...m, { role: 'user', text: SELLER_CHIP }, SELLER_MSG]));
   };
 
   const reset = () => { setMsgs([GREETING]); setText(''); };
@@ -90,6 +164,9 @@ export function ChatWidget() {
               <p className="font-semibold leading-tight">Liti · Bạn thân mê makeup</p>
               <p className="text-xs opacity-80">Thường trả lời trong vài giây</p>
             </div>
+            <button aria-label="Gặp người bán" title="Gặp người bán" onClick={connectSeller} className="flex items-center gap-1 rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-1 text-xs font-medium">
+              <Headset className="size-3.5" /><span className="hidden min-[380px]:inline">Người bán</span>
+            </button>
             {msgs.length > 1 && (
               <button aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới" onClick={reset} className="p-1.5 rounded-full hover:bg-white/20">
                 <RotateCcw className="size-4" />
@@ -110,6 +187,7 @@ export function ChatWidget() {
                           <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-4 prose-li:my-1 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
                         </div>
                       </div>
+                      {m.handoff && <SellerCard history={msgs.slice(0, i + 1)} />}
                       {i === lastIndex && !ask.isPending && m.suggestions && (
                         <div className="pl-9">
                           <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground mb-1.5">Bạn có thể hỏi</p>

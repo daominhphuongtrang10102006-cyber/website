@@ -165,3 +165,25 @@ export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu h�
     }
     throw new ZiteError('RATE_LIMITED', 'Liti đang bận, bạn thử lại sau ít phút nhé!');
   });
+
+export const requestSeller = signedInFn({ method: 'POST', description: 'Khách để lại câu hỏi để người bán liên hệ lại' })
+  .validator(z.object({
+    name: z.string().trim().min(1, { error: 'Bạn cho Liti xin tên nha' }).max(100),
+    phone: z.string().trim().regex(/^\+?[\d\s.-]{9,15}$/, { error: 'Số điện thoại chưa đúng' }),
+    question: z.string().trim().min(1, { error: 'Bạn ghi câu hỏi giúp Liti nha' }).max(1000),
+    messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(2000) })).max(30),
+  }))
+  .handler(async ({ data, context }) => {
+    const conversation = data.messages.map(m => `${m.role === 'user' ? 'Khách' : 'Liti'}: ${m.text}`).join('\n\n');
+    await zite.supportRequests.create({
+      record: {
+        question: data.question,
+        customer: context.user.id,
+        contactName: data.name,
+        contactPhone: data.phone,
+        conversation: conversation || null,
+        status: 'Mới',
+      },
+    });
+    return { ok: true };
+  });

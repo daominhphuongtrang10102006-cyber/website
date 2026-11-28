@@ -192,6 +192,30 @@ export type AiConsultationsRecordInput = {
   aiReply: string | null;
 };
 
+/** A record in the "Support Requests" table, as it is read back. */
+export type SupportRequestsRecordType = {
+  id: string;
+  /** Primary field. "Question" */
+  question?: string;
+  customer?: string | string[];
+  contactName?: string;
+  contactPhone?: string;
+  conversation?: string;
+  status?: "Mới" | "Đang xử lý" | "Đã trả lời" | string;
+  /** Read-only. "Created At". Auto-set when record was created (ISO 8601) */
+  createdAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Support Requests" table. */
+export type SupportRequestsRecordInput = {
+  question: string | null;
+  customer: string | string[] | null;
+  contactName: string | null;
+  contactPhone: string | null;
+  conversation: string | null;
+  status: "Mới" | "Đang xử lý" | "Đã trả lời" | string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -205,6 +229,7 @@ export const zite = {
   orders: createTableClient<OrdersRecordType, OrdersRecordInput>('Orders'), // "Orders"
   customerProfiles: createTableClient<CustomerProfilesRecordType, CustomerProfilesRecordInput>('CustomerProfiles'), // "Customer Profiles"
   aiConsultations: createTableClient<AiConsultationsRecordType, AiConsultationsRecordInput>('AiConsultations'), // "AI Consultations"
+  supportRequests: createTableClient<SupportRequestsRecordType, SupportRequestsRecordInput>('SupportRequests'), // "Support Requests"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
