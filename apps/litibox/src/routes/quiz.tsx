@@ -67,7 +67,7 @@ function QuizResult({ result, saved, onRetry }: { result: ReturnType<typeof scor
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="rounded-3xl bg-gradient-to-br from-muted via-background to-secondary p-8 md:p-12 text-center space-y-4">
-        <p className="text-sm font-semibold text-primary">{isWinner ? 'Personal Color của bạn là' : 'Đang xem mùa lân cận (á quân)'}</p>
+        <p className="text-sm font-semibold text-primary">{isWinner ? 'Personal Color của bạn là' : 'Đang xem mùa lân cận'}</p>
         <h1 className="font-display text-5xl font-bold">{view}</h1>
         <p className="text-muted-foreground">{info.tagline}</p>
         <div className="flex justify-center gap-2">{info.swatches.map(c => <span key={c} className="size-10 rounded-full ring-4 ring-white shadow" style={{ background: c }} />)}</div>
