@@ -124,7 +124,7 @@ function OrderPage() {
             <div className="w-16"><SetVisual product={p} /></div>
             <div className="flex-1"><p className="font-semibold">{p.name}</p><p className="text-xs text-muted-foreground">{vnd(p.price)} × {i.qty}{includesBrush(p) ? ' · Tặng cọ 13 món' : ''}</p></div>
           </div>); })}
-        <div className="p-4 text-sm text-muted-foreground">+ Thẻ hướng dẫn phối màu theo Personal Color (quà tặng)</div>
+        {order.items.some(i => { const t = getProduct(i.productId)?.type; return t && t !== 'Dụng cụ'; }) && <div className="p-4 text-sm text-muted-foreground">+ Thẻ hướng dẫn phối màu theo Personal Color (quà tặng)</div>}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         <div className="rounded-3xl border border-border bg-card p-5 space-y-2 text-sm">
@@ -136,7 +136,7 @@ function OrderPage() {
         </div>
         <div className="rounded-3xl border border-border bg-card p-5 space-y-2">
           <Row l="Tổng tiền (giá niêm yết × SL)" v={vnd(order.subtotal)} />
-          <Row l="Ưu đãi voucher gói" v={'-' + vnd(order.discount)} />
+          <Row l="Ưu đãi voucher" v={'-' + vnd(order.discount)} />
           <Row l="Phí vận chuyển" v={order.shippingFee ? vnd(order.shippingFee) : 'Miễn phí (đơn ≥ 340.000đ)'} />
           <div className="border-t border-border pt-2"><Row l="Thanh toán cuối cùng" v={vnd(order.total)} bold /></div>
         </div>
