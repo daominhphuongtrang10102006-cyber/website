@@ -88,7 +88,7 @@ export const PRODUCTS: Product[] = [
   { id: 'p12', slug: 'qua-tang-winter-cool', type: 'Quà tặng', season: 'Winter Cool', name: 'Set Quà tặng · Winter Cool', price: 509000, voucher: 35000, components: [
     c('Son', 'Carslan Son Tint Cấp Ẩm Căng Mọng 4.5g', 'G107 - Đỏ rượu vang'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '09 Hồng mun'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC02 Socola Trắng Quả Mọng')] },
   { id: 'p13', slug: 'bo-co-13-mon', type: 'Dụng cụ', name: 'Bộ cọ trang điểm 13 món', price: 29000, voucher: 0, components: [
-    c('Dụng cụ', 'Bộ cọ trang điểm cá nhân 13 món', 'Bán lẻ / mua kèm')] },
+    c('Dụng cụ', 'Bộ cọ trang điểm cá nhân 13 món', 'Mua kèm Set Mini · đã tặng sẵn trong Set Tiêu chuẩn & Quà tặng')] },
 ];
 
 export const BRUSH_ID = 'p13';

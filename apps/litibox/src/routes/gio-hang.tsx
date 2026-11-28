@@ -8,7 +8,7 @@ import { Textarea } from '@project/components/ui/textarea';
 import { Progress } from '@project/components/ui/progress';
 import { SetVisual } from '../components/Product';
 import { useCart } from '../lib/cart';
-import { BRUSH_ID, FREESHIP_THRESHOLD, getProduct, priceCart, vnd } from '../lib/products';
+import { BRUSH_ID, FREESHIP_THRESHOLD, getProduct, includesBrush, priceCart, vnd } from '../lib/products';
 import { createOrder } from '../lib/shop.functions';
 
 export const Route = createFileRoute('/gio-hang')({
@@ -20,6 +20,8 @@ function Upsell() {
   const { items, add, giftMessage, setGiftMessage } = useCart();
   const price = priceCart(items);
   const hasGift = items.some(i => getProduct(i.productId)?.type === 'Quà tặng');
+  const hasBrush = items.some(i => i.productId === BRUSH_ID);
+  const hasIncludedBrush = items.some(i => { const p = getProduct(i.productId); return !!p && includesBrush(p); });
   return (
     <div className="space-y-4">
       <div className={`rounded-2xl p-4 ${price.freeship ? 'bg-secondary text-secondary-foreground' : 'bg-muted'}`}>
@@ -30,11 +32,19 @@ function Upsell() {
         {!price.freeship && (
           <div className="mt-3 flex flex-wrap gap-2 items-center text-sm">
             <span>Gợi ý:</span>
-            <Button size="sm" variant="outline" onClick={() => add(BRUSH_ID)}><Plus className="size-3" />Thêm bộ cọ 29.000đ</Button>
+            {!hasBrush && !hasIncludedBrush && (
+              <Button size="sm" variant="outline" onClick={() => add(BRUSH_ID)}><Plus className="size-3" />Thêm bộ cọ 29.000đ (cho Set Mini)</Button>
+            )}
             <Button size="sm" variant="outline" asChild><Link to="/danh-muc" search={{ type: 'Tiêu chuẩn' }}>Gộp thêm set</Link></Button>
           </div>
         )}
       </div>
+      {hasBrush && hasIncludedBrush && (
+        <p className="rounded-2xl bg-muted p-4 text-sm flex items-start gap-2">
+          <Gift className="size-4 text-primary shrink-0 mt-0.5" />
+          <span>Set Tiêu chuẩn và Set Quà tặng đã <b>tặng kèm bộ cọ 13 món</b>. Bạn chỉ cần mua thêm cọ nếu muốn có bộ dự phòng nha.</span>
+        </p>
+      )}
       {hasGift && (
         <div className="rounded-2xl border border-primary/40 p-4 space-y-2">
           <label className="text-sm font-semibold flex items-center gap-2"><Gift className="size-4 text-primary" />Viết thông điệp của bạn</label>
@@ -76,6 +86,7 @@ function CartPage() {
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold truncate">{p.name}</p>
                   <p className="text-sm"><span className="text-primary font-semibold">{vnd(p.price - p.voucher)}</span> {p.voucher > 0 && <span className="line-through text-muted-foreground text-xs">{vnd(p.price)}</span>}</p>
+                  {includesBrush(p) && <p className="text-xs text-primary flex items-center gap-1 mt-0.5"><Gift className="size-3" />Tặng kèm bộ cọ 13 món</p>}
                   <div className="flex items-center gap-2 mt-2">
                     <div className="flex items-center border border-border rounded-full">
                       <button className="p-1.5" onClick={() => setQty(p.id, i.qty - 1)} aria-label="Giảm"><Minus className="size-3" /></button>
