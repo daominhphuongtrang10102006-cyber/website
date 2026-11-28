@@ -39,7 +39,7 @@ const HOTLINE_NOTE = `Hotline ${CONTACT.phone} · Email ${CONTACT.email} · ${CO
 export const POLICIES: Policy[] = [
   {
     slug: 'gioi-thieu',
-    label: 'Về Litibox (Giới thiệu)',
+    label: 'Về Litibox',
     title: 'Về Litibox',
     icon: 'info',
     summary: 'Chọn đúng tông màu, makeup nhẹ nhàng mỗi ngày.',
