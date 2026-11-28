@@ -134,7 +134,7 @@ function Footer() {
       <div className="container mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
         <div className="space-y-2"><Logo /><p className="font-semibold mt-3">Chăm sóc khách hàng</p>
           <a href="tel:0374108645" className="block text-muted-foreground hover:text-primary">SĐT: 0374108645</a>
-          <a href="mailto:litibox123@gmail.com" className="block text-muted-foreground hover:text-primary">Email: litibox123@gmail.com</a>
+          <p className="text-muted-foreground">Email: litibox123@gmail.com</p>
           <p className="text-muted-foreground">Giờ hoạt động: 7:00 - 22:00 hằng ngày</p></div>
         <div className="space-y-1"><p className="font-semibold mb-2">Về Litibox</p>
           {['Giới thiệu', 'Liên hệ hợp tác', 'Chính sách đổi trả', 'Bảo mật', 'Thanh toán', 'Điều khoản dịch vụ', 'Hướng dẫn mua hàng'].map(t => <a key={t} href="#" onClick={e => e.preventDefault()} className="block text-muted-foreground hover:text-primary">{t}</a>)}
