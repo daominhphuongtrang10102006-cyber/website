@@ -15,7 +15,7 @@ import { SetVisual } from '../../components/Product';
 import { StatusTimeline } from '../../components/StatusTimeline';
 import { orderQuery } from '../../lib/queries';
 import { updateMyOrder } from '../../lib/shop.functions';
-import { getProduct, includesBrush, vnd } from '../../lib/products';
+import { getProduct, includesBrush, vnd, SHIPPING_FEE } from '../../lib/products';
 import type { OrderView } from '../../lib/shop.server';
 
 export const Route = createFileRoute('/_app/don-hang/$id')({
@@ -137,7 +137,8 @@ function OrderPage() {
         <div className="rounded-3xl border border-border bg-card p-5 space-y-2">
           <Row l="Tổng tiền" v={vnd(order.subtotal)} />
           <Row l="Ưu đãi voucher" v={'-' + vnd(order.discount)} />
-          <Row l="Phí vận chuyển" v={order.shippingFee ? vnd(order.shippingFee) : 'Miễn phí (đơn ≥ 340.000đ)'} />
+          <Row l="Phí vận chuyển" v={vnd(order.shippingFee || SHIPPING_FEE)} />
+          {!order.shippingFee && <Row l="Freeship (đơn từ 340.000đ)" v={'-' + vnd(SHIPPING_FEE)} />}
           <div className="border-t border-border pt-2"><Row l="Thanh toán cuối cùng" v={vnd(order.total)} bold /></div>
         </div>
       </div>
