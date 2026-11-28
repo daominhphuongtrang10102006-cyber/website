@@ -18,7 +18,7 @@ export function ChatWidget() {
     onSuccess: r => setMsgs(m => [...m, { role: 'ai', text: r.reply }]),
     onError: e => setMsgs(m => [...m, { role: 'ai', text: e.message || 'Có lỗi xảy ra, bạn thử lại nhé!' }]),
   });
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), [msgs, ask.isPending, open]);
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs, ask.isPending, open]);
 
   const send = () => {
     const q = text.trim();
