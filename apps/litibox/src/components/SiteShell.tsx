@@ -52,10 +52,12 @@ function SearchBox({ className = '' }: { className?: string }) {
   const navigate = useNavigate();
   const [q, setQ] = useState('');
   return (
-    <form className={`relative ${className}`} onSubmit={e => { e.preventDefault(); if (q.trim()) navigate({ to: '/tim-kiem', search: { q: q.trim() } }); }}>
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+    <form className={className} onSubmit={e => { e.preventDefault(); if (q.trim()) navigate({ to: '/tim-kiem', search: { q: q.trim() } }); }}>
+      <div className="relative">
+      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm set, mùa, nhu cầu… vd: daily dưới 400k Spring Warm son bóng"
         className="w-full h-10 rounded-full border border-input bg-muted/60 pl-9 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background" />
+      </div>
     </form>
   );
 }
