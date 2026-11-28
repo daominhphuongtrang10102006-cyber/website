@@ -54,12 +54,8 @@ function YourColor() {
   );
 }
 
-const FEEDBACK = [
-  { name: 'Minh Anh', season: 'Spring Warm', text: 'Set Tiêu chuẩn Spring xinh xỉu, son trà vải lên môi tươi hẳn. Thẻ phối màu siêu tiện cho người lười như mình!' },
-  { name: 'Thu Hà', season: 'Summer Cool', text: 'Làm quiz ra Summer Cool đúng y như đi test ngoài tiệm. Má hồng Milky Foam tự nhiên cực.' },
-  { name: 'Ngọc Trâm', season: 'Winter Cool', text: 'Mua Set Quà tặng cho bạn thân, thiệp viết tay dễ thương, hộp nơ đẹp mở ra là mê luôn.' },
-  { name: 'Bảo Vy', season: 'Autumn Warm', text: 'Son latte đậu phộng đi học đi làm đều hợp. Cọ 13 món tặng kèm dùng ổn áp.' },
-];
+// Thêm feedback thật của khách vào đây: { name, season, text }
+const FEEDBACK: { name: string; season: string; text: string }[] = [];
 
 function Home() {
   return (
@@ -74,7 +70,7 @@ function Home() {
           <SectionTitle title="Your Color, Your Set" sub="Gợi ý dành riêng theo Personal Color của bạn" />
           <YourColor />
         </section>
-        <section>
+        {FEEDBACK.length > 0 && <section>
           <SectionTitle title="Góc feedback · Bestie nhà Liti" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {FEEDBACK.map(f => (
@@ -85,7 +81,7 @@ function Home() {
               </figure>
             ))}
           </div>
-        </section>
+        </section>}
         <section className="grid sm:grid-cols-3 gap-4 text-center">
           {[[Truck, 'Freeship từ 340.000đ'], [Palette, 'Thẻ phối màu mọi đơn'], [Gift, 'Cọ 13 món & thiệp viết tay']].map(([Icon, t]) => {
             const I = Icon as typeof Truck;
