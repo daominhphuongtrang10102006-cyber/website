@@ -6,5 +6,15 @@
     "description": "Set makeup theo Personal Color · Quiz 7 câu tìm tông · Tặng thẻ phối màu mọi đơn · Freeship từ 340.000đ.",
     "thumbnailUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/widgetid-default/nTq4vqxUtWJcPC4bV87K95/BAA.jpg",
     "faviconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/widgetid-default/fNB2E2Db9xSGNwtNi4KMr6/03b07ccd-4e6c-4d26-bf41-a66357d789ee.jpg"
+  },
+  "pwaSettings": {
+    "enabled": true,
+    "appIconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/source-be38105fbd70dbc231f954f67d6c6b74",
+    "icons": {
+      "icon192Url": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/icon-192.png",
+      "icon512Url": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/icon-512.png",
+      "appleTouchIconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/apple-touch-icon.png",
+      "favicon32Url": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/favicon-32.png"
+    }
   }
 }
