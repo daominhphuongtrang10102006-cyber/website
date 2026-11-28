@@ -145,10 +145,6 @@ function Footer() {
           <p className="text-muted-foreground leading-relaxed">
             Bộ set mỹ phẩm phối sẵn theo 4 mùa Personal Color (Spring Warm, Autumn Warm, Summer Cool, Winter Cool) với 3 gói Mini, Tiêu chuẩn và Quà tặng.
           </p>
-          <p className="flex items-start gap-2 rounded-xl bg-background/70 border border-primary/20 p-3 text-primary font-medium leading-snug">
-            <ShieldCheck className="size-4 shrink-0 mt-0.5" />
-            <span>100% Mỹ phẩm chính hãng – Hoàn tiền 200% nếu phát hiện hàng giả</span>
-          </p>
         </div>
 
         {/* Cột 2 — Thông tin & Chính sách */}
@@ -184,6 +180,16 @@ function Footer() {
             <li><span className="flex items-center gap-2.5 text-muted-foreground"><ShoppingBag className="size-4" />Shopee <span className="text-[11px] rounded-full bg-muted px-2 py-0.5">Coming soon</span></span></li>
             <li><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className={social}><Facebook className="size-4" />Facebook</a></li>
           </ul>
+        </div>
+      </div>
+      <div className="container mx-auto px-4 pb-8">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 rounded-2xl bg-primary/10 border border-primary/20 px-5 py-3.5 text-center">
+          <ShieldCheck className="size-5 text-primary shrink-0" />
+          <p className="text-sm sm:text-[15px] text-primary">
+            <b>Cam kết chất lượng:</b> 100% Mỹ phẩm chính hãng
+            <span className="hidden sm:inline mx-2 opacity-50">·</span><br className="sm:hidden" />
+            Hoàn tiền <b>200%</b> nếu phát hiện hàng giả
+          </p>
         </div>
       </div>
       <div className="border-t border-border">
