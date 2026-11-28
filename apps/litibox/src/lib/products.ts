@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V14 - Đỏ thẫm'), c('Má hồng', 'Jill Leen Phấn Má Hồng Đơn Sắc', '18 Plum'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S02 - Sữa mai xám nâu')] },
   { id: 'p5', slug: 'tieu-chuan-spring-warm', type: 'Tiêu chuẩn', season: 'Spring Warm', name: 'Set Tiêu chuẩn · Spring Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son Tint Tinh Chất Hai Tác Dụng 3ml+3ml', 'D08 Trà Vải Ngọt'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '03 Hồng đào'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC05 Bưởi Ngọt')] },
-  { id: 'p6', slug: 'tieu-chuan-autumn-warm', type: 'Tiêu chuẩn', season: 'Autumn Warm', name: 'Set Tiêu chuẩn · Autumn Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
+  { id: 'p6', slug: 'tieu-chuan-autumn-warm', type: 'Tiêu chuẩn', season: 'Autumn Warm', name: 'Set Tiêu chuẩn · Autumn Warm', price: 349000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V19 - Latte Đậu phộng'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '02 Hồng trà'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC01 Hạt Phỉ Cacao')] },
   { id: 'p7', slug: 'tieu-chuan-summer-cool', type: 'Tiêu chuẩn', season: 'Summer Cool', name: 'Set Tiêu chuẩn · Summer Cool', price: 359000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V13 Sữa muối'), c('Má hồng', 'Jill Leen Má hồng dạng kem', '101 (Milky Foam)'), c('Phấn mắt', 'Veecci Bảng phấn mắt 6 ô 8g', 'S01 Hồng xám bông mịn')] },

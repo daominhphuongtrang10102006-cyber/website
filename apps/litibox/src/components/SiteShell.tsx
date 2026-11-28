@@ -1,7 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft, ChevronRight, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Facebook, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+
+function TikTokIcon() {
+  return <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z" /></svg>;
+}
 import { loginWithRedirect } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
@@ -123,14 +127,20 @@ function QuizPrompt() {
 function Footer() {
   return (
     <footer className="mt-20 border-t border-border bg-secondary/40">
-      <div className="container mx-auto px-4 py-10 grid gap-8 sm:grid-cols-3 text-sm">
-        <div className="space-y-2"><Logo /><p className="text-muted-foreground">Set mỹ phẩm phối sẵn theo Personal Color — chuẩn tông, sẵn sàng cho mọi dịp.</p></div>
-        <div className="space-y-1"><p className="font-semibold mb-2">Mua sắm</p>
-          <Link to="/danh-muc" className="block text-muted-foreground hover:text-primary">Tất cả sản phẩm</Link>
-          <Link to="/quiz" className="block text-muted-foreground hover:text-primary">Quiz Personal Color</Link>
-          <Link to="/tra-cuu" className="block text-muted-foreground hover:text-primary">Tra cứu đơn hàng</Link></div>
-        <div className="space-y-1 text-muted-foreground"><p className="font-semibold mb-2 text-foreground">Chính sách</p>
-          <p>Freeship đơn từ 340.000đ</p><p>Tặng thẻ phối màu mọi đơn</p><p>Giao hàng nhanh GHN · 5 ngày</p></div>
+      <div className="container mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+        <div className="space-y-2"><Logo /><p className="font-semibold mt-3">Chăm sóc khách hàng</p>
+          <a href="tel:0374108645" className="block text-muted-foreground hover:text-primary">SĐT: 0374108645</a>
+          <a href="mailto:litibox123@gmail.com" className="block text-muted-foreground hover:text-primary">Email: litibox123@gmail.com</a>
+          <p className="text-muted-foreground">Giờ hoạt động: 7:00 - 22:00 hằng ngày</p></div>
+        <div className="space-y-1"><p className="font-semibold mb-2">Về Litibox</p>
+          {['Giới thiệu', 'Liên hệ hợp tác', 'Chính sách đổi trả', 'Bảo mật', 'Thanh toán', 'Điều khoản dịch vụ', 'Hướng dẫn mua hàng'].map(t => <a key={t} href="#" onClick={e => e.preventDefault()} className="block text-muted-foreground hover:text-primary">{t}</a>)}
+          <p className="text-primary font-medium pt-1">Cam kết chất lượng: 100% Mỹ phẩm chính hãng – Hoàn tiền 200% nếu phát hiện hàng giả</p></div>
+        <div className="space-y-2"><p className="font-semibold mb-2">Gian hàng chính thức</p>
+          <a href="https://www.tiktok.com/@litibox123" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary"><TikTokIcon />TikTok Shop</a>
+          <span className="flex items-center gap-2 text-muted-foreground"><ShoppingBag className="size-4" />Shopee <span className="text-xs rounded-full bg-muted px-2">Coming soon</span></span></div>
+        <div className="space-y-2"><p className="font-semibold mb-2">Mạng xã hội</p>
+          <a href="https://www.tiktok.com/@litibox123" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary"><TikTokIcon />TikTok</a>
+          <a href="https://www.facebook.com/share/1EMj847PfH/" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary"><Facebook className="size-4" />Facebook</a></div>
       </div>
       <p className="text-center text-xs text-muted-foreground pb-6">© {new Date().getFullYear()} Litibox</p>
     </footer>
