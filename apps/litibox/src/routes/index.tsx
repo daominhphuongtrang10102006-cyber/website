@@ -15,7 +15,7 @@ function Hero() {
         <div className="space-y-6">
           <span className="inline-flex items-center gap-2 rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary shadow-sm"><Sparkles className="size-3" />Personal Color Makeup Box</span>
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight">Makeup chuẩn tông màu — <span className="text-primary">sẵn sàng cho mọi dịp</span></h1>
-          <p className="text-muted-foreground md:text-lg">Chỉ 60 giây với 7 câu hỏi, Litibox "bắt mạch" đúng tông da và gửi bạn chiếc hộp son – má – mắt đã phối sẵn, mở ra là đẹp. Mỗi hộp kèm thẻ phối màu riêng, set Tiêu chuẩn & Quà tặng còn được tặng thêm bộ cọ 13 món.</p>
+          <p className="text-muted-foreground md:text-lg">Đúng tông – Đúng chất – Đúng là bạn. Một chiếc hộp, trọn vẹn sắc màu của riêng bạn.</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full shadow-lg"><Link to="/quiz">Khám phá Personal Color qua 7 câu</Link></Button>
             <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/danh-muc">Xem 12 set có sẵn</Link></Button>
