@@ -133,7 +133,7 @@ function Footer() {
     <footer className="mt-20 border-t border-border bg-secondary/40">
       <div className="container mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
         <div className="space-y-2"><Logo /><p className="font-semibold mt-3">Chăm sóc khách hàng</p>
-          <a href="tel:0374108645" className="block text-muted-foreground hover:text-primary">SĐT: 0374108645</a>
+          <p className="text-muted-foreground">SĐT: 0374108645</p>
           <p className="text-muted-foreground">Email: litibox123@gmail.com</p>
           <p className="text-muted-foreground">Giờ hoạt động: 7:00 - 22:00 hằng ngày</p></div>
         <div className="space-y-1"><p className="font-semibold mb-2">Về Litibox</p>
