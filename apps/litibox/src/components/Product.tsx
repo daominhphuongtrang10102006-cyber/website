@@ -3,7 +3,7 @@ import { Gift, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
 import { useCart } from '../lib/cart';
-import { SEASON_INFO, finalPrice, includesBrush, pct, vnd, type Product } from '../lib/products';
+import { SEASON_INFO, finalPrice, includesBrush, vnd, type Product } from '../lib/products';
 import { GiftIcon } from './Logo';
 
 /** Ảnh minh họa set: bảng màu theo mùa trên nền hộp quà. */
@@ -29,7 +29,7 @@ export function PriceTag({ product, large = false }: { product: Product; large?:
       <span className={`font-bold text-primary ${large ? 'text-3xl' : 'text-lg'}`}>{vnd(finalPrice(product))}</span>
       {product.voucher > 0 && <>
         <span className="text-sm text-muted-foreground line-through">{vnd(product.price)}</span>
-        <span className="text-xs font-semibold text-primary bg-muted rounded px-1.5">-{pct(product)}% · -{vnd(product.voucher)}</span>
+        <span className="text-xs font-semibold text-primary bg-muted rounded px-1.5">Giảm {vnd(product.voucher)}</span>
       </>}
     </div>
   );
