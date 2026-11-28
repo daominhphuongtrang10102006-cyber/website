@@ -42,7 +42,6 @@ export function ProductCard({ product }: { product: Product }) {
       <Link to="/san-pham/$slug" params={{ slug: product.slug }} className="relative">
         <SetVisual product={product} />
         {product.bestSeller && <span className="absolute top-2 left-2 text-[11px] font-bold bg-primary text-primary-foreground rounded-full px-2 py-0.5">Best seller</span>}
-        {includesBrush(product) && <span className="absolute top-2 right-2 text-[11px] font-semibold bg-secondary text-secondary-foreground rounded-full px-2 py-0.5 flex items-center gap-1"><Gift className="size-3" />Cọ 13 món</span>}
       </Link>
       <div className="flex-1 px-1">
         <Link to="/san-pham/$slug" params={{ slug: product.slug }} className="font-semibold leading-snug hover:text-primary">{product.name}</Link>
