@@ -135,7 +135,7 @@ function OrderPage() {
           {order.giftMessage && order.status !== 'Chờ xác nhận' && <p className="italic">Thiệp: “{order.giftMessage}”</p>}
         </div>
         <div className="rounded-3xl border border-border bg-card p-5 space-y-2">
-          <Row l="Tổng tiền (giá niêm yết × SL)" v={vnd(order.subtotal)} />
+          <Row l="Tổng tiền" v={vnd(order.subtotal)} />
           <Row l="Ưu đãi voucher" v={'-' + vnd(order.discount)} />
           <Row l="Phí vận chuyển" v={order.shippingFee ? vnd(order.shippingFee) : 'Miễn phí (đơn ≥ 340.000đ)'} />
           <div className="border-t border-border pt-2"><Row l="Thanh toán cuối cùng" v={vnd(order.total)} bold /></div>
