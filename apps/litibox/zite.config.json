@@ -1,4 +1,10 @@
 {
   "id": "exvfjmeueh",
-  "accessMode": "external"
+  "accessMode": "external",
+  "seoSettings": {
+    "title": "Litibox — Set Makeup Theo Personal Color",
+    "description": "Set makeup theo Personal Color · Quiz 7 câu tìm tông · Tặng thẻ phối màu mọi đơn · Freeship từ 340.000đ.",
+    "thumbnailUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/widgetid-default/nTq4vqxUtWJcPC4bV87K95/BAA.jpg",
+    "faviconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/widgetid-default/fNB2E2Db9xSGNwtNi4KMr6/03b07ccd-4e6c-4d26-bf41-a66357d789ee.jpg"
+  }
 }
