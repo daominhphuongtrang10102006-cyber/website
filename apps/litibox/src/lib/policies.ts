@@ -9,7 +9,8 @@ export const CONTACT = {
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'list'; items: { title?: string; text: string }[] }
-  | { type: 'steps'; items: { title: string; text: string }[] };
+  | { type: 'steps'; items: { title: string; text: string }[] }
+  | { type: 'features'; heading: string; items: { icon: 'palette' | 'truck' | 'shield'; title: string; text: string }[] };
 
 export type Policy = { slug: string; label: string; title: string; intro?: string; blocks: Block[] };
 
@@ -24,9 +25,13 @@ export const POLICIES: Policy[] = [
       { type: 'list', items: [
         { title: 'Set Mini', text: 'Bản mini / khối lượng nhỏ giúp dùng thử đúng tông trước khi nâng cấp.' },
         { title: 'Set Tiêu chuẩn', text: 'Bản full-size kèm bộ cọ trang điểm 13 món cho nhu cầu trang điểm hằng ngày.' },
-        { title: 'Set Quà tặng', text: 'Hộp quà chỉn chu kèm bộ cọ 13 món và thiệp viết thư tay theo yêu cầu (có ô "Viết thông điệp của bạn").' },
+        { title: 'Set Quà tặng', text: 'Hộp quà chỉn chu kèm bộ cọ 13 món và thiệp viết thư tay theo yêu cầu.' },
       ] },
-      { type: 'p', text: 'Giá trị đồng hành cùng khách hàng: tặng thẻ hướng dẫn phối màu theo Personal Color cho mọi đơn hàng; freeship cho đơn từ 340.000đ trở lên (bao ship toàn bộ Set Tiêu chuẩn và Set Quà tặng); cam kết 100% mỹ phẩm chính hãng, hoàn tiền 200% nếu phát hiện hàng giả.' },
+      { type: 'features', heading: 'Giá trị đồng hành cùng khách hàng', items: [
+        { icon: 'palette', title: 'Thẻ phối màu miễn phí', text: 'Tặng thẻ hướng dẫn phối màu theo Personal Color cho mọi đơn hàng.' },
+        { icon: 'truck', title: 'Freeship từ 340.000đ', text: 'Bao ship toàn bộ Set Tiêu chuẩn và Set Quà tặng.' },
+        { icon: 'shield', title: '100% chính hãng', text: 'Hoàn tiền 200% nếu phát hiện hàng giả.' },
+      ] },
     ],
   },
   {

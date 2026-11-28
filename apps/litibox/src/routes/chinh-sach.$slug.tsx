@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, Palette, Phone, ShieldCheck, Truck } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 import { CONTACT, getPolicy, POLICIES, type Block } from '../lib/policies';
 
@@ -21,6 +21,26 @@ export const Route = createFileRoute('/chinh-sach/$slug')({
 
 function BlockView({ block }: { block: Block }) {
   if (block.type === 'p') return <p className="leading-relaxed text-foreground/90">{block.text}</p>;
+  if (block.type === 'features') {
+    const icons = { palette: Palette, truck: Truck, shield: ShieldCheck };
+    return (
+      <section className="rounded-3xl bg-gradient-to-br from-primary/10 via-secondary/40 to-background border border-primary/15 p-5 sm:p-7">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-center mb-5">{block.heading}</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {block.items.map(it => {
+            const Icon = icons[it.icon];
+            return (
+              <div key={it.title} className="rounded-2xl bg-background/90 border border-border p-5 text-center shadow-sm">
+                <span className="mx-auto mb-3 size-12 rounded-full bg-primary/10 text-primary grid place-items-center"><Icon className="size-6" /></span>
+                <p className="font-semibold">{it.title}</p>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{it.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
   if (block.type === 'steps') {
     return (
       <ol className="space-y-4">
