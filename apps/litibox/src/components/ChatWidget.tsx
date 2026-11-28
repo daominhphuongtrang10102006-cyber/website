@@ -71,7 +71,7 @@ function SellerCard({ history }: { history: Msg[] }) {
 
   return (
     <div className="ml-9 rounded-2xl border border-primary/30 bg-primary/5 p-3 space-y-3">
-      <p className="text-xs font-semibold text-primary flex items-center gap-1.5"><Headset className="size-3.5" /> Liên hệ người bán · 8h–22h hằng ngày</p>
+      <p className="text-xs font-semibold text-primary flex items-center gap-1.5"><Headset className="size-3.5" /> Liên hệ người bán · 7:00–22:00 hằng ngày</p>
       <div className="grid grid-cols-3 gap-2">
         <a href={`tel:${HOTLINE}`} className={link}><Phone className="size-4" />Gọi ngay</a>
         <a href={`https://zalo.me/${HOTLINE}`} target="_blank" rel="noopener noreferrer" className={link}><MessageCircle className="size-4" />Zalo</a>

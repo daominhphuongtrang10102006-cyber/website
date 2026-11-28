@@ -2,7 +2,8 @@ import { ChatWidget } from './ChatWidget';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft, ChevronRight, Facebook, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Facebook, Mail, Menu, Phone, Search, ShieldCheck, ShoppingBag, Truck, User, X } from 'lucide-react';
+import { CONTACT, POLICIES } from '../lib/policies';
 
 function TikTokIcon() {
   return <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z" /></svg>;
@@ -129,25 +130,71 @@ function QuizPrompt() {
   );
 }
 
+function FooterHeading({ children }: { children: ReactNode }) {
+  return <p className="font-semibold text-foreground mb-3 uppercase tracking-wide text-xs">{children}</p>;
+}
+
 function Footer() {
+  const social = 'flex items-center gap-2.5 text-muted-foreground hover:text-primary transition';
   return (
     <footer className="mt-20 border-t border-border bg-secondary/40">
-      <div className="container mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-        <div className="space-y-2"><Logo /><p className="font-semibold mt-3">Chăm sóc khách hàng</p>
-          <p className="text-muted-foreground">SĐT: 0374108645</p>
-          <p className="text-muted-foreground">Email: litibox123@gmail.com</p>
-          <p className="text-muted-foreground">Giờ hoạt động: 7:00 - 22:00 hằng ngày</p></div>
-        <div className="space-y-1"><p className="font-semibold mb-2">Về Litibox</p>
-          {['Giới thiệu', 'Liên hệ hợp tác', 'Chính sách đổi trả', 'Bảo mật', 'Thanh toán', 'Điều khoản dịch vụ', 'Hướng dẫn mua hàng'].map(t => <a key={t} href="#" onClick={e => e.preventDefault()} className="block text-muted-foreground hover:text-primary">{t}</a>)}
-          <p className="text-primary font-medium pt-1">Cam kết chất lượng: 100% Mỹ phẩm chính hãng – Hoàn tiền 200% nếu phát hiện hàng giả</p></div>
-        <div className="space-y-2"><p className="font-semibold mb-2">Gian hàng chính thức</p>
-          <a href="https://www.tiktok.com/@litibox123" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary"><TikTokIcon />TikTok Shop</a>
-          <span className="flex items-center gap-2 text-muted-foreground"><ShoppingBag className="size-4" />Shopee <span className="text-xs rounded-full bg-muted px-2">Coming soon</span></span></div>
-        <div className="space-y-2"><p className="font-semibold mb-2">Mạng xã hội</p>
-          <a href="https://www.tiktok.com/@litibox123" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary"><TikTokIcon />TikTok</a>
-          <a href="https://www.facebook.com/share/1EMj847PfH/" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary"><Facebook className="size-4" />Facebook</a></div>
+      <div className="container mx-auto px-4 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr,1fr,1.1fr,1fr] text-sm">
+        {/* Cột 1 — Litibox */}
+        <div className="space-y-3">
+          <Logo />
+          <p className="text-muted-foreground leading-relaxed">
+            Bộ set mỹ phẩm phối sẵn theo 4 mùa Personal Color (Spring Warm, Autumn Warm, Summer Cool, Winter Cool) với 3 gói Mini, Tiêu chuẩn và Quà tặng.
+          </p>
+          <p className="flex items-start gap-2 rounded-xl bg-background/70 border border-primary/20 p-3 text-primary font-medium leading-snug">
+            <ShieldCheck className="size-4 shrink-0 mt-0.5" />
+            <span>100% Mỹ phẩm chính hãng – Hoàn tiền 200% nếu phát hiện hàng giả</span>
+          </p>
+        </div>
+
+        {/* Cột 2 — Thông tin & Chính sách */}
+        <div>
+          <FooterHeading>Thông tin & Chính sách</FooterHeading>
+          <ul className="space-y-2">
+            {POLICIES.map(p => (
+              <li key={p.slug}>
+                <Link to="/chinh-sach/$slug" params={{ slug: p.slug }} className="text-muted-foreground hover:text-primary transition">{p.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Cột 3 — Hỗ trợ & Giao hàng */}
+        <div>
+          <FooterHeading>Hỗ trợ & Giao hàng</FooterHeading>
+          <ul className="space-y-2.5 text-muted-foreground">
+            <li><a href={`tel:${CONTACT.phone}`} className="flex items-center gap-2.5 hover:text-primary"><Phone className="size-4 shrink-0" />Hotline: <b className="text-foreground">{CONTACT.phone}</b></a></li>
+            <li><a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2.5 hover:text-primary break-all"><Mail className="size-4 shrink-0" />{CONTACT.email}</a></li>
+            <li className="flex items-center gap-2.5"><Clock className="size-4 shrink-0" />{CONTACT.hours}</li>
+            <li className="flex items-start gap-2.5"><Truck className="size-4 shrink-0 mt-0.5" />
+              <span>Giao hàng nhanh – GHN, dự kiến giao sau 5 ngày kể từ ngày đặt. <b className="text-foreground">Freeship từ 340.000đ.</b></span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Cột 4 — Gian hàng & Kết nối */}
+        <div>
+          <FooterHeading>Gian hàng & Kết nối</FooterHeading>
+          <ul className="space-y-2.5">
+            <li><a href={CONTACT.tiktok} target="_blank" rel="noreferrer" className={social}><TikTokIcon />TikTok Shop & TikTok</a></li>
+            <li><span className="flex items-center gap-2.5 text-muted-foreground"><ShoppingBag className="size-4" />Shopee <span className="text-[11px] rounded-full bg-muted px-2 py-0.5">Coming soon</span></span></li>
+            <li><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className={social}><Facebook className="size-4" />Facebook</a></li>
+          </ul>
+        </div>
       </div>
-      <p className="text-center text-xs text-muted-foreground pb-6">© {new Date().getFullYear()} Litibox</p>
+      <div className="border-t border-border">
+        <div className="container mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground text-center">
+          <span>© 2026 · Litibox — Set Makeup Theo Personal Color</span>
+          <span className="hidden sm:inline">·</span>
+          <Link to="/chinh-sach/$slug" params={{ slug: 'bao-mat' }} className="hover:text-primary">Chính sách bảo mật</Link>
+          <span>·</span>
+          <Link to="/chinh-sach/$slug" params={{ slug: 'dieu-khoan' }} className="hover:text-primary">Điều khoản dịch vụ</Link>
+        </div>
+      </div>
     </footer>
   );
 }
