@@ -1,3 +1,410 @@
 {
-  "tables": []
+  "tables": [
+    {
+      "id": "t5x9aTkzkKq",
+      "sdkName": "customerProfiles",
+      "name": "Customer Profiles",
+      "primaryFieldId": "fwqAVH9xg9d",
+      "fields": [
+        {
+          "id": "fwqAVH9xg9d",
+          "sdkName": "fullName",
+          "definition": {
+            "name": "Full Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcCa7DnyrXm",
+          "sdkName": "user",
+          "definition": {
+            "name": "User",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": true
+            }
+          }
+        },
+        {
+          "id": "fgw9yA5QNK4",
+          "sdkName": "birthDate",
+          "definition": {
+            "name": "Birth Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fiRubKVvQew",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiUvJHnHWKn",
+          "sdkName": "address",
+          "definition": {
+            "name": "Address",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiRxmA5es2i",
+          "sdkName": "personalColor",
+          "definition": {
+            "name": "Personal Color",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftbF6N3GNYK",
+          "sdkName": "bestColors",
+          "definition": {
+            "name": "Best Colors",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnh7jKhWecx",
+          "sdkName": "avoidColors",
+          "definition": {
+            "name": "Avoid Colors",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fxaUbFz4Wa9",
+          "sdkName": "quizPrompted",
+          "definition": {
+            "name": "Quiz Prompted",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fb5v1LvKo2m",
+          "sdkName": "quizScores",
+          "definition": {
+            "name": "Quiz Scores",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2FxLyxGqM3",
+          "sdkName": "paymentMethod",
+          "definition": {
+            "name": "Payment Method",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9HvamrpWPe",
+          "sdkName": "bankName",
+          "definition": {
+            "name": "Bank Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fidUDKm71Ks",
+          "sdkName": "bankAccount",
+          "definition": {
+            "name": "Bank Account",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tt4x5N892x7",
+      "sdkName": "orders",
+      "name": "Orders",
+      "primaryFieldId": "ft88v1XyXjT",
+      "fields": [
+        {
+          "id": "ft88v1XyXjT",
+          "sdkName": "orderCode",
+          "definition": {
+            "name": "Order Code",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fk1xm6gRnjy",
+          "sdkName": "customer",
+          "definition": {
+            "name": "Customer",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fiftJS1eCrt",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "ivbs",
+                  "label": "Chờ xác nhận",
+                  "color": "purple"
+                },
+                {
+                  "value": "ocYa",
+                  "label": "Đang đóng gói",
+                  "color": "orange"
+                },
+                {
+                  "value": "hbYX",
+                  "label": "Đang giao",
+                  "color": "blue"
+                },
+                {
+                  "value": "fEmZ",
+                  "label": "Đã giao",
+                  "color": "gray"
+                },
+                {
+                  "value": "ufs3",
+                  "label": "Đổi trả",
+                  "color": "red"
+                },
+                {
+                  "value": "tp3q",
+                  "label": "Đã huỷ",
+                  "color": "yellow"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fkJeecHbNkg",
+          "sdkName": "items",
+          "definition": {
+            "name": "Items",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpE2wG6vRR4",
+          "sdkName": "subtotal",
+          "definition": {
+            "name": "Subtotal",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0,
+              "currencySymbol": "đ"
+            }
+          }
+        },
+        {
+          "id": "fo5wNzPnXWd",
+          "sdkName": "discount",
+          "definition": {
+            "name": "Discount",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0,
+              "currencySymbol": "đ"
+            }
+          }
+        },
+        {
+          "id": "f4HiTJuq56H",
+          "sdkName": "shippingFee",
+          "definition": {
+            "name": "Shipping Fee",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0,
+              "currencySymbol": "đ"
+            }
+          }
+        },
+        {
+          "id": "ffqZ4TbWkm4",
+          "sdkName": "total",
+          "definition": {
+            "name": "Total",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0,
+              "currencySymbol": "đ"
+            }
+          }
+        },
+        {
+          "id": "fczPKgqw9xd",
+          "sdkName": "paymentMethod",
+          "definition": {
+            "name": "Payment Method",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f97AgQPEP4q",
+          "sdkName": "shippingCarrier",
+          "definition": {
+            "name": "Shipping Carrier",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwtehP1wCcf",
+          "sdkName": "estimatedDelivery",
+          "definition": {
+            "name": "Estimated Delivery",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fgV2denZhrP",
+          "sdkName": "recipientName",
+          "definition": {
+            "name": "Recipient Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7Pn5M8MyfX",
+          "sdkName": "recipientPhone",
+          "definition": {
+            "name": "Recipient Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1KmQKovoaQ",
+          "sdkName": "recipientAddress",
+          "definition": {
+            "name": "Recipient Address",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fihstu893Hz",
+          "sdkName": "giftMessage",
+          "definition": {
+            "name": "Gift Message",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhbBReA9jyK",
+          "sdkName": "returnReason",
+          "definition": {
+            "name": "Return Reason",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgdtV8Xsu7p",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfmkYeuPkwv",
+      "sdkName": "aiConsultations",
+      "name": "AI Consultations",
+      "primaryFieldId": "f1L4sJJaJ7A",
+      "fields": [
+        {
+          "id": "f1L4sJJaJ7A",
+          "sdkName": "query",
+          "definition": {
+            "name": "Query",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhSiDjqit49",
+          "sdkName": "customer",
+          "definition": {
+            "name": "Customer",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fvQHBcMZabV",
+          "sdkName": "resultSummary",
+          "definition": {
+            "name": "Result Summary",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1hk93yb18F",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    }
+  ]
 }
