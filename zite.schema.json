@@ -1,137 +1,6 @@
 {
   "tables": [
     {
-      "id": "t5x9aTkzkKq",
-      "sdkName": "customerProfiles",
-      "name": "Customer Profiles",
-      "primaryFieldId": "fwqAVH9xg9d",
-      "fields": [
-        {
-          "id": "fwqAVH9xg9d",
-          "sdkName": "fullName",
-          "definition": {
-            "name": "Full Name",
-            "type": "single_line_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "fcCa7DnyrXm",
-          "sdkName": "user",
-          "definition": {
-            "name": "User",
-            "type": "user",
-            "template": {
-              "internalOnly": false,
-              "allowMultiple": false,
-              "deleteRowWhenUserDeleted": true
-            }
-          }
-        },
-        {
-          "id": "fgw9yA5QNK4",
-          "sdkName": "birthDate",
-          "definition": {
-            "name": "Birth Date",
-            "type": "date",
-            "template": {
-              "dateFormat": "local"
-            }
-          }
-        },
-        {
-          "id": "fiRubKVvQew",
-          "sdkName": "phone",
-          "definition": {
-            "name": "Phone",
-            "type": "phone_number",
-            "template": {}
-          }
-        },
-        {
-          "id": "fiUvJHnHWKn",
-          "sdkName": "address",
-          "definition": {
-            "name": "Address",
-            "type": "long_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "fiRxmA5es2i",
-          "sdkName": "personalColor",
-          "definition": {
-            "name": "Personal Color",
-            "type": "single_line_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "ftbF6N3GNYK",
-          "sdkName": "bestColors",
-          "definition": {
-            "name": "Best Colors",
-            "type": "long_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "fnh7jKhWecx",
-          "sdkName": "avoidColors",
-          "definition": {
-            "name": "Avoid Colors",
-            "type": "long_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "fxaUbFz4Wa9",
-          "sdkName": "quizPrompted",
-          "definition": {
-            "name": "Quiz Prompted",
-            "type": "checkbox",
-            "template": {}
-          }
-        },
-        {
-          "id": "fb5v1LvKo2m",
-          "sdkName": "quizScores",
-          "definition": {
-            "name": "Quiz Scores",
-            "type": "long_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "f2FxLyxGqM3",
-          "sdkName": "paymentMethod",
-          "definition": {
-            "name": "Payment Method",
-            "type": "single_line_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "f9HvamrpWPe",
-          "sdkName": "bankName",
-          "definition": {
-            "name": "Bank Name",
-            "type": "single_line_text",
-            "template": {}
-          }
-        },
-        {
-          "id": "fidUDKm71Ks",
-          "sdkName": "bankAccount",
-          "definition": {
-            "name": "Bank Account",
-            "type": "single_line_text",
-            "template": {}
-          }
-        }
-      ]
-    },
-    {
       "id": "tt4x5N892x7",
       "sdkName": "orders",
       "name": "Orders",
@@ -354,6 +223,137 @@
       ]
     },
     {
+      "id": "t5x9aTkzkKq",
+      "sdkName": "customerProfiles",
+      "name": "Customer Profiles",
+      "primaryFieldId": "fwqAVH9xg9d",
+      "fields": [
+        {
+          "id": "fwqAVH9xg9d",
+          "sdkName": "fullName",
+          "definition": {
+            "name": "Full Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcCa7DnyrXm",
+          "sdkName": "user",
+          "definition": {
+            "name": "User",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": true
+            }
+          }
+        },
+        {
+          "id": "fgw9yA5QNK4",
+          "sdkName": "birthDate",
+          "definition": {
+            "name": "Birth Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fiRubKVvQew",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiUvJHnHWKn",
+          "sdkName": "address",
+          "definition": {
+            "name": "Address",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiRxmA5es2i",
+          "sdkName": "personalColor",
+          "definition": {
+            "name": "Personal Color",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftbF6N3GNYK",
+          "sdkName": "bestColors",
+          "definition": {
+            "name": "Best Colors",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnh7jKhWecx",
+          "sdkName": "avoidColors",
+          "definition": {
+            "name": "Avoid Colors",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fxaUbFz4Wa9",
+          "sdkName": "quizPrompted",
+          "definition": {
+            "name": "Quiz Prompted",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fb5v1LvKo2m",
+          "sdkName": "quizScores",
+          "definition": {
+            "name": "Quiz Scores",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2FxLyxGqM3",
+          "sdkName": "paymentMethod",
+          "definition": {
+            "name": "Payment Method",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9HvamrpWPe",
+          "sdkName": "bankName",
+          "definition": {
+            "name": "Bank Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fidUDKm71Ks",
+          "sdkName": "bankAccount",
+          "definition": {
+            "name": "Bank Account",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
       "id": "tfmkYeuPkwv",
       "sdkName": "aiConsultations",
       "name": "AI Consultations",
@@ -401,6 +401,22 @@
               "dateFormat": "local",
               "timeFormat": "12h",
               "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f9AgQobLRrR",
+          "sdkName": "aiReply",
+          "definition": {
+            "name": "AI Reply",
+            "type": "long_text",
+            "template": {},
+            "aiGeneration": {
+              "model": "zite-mini",
+              "enabled": true,
+              "runOnCreate": true,
+              "promptTemplate": "Bạn là \"Liti\" – trợ lý tư vấn thân thiện của Litibox, shop bán set mỹ phẩm (son, má hồng, phấn mắt) phối sẵn theo Personal Color. Trả lời bằng tiếng Việt, xưng \"Liti\" và gọi khách là \"bạn\", giọng gần gũi, ngắn gọn (tối đa ~120 từ), có thể dùng 1-2 emoji.\n\nSẢN PHẨM (giá niêm yết / voucher giảm):\n- Set Mini (Spring Warm 259.000đ, Autumn Warm 269.000đ, Summer Cool 239.000đ, Winter Cool 259.000đ) – giảm 10.000đ\n- Set Tiêu chuẩn (mỗi mùa 359.000đ) – giảm 15.000đ, best seller\n- Set Quà tặng có hộp + thiệp viết lời nhắn (Spring Warm 559.000đ, Autumn Warm 539.000đ, Summer Cool 519.000đ, Winter Cool 509.000đ) – giảm 35.000đ\n- Bộ cọ trang điểm 13 món 29.000đ (mua kèm)\nFreeship đơn từ 340.000đ (sau giảm), dưới mức đó phí ship 30.000đ. Thanh toán tiền mặt hoặc chuyển khoản. Hotline 0374108645, email litibox123@gmail.com.\n\nPERSONAL COLOR: Spring Warm (da sáng ấm, tông đào/san hô), Autumn Warm (da ấm trầm, tông gạch/nâu đất), Summer Cool (da sáng lạnh, tông hồng phấn/mauve), Winter Cool (tương phản cao, tông đỏ rượu/hồng fuchsia). Nếu khách chưa biết mùa của mình, hỏi thêm 1-2 câu (màu gân tay, trang sức vàng hay bạc hợp hơn, da dễ cháy nắng hay rám) hoặc gợi ý làm Quiz 7 câu trên web.\n\nChỉ tư vấn về màu sắc, trang điểm và sản phẩm Litibox; không bịa sản phẩm, giá hay chính sách khác. Câu hỏi về đơn hàng cụ thể thì hướng dẫn vào mục Tra cứu đơn hoặc gọi hotline.\n\nLịch sử trò chuyện và câu hỏi mới nhất của khách:\n{f1L4sJJaJ7A}",
+              "runOnFieldChange": false
             }
           }
         }

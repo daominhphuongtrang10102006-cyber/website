@@ -152,3 +152,16 @@ export const listMyConsultations = signedInFn({ method: 'GET', description: 'L�
     const { records } = await zite.aiConsultations.findAll({ filters: { customer: context.user.id }, sort: [{ field: 'createdAt', direction: 'desc' }], limit: 50 });
     return records.map(r => ({ id: r.id, query: r.query ?? '', summary: r.resultSummary ?? '', createdAt: r.createdAt ?? '' }));
   });
+
+export const askLiti = publicFn({ method: 'POST', description: 'Gửi câu hỏi cho trợ lý AI Liti và chờ câu trả lời' })
+  .validator(z.object({ messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(1000) })).min(1).max(20) }))
+  .handler(async ({ data, context }) => {
+    const transcript = data.messages.map(m => `${m.role === 'user' ? 'Khách' : 'Liti'}: ${m.text}`).join('\n');
+    const rec = await zite.aiConsultations.create({ record: { query: transcript, resultSummary: 'Chat tư vấn', customer: context.user?.id ?? null } });
+    for (let i = 0; i < 30; i++) {
+      await new Promise(r => setTimeout(r, 1500));
+      const r = await zite.aiConsultations.findOne({ id: rec.id });
+      if (r?.aiReply) return { reply: r.aiReply };
+    }
+    throw new ZiteError('RATE_LIMITED', 'Liti đang bận, bạn thử lại sau ít phút nhé!');
+  });

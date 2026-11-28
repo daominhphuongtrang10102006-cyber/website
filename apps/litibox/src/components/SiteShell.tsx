@@ -1,3 +1,4 @@
+import { ChatWidget } from './ChatWidget';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -159,6 +160,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <Footer />
       <QuizPrompt />
+      <ChatWidget />
     </div>
   );
 }

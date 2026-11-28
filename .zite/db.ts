@@ -86,43 +86,6 @@ export type ZiteAttachmentInput =
   | { url: string; filename?: string }
   | ZiteAttachment;
 
-/** A record in the "Customer Profiles" table, as it is read back. */
-export type CustomerProfilesRecordType = {
-  id: string;
-  /** Primary field. "Full Name" */
-  fullName?: string;
-  user?: string | string[];
-  /** "Birth Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
-  birthDate?: string;
-  phone?: string;
-  address?: string;
-  personalColor?: string;
-  bestColors?: string;
-  avoidColors?: string;
-  quizPrompted?: boolean;
-  quizScores?: string;
-  paymentMethod?: string;
-  bankName?: string;
-  bankAccount?: string;
-};
-
-/** What you may write when creating or updating a record in the "Customer Profiles" table. */
-export type CustomerProfilesRecordInput = {
-  fullName: string | null;
-  user: string | string[] | null;
-  birthDate: string | Date | null;
-  phone: string | null;
-  address: string | null;
-  personalColor: string | null;
-  bestColors: string | null;
-  avoidColors: string | null;
-  quizPrompted: string | boolean | null;
-  quizScores: string | null;
-  paymentMethod: string | null;
-  bankName: string | null;
-  bankAccount: string | null;
-};
-
 /** A record in the "Orders" table, as it is read back. */
 export type OrdersRecordType = {
   id: string;
@@ -172,6 +135,43 @@ export type OrdersRecordInput = {
   returnReason: string | null;
 };
 
+/** A record in the "Customer Profiles" table, as it is read back. */
+export type CustomerProfilesRecordType = {
+  id: string;
+  /** Primary field. "Full Name" */
+  fullName?: string;
+  user?: string | string[];
+  /** "Birth Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  birthDate?: string;
+  phone?: string;
+  address?: string;
+  personalColor?: string;
+  bestColors?: string;
+  avoidColors?: string;
+  quizPrompted?: boolean;
+  quizScores?: string;
+  paymentMethod?: string;
+  bankName?: string;
+  bankAccount?: string;
+};
+
+/** What you may write when creating or updating a record in the "Customer Profiles" table. */
+export type CustomerProfilesRecordInput = {
+  fullName: string | null;
+  user: string | string[] | null;
+  birthDate: string | Date | null;
+  phone: string | null;
+  address: string | null;
+  personalColor: string | null;
+  bestColors: string | null;
+  avoidColors: string | null;
+  quizPrompted: string | boolean | null;
+  quizScores: string | null;
+  paymentMethod: string | null;
+  bankName: string | null;
+  bankAccount: string | null;
+};
+
 /** A record in the "AI Consultations" table, as it is read back. */
 export type AiConsultationsRecordType = {
   id: string;
@@ -181,6 +181,7 @@ export type AiConsultationsRecordType = {
   resultSummary?: string;
   /** Read-only. "Created At". Auto-set when record was created (ISO 8601) */
   createdAt?: string;
+  aiReply?: string;
 };
 
 /** What you may write when creating or updating a record in the "AI Consultations" table. */
@@ -188,6 +189,7 @@ export type AiConsultationsRecordInput = {
   query: string | null;
   customer: string | string[] | null;
   resultSummary: string | null;
+  aiReply: string | null;
 };
 
 export interface ZiteAuthUser {
@@ -200,8 +202,8 @@ export interface ZiteAuthUser {
 }
 
 export const zite = {
-  customerProfiles: createTableClient<CustomerProfilesRecordType, CustomerProfilesRecordInput>('CustomerProfiles'), // "Customer Profiles"
   orders: createTableClient<OrdersRecordType, OrdersRecordInput>('Orders'), // "Orders"
+  customerProfiles: createTableClient<CustomerProfilesRecordType, CustomerProfilesRecordInput>('CustomerProfiles'), // "Customer Profiles"
   aiConsultations: createTableClient<AiConsultationsRecordType, AiConsultationsRecordInput>('AiConsultations'), // "AI Consultations"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
