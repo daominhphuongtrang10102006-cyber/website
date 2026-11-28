@@ -1,62 +1,150 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { MessageCircle, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Markdown } from '@project/components/markdown';
 import { askLiti } from '../lib/shop.functions';
 
-type Msg = { role: 'user' | 'ai'; text: string };
-const GREETING: Msg = { role: 'ai', text: 'Chào bạn 💕 Liti đây!\n\nBạn thuộc **Personal Color** nào nhỉ? (Spring Warm, Autumn Warm, Summer Cool hay Winter Cool)' };
+type Msg = { role: 'user' | 'ai'; text: string; suggestions?: string[] };
+
+const STARTERS = [
+  '💄 Set makeup daily dưới 300 ngàn',
+  '💼 Set đi học, đi làm dưới 350 ngàn',
+  '🎁 Quà tặng bạn gái dưới 500 ngàn',
+  '🤔 Mình chưa biết Personal Color',
+  '🌱 Mới tập makeup nên mua gì?',
+  '🚚 Phí ship và freeship thế nào?',
+];
+
+const GREETING: Msg = {
+  role: 'ai',
+  text: 'Hii bạn 💕 Liti đây!\n\nBạn đang tìm set makeup cho mình hay muốn mua làm quà nè? Bấm thử một gợi ý bên dưới, hoặc cứ nhắn Liti thoải mái nha!',
+  suggestions: STARTERS,
+};
+
+// The AI ends each reply with a line like: [[Gợi ý: a | b | c]]
+const SUGGEST_RE = /\[\[\s*g[ợơo]i\s*[ýy]\s*:([^\]]*)\]\]/i;
+
+function parseReply(raw: string): Msg {
+  const match = raw.match(SUGGEST_RE);
+  const suggestions = match
+    ? match[1].split('|').map(s => s.trim().replace(/^["“]|["”]$/g, '')).filter(Boolean).slice(0, 4)
+    : [];
+  const text = raw.replace(SUGGEST_RE, '').trim();
+  return { role: 'ai', text, suggestions: suggestions.length ? suggestions : undefined };
+}
+
+const stripEmoji = (s: string) => s.replace(/^[^\p{L}\p{N}]+/u, '').trim();
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
   const [text, setText] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
+
   const ask = useMutation({
-    mutationFn: (history: Msg[]) => askLiti({ data: { messages: history.slice(-12) } }),
-    onSuccess: r => setMsgs(m => [...m, { role: 'ai', text: r.reply }]),
-    onError: e => setMsgs(m => [...m, { role: 'ai', text: e.message || 'Có lỗi xảy ra, bạn thử lại nhé!' }]),
+    mutationFn: (history: Msg[]) =>
+      askLiti({ data: { messages: history.slice(-12).map(m => ({ role: m.role, text: m.text.slice(0, 1000) })) } }),
+    onSuccess: r => setMsgs(m => [...m, parseReply(r.reply)]),
+    onError: e => setMsgs(m => [...m, {
+      role: 'ai',
+      text: e.message || 'Ui, Liti bị lag xíu 😅 Bạn thử nhắn lại giúp Liti nha!',
+      suggestions: ['Thử lại nhé'],
+    }]),
   });
+
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs, ask.isPending, open]);
 
-  const send = () => {
-    const q = text.trim();
+  const send = (raw: string) => {
+    const q = stripEmoji(raw);
     if (!q || ask.isPending) return;
+    // "Thử lại" resends the last question the customer asked
+    if (q === 'Thử lại nhé') {
+      const lastUser = [...msgs].reverse().find(m => m.role === 'user');
+      if (!lastUser) return;
+      const trimmed = msgs.slice(0, msgs.lastIndexOf(lastUser) + 1);
+      setMsgs(trimmed);
+      ask.mutate(trimmed.filter(m => m !== GREETING));
+      return;
+    }
     const next = [...msgs, { role: 'user' as const, text: q }];
     setMsgs(next);
     setText('');
     ask.mutate(next.filter(m => m !== GREETING));
   };
 
+  const reset = () => { setMsgs([GREETING]); setText(''); };
+  const lastIndex = msgs.length - 1;
+
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="w-[calc(100vw-2rem)] sm:w-96 h-[70vh] max-h-[560px] rounded-3xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4">
+        <div className="w-[calc(100vw-2rem)] sm:w-96 h-[75vh] max-h-[600px] rounded-3xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4">
           <div className="bg-primary text-primary-foreground px-4 py-3 flex items-center gap-2">
-            <Sparkles className="size-5" />
-            <div className="flex-1"><p className="font-semibold leading-tight">Liti · Tư vấn màu AI</p><p className="text-xs opacity-80">Gợi ý set hợp Personal Color của bạn</p></div>
+            <span className="relative size-9 rounded-full bg-white/20 grid place-items-center">
+              <Sparkles className="size-5" />
+              <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-400 ring-2 ring-primary" />
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold leading-tight">Liti · Bạn thân mê makeup</p>
+              <p className="text-xs opacity-80">Thường trả lời trong vài giây</p>
+            </div>
+            {msgs.length > 1 && (
+              <button aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới" onClick={reset} className="p-1.5 rounded-full hover:bg-white/20">
+                <RotateCcw className="size-4" />
+              </button>
+            )}
             <button aria-label="Đóng" onClick={() => setOpen(false)} className="p-1 rounded-full hover:bg-white/20"><X className="size-5" /></button>
           </div>
+
           <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-muted/40">
             {msgs.map((m, i) => (
-              <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex'}>
+              <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex flex-col gap-2'}>
                 {m.role === 'user'
                   ? <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-primary text-primary-foreground px-4 py-2.5 text-[15px] leading-relaxed">{m.text}</p>
-                  : <div className="flex items-end gap-2 max-w-[92%]">
-                      <span className="shrink-0 size-7 rounded-full bg-primary/15 text-primary grid place-items-center"><Sparkles className="size-3.5" /></span>
-                      <div className="rounded-2xl rounded-bl-sm bg-background border border-border shadow-sm px-4 py-3">
-                        <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-4 prose-li:my-1 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
+                  : <>
+                      <div className="flex items-end gap-2 max-w-[92%]">
+                        <span className="shrink-0 size-7 rounded-full bg-primary/15 text-primary grid place-items-center"><Sparkles className="size-3.5" /></span>
+                        <div className="rounded-2xl rounded-bl-sm bg-background border border-border shadow-sm px-4 py-3">
+                          <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-4 prose-li:my-1 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
+                        </div>
                       </div>
-                    </div>}
+                      {i === lastIndex && !ask.isPending && m.suggestions && (
+                        <div className="pl-9">
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground mb-1.5">Bạn có thể hỏi</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {m.suggestions.map(s => (
+                              <button
+                                key={s}
+                                type="button"
+                                onClick={() => send(s)}
+                                className="text-left text-[13px] leading-snug rounded-full border border-primary/30 bg-background text-primary px-3 py-1.5 hover:bg-primary hover:text-primary-foreground hover:border-primary active:scale-95 transition"
+                              >
+                                {s}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </>}
               </div>
             ))}
-            {ask.isPending && <p className="bg-muted rounded-2xl rounded-bl-sm px-3 py-2 text-sm w-fit animate-pulse">Liti đang soạn…</p>}
+            {ask.isPending && (
+              <div className="flex items-end gap-2">
+                <span className="shrink-0 size-7 rounded-full bg-primary/15 text-primary grid place-items-center"><Sparkles className="size-3.5" /></span>
+                <div className="rounded-2xl rounded-bl-sm bg-background border border-border px-4 py-3 flex gap-1" aria-label="Liti đang soạn">
+                  {[0, 150, 300].map(d => (
+                    <span key={d} className="size-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: `${d}ms` }} />
+                  ))}
+                </div>
+              </div>
+            )}
             <div ref={endRef} />
           </div>
-          <form onSubmit={e => { e.preventDefault(); send(); }} className="p-3 border-t border-border flex gap-2">
-            <Input value={text} onChange={e => setText(e.target.value)} placeholder="Hỏi Liti về màu son, set quà…" maxLength={1000} />
+
+          <form onSubmit={e => { e.preventDefault(); send(text); }} className="p-3 border-t border-border flex gap-2">
+            <Input value={text} onChange={e => setText(e.target.value)} placeholder="Nhắn Liti: màu son, set quà, ngân sách…" maxLength={1000} />
             <Button type="submit" size="icon" disabled={!text.trim() || ask.isPending}><Send className="size-4" /></Button>
           </form>
         </div>
