@@ -15,8 +15,14 @@ export const LOGO_URL = 'https://images.fillout.com/orgid-940056/flowpublicid-ex
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link to="/" className="flex items-center shrink-0 px-3" aria-label="Litibox">
-      <img src={LOGO_URL} alt="Litibox" className={`${compact ? 'h-16' : 'h-12'} w-auto object-contain mix-blend-multiply scale-[1.6]`} />
+    <Link to="/" className="flex items-center shrink-0" aria-label="Litibox">
+      <img src="/logo.png" alt="Litibox" className={`${compact ? 'h-16' : 'h-11'} w-auto object-contain`} />
+      {!compact && (
+        <span className="ml-2 flex flex-col leading-tight">
+          <span className="font-display text-xl font-bold text-primary">Litibox</span>
+          <span className="text-[11px] font-medium text-secondary-foreground">Your Color, Your Set</span>
+        </span>
+      )}
     </Link>
   );
 }

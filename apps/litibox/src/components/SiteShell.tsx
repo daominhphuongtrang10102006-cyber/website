@@ -41,7 +41,7 @@ function AnnouncementBar() {
     <div className="bg-primary text-primary-foreground text-xs sm:text-sm">
       <div className="container mx-auto px-2 flex items-center gap-2 py-2">
         <button aria-label="Trước" onClick={() => go(-1)} className="p-1 rounded-full hover:bg-white/20"><ChevronLeft className="size-4" /></button>
-        <p key={i} className="flex-1 text-center font-medium animate-in fade-in slide-in-from-bottom-1 duration-500">{ANNOUNCEMENTS[i]}</p>
+        <p key={i} className="flex-1 min-w-0 truncate whitespace-nowrap text-center text-[10px] sm:text-xs font-medium animate-in fade-in slide-in-from-bottom-1 duration-500">{ANNOUNCEMENTS[i]}</p>
         <button aria-label="Sau" onClick={() => go(1)} className="p-1 rounded-full hover:bg-white/20"><ChevronRight className="size-4" /></button>
       </div>
     </div>
