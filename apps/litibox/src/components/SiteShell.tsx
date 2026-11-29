@@ -2,7 +2,7 @@ import { ChatWidget } from './ChatWidget';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useRouteContext } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft, ChevronRight, Clock, Facebook, Mail, Menu, Phone, Search, ShieldCheck, ShoppingBag, Truck, User, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Facebook, Mail, Menu, Phone, Search, ShieldCheck, Sparkles, ShoppingBag, Truck, User, X } from 'lucide-react';
 import { CONTACT, POLICIES } from '../lib/policies';
 
 function TikTokIcon() {
@@ -25,6 +25,7 @@ const ANNOUNCEMENTS = [
 
 const NAV = [
   { to: '/', label: 'Trang chủ' },
+  { to: '/quiz', label: 'Test Personal Color', highlight: true },
   { to: '/kham-pha', label: 'Khám phá' },
   { to: '/deal-hot', label: 'Deal hot' },
   { to: '/goc-phoi-mau', label: 'Góc phối màu' },
@@ -94,9 +95,17 @@ function Header() {
         <ul className="container mx-auto px-4 flex flex-col lg:flex-row lg:gap-1 py-2">
           {NAV.map(n => (
             <li key={n.to}>
-              <Link to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === '/' }}
-                className="block px-3 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted"
-                activeProps={{ className: '!text-primary bg-muted' }}>{n.label}</Link>
+              {'highlight' in n ? (
+                <Link to={n.to} onClick={() => setOpen(false)}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold text-primary hover:bg-primary/10 lg:border lg:border-primary/30"
+                  activeProps={{ className: '!bg-primary !text-primary-foreground' }}>
+                  <Sparkles className="size-4" />{n.label}
+                </Link>
+              ) : (
+                <Link to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === '/' }}
+                  className="block px-3 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted"
+                  activeProps={{ className: '!text-primary bg-muted' }}>{n.label}</Link>
+              )}
             </li>
           ))}
         </ul>
