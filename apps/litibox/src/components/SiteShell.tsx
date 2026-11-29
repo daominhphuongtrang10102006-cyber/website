@@ -163,8 +163,8 @@ function Footer() {
         <div>
           <FooterHeading>Hỗ trợ & Giao hàng</FooterHeading>
           <ul className="space-y-2.5 text-muted-foreground">
-            <li><a href={`tel:${CONTACT.phone}`} className="flex items-center gap-2.5 hover:text-primary"><Phone className="size-4 shrink-0" />Hotline: <b className="text-foreground">{CONTACT.phone}</b></a></li>
-            <li><a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2.5 hover:text-primary break-all"><Mail className="size-4 shrink-0" />{CONTACT.email}</a></li>
+            <li className="flex items-center gap-2.5"><Phone className="size-4 shrink-0" />Hotline: <b className="text-foreground">{CONTACT.phone}</b></li>
+            <li className="flex items-center gap-2.5 break-all"><Mail className="size-4 shrink-0" />{CONTACT.email}</li>
             <li className="flex items-center gap-2.5"><Clock className="size-4 shrink-0" />{CONTACT.hours}</li>
             <li className="flex items-start gap-2.5"><Truck className="size-4 shrink-0 mt-0.5" />
               <span>Giao hàng nhanh – GHN, dự kiến giao sau 5 ngày kể từ ngày đặt. <b className="text-foreground">Freeship từ 340.000đ.</b></span>
