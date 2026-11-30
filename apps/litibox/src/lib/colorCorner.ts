@@ -133,9 +133,9 @@ export const COLOR_GUIDE: Record<Season, SeasonGuide> = {
     avoidNote: 'Dễ làm gương mặt kém nổi bật.',
     layouts: [
       { set: 'Mini', productSlug: 'mini-winter-cool', name: 'Plum Velvet Daily', occasion: 'Đi học / sắc nét',
-        recipe: 'Tán gọn bảng mắt xám nâu, phớt má hồng plum và đánh lòng môi son đỏ thẫm để giữ nét sang trọng.',
+        recipe: 'Tán gọn bảng mắt khói hoa hồng, phớt má hồng plum và đánh lòng môi son đỏ thẫm để giữ nét sang trọng.',
         shades: [
-          { kind: 'Mắt', product: 'Veecci Bảng mắt Mini 10 ô', shade: 'S02 Sữa mai xám nâu', hex: '#8E7A76' },
+          { kind: 'Mắt', product: 'Veecci Bảng mắt Mini 10 ô', shade: 'S01 Bột khói hoa hồng', hex: '#C9A0A8' },
           { kind: 'Má', product: 'Jill Leen Phấn má', shade: '18 Plum', hex: '#9A4A6A' },
           { kind: 'Son', product: 'Mooekiss Son bùn lì mịn', shade: 'V14 Đỏ thẫm', hex: '#8E1B2B' },
         ] },

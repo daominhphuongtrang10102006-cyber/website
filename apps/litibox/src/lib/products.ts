@@ -70,7 +70,7 @@ export const PRODUCTS: Product[] = [
   { id: 'p3', slug: 'mini-summer-cool', type: 'Mini', season: 'Summer Cool', name: 'Set Mini · Summer Cool', price: 239000, voucher: 10000, components: [
     c('Son', 'Carslan Son bóng minisize 1g', 'G102 - Hồng lạnh'), c('Má hồng', 'Mooekiss Má hồng lỏng mờ 6.5g', '01 Quả vả'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
   { id: 'p4', slug: 'mini-winter-cool', type: 'Mini', season: 'Winter Cool', name: 'Set Mini · Winter Cool', price: 259000, voucher: 10000, components: [
-    c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V14 - Đỏ thẫm'), c('Má hồng', 'Jill Leen Phấn Má Hồng Đơn Sắc', '18 Plum'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S02 - Sữa mai xám nâu')] },
+    c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V14 - Đỏ thẫm'), c('Má hồng', 'Jill Leen Phấn Má Hồng Đơn Sắc', '18 Plum'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
   { id: 'p5', slug: 'tieu-chuan-spring-warm', type: 'Tiêu chuẩn', season: 'Spring Warm', name: 'Set Tiêu chuẩn · Spring Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son Tint Tinh Chất Hai Tác Dụng 3ml+3ml', 'D08 Trà Vải Ngọt'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '03 Hồng đào'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC05 Bưởi Ngọt')] },
   { id: 'p6', slug: 'tieu-chuan-autumn-warm', type: 'Tiêu chuẩn', season: 'Autumn Warm', name: 'Set Tiêu chuẩn · Autumn Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
