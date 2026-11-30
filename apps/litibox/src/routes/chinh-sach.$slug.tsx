@@ -154,6 +154,21 @@ function BlockView({ block }: { block: Block }) {
         </section>
       );
 
+    case 'image':
+      return (
+        <div className={cn('grid gap-5 items-center', block.side && 'sm:grid-cols-[1fr,1.2fr]')}>
+          <figure>
+            <img src={block.src} alt={block.alt} loading="lazy" className="w-full aspect-square object-cover rounded-3xl shadow-md" />
+            {block.caption && <figcaption className="mt-2 text-xs text-muted-foreground text-center">{block.caption}</figcaption>}
+          </figure>
+          {block.side && (
+            <div className="space-y-3">
+              {block.side.split('\n\n').map(t => <p key={t} className="text-[15px] leading-relaxed text-foreground/85">{t}</p>)}
+            </div>
+          )}
+        </div>
+      );
+
     case 'contact':
       return (
         <div className="rounded-3xl bg-primary text-primary-foreground p-5 sm:p-7 space-y-4">

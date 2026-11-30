@@ -520,6 +520,90 @@
           }
         }
       ]
+    },
+    {
+      "id": "tq1FwE1M3Ec",
+      "sdkName": "siteImages",
+      "name": "Site Images",
+      "primaryFieldId": "frC5zQaqLty",
+      "fields": [
+        {
+          "id": "frC5zQaqLty",
+          "sdkName": "key",
+          "definition": {
+            "name": "Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnjpx9SRvSJ",
+          "sdkName": "group",
+          "definition": {
+            "name": "Group",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "dFyp",
+                  "label": "Trang trí",
+                  "color": "pink"
+                },
+                {
+                  "value": "pVwW",
+                  "label": "Sản phẩm",
+                  "color": "purple"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f6Scmm7geP8",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f75onix3dEB",
+          "sdkName": "prompt",
+          "definition": {
+            "name": "Prompt",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fx4JVQ4vjeR",
+          "sdkName": "image",
+          "definition": {
+            "name": "Image",
+            "type": "attachments",
+            "template": {},
+            "aiGeneration": {
+              "model": "zite-pro",
+              "enabled": true,
+              "runOnCreate": true,
+              "promptTemplate": "{Prompt}\n\nGlobal style rules: square 1:1 image, high-end soft natural daylight photography, gentle soft shadows, pastel and airy, clean minimal composition, generous empty margin around the subject, realistic textures. Absolutely no text, no letters, no words, no logos, no brand names, no watermark.",
+              "runOnFieldChange": true,
+              "skipIfManuallyEdited": true
+            }
+          }
+        },
+        {
+          "id": "fg5zApxA7As",
+          "sdkName": "approved",
+          "definition": {
+            "name": "Approved",
+            "type": "checkbox",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

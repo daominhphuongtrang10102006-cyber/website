@@ -1,3 +1,5 @@
+import { SITE_IMAGES } from './siteImages';
+
 export const CONTACT = {
   phone: '0374108645',
   email: 'litibox123@gmail.com',
@@ -22,7 +24,8 @@ export type Block =
   | { type: 'table'; caption?: string; head: [string, string]; rows: [string, string][]; foot?: string }
   | { type: 'note'; tone?: 'info' | 'warn'; title: string; bullets: string[] }
   | { type: 'features'; heading: string; items: { icon: IconName; title: string; text: string }[] }
-  | { type: 'contact'; title: string; text: string };
+  | { type: 'contact'; title: string; text: string }
+  | { type: 'image'; src: string; alt: string; caption?: string; side?: string };
 
 export type Policy = {
   slug: string;
@@ -45,14 +48,16 @@ export const POLICIES: Policy[] = [
     summary: 'Chọn đúng tông màu, makeup nhẹ nhàng mỗi ngày.',
     intro: 'Chọn đúng tông màu, makeup nhẹ nhàng mỗi ngày.',
     blocks: [
-      { type: 'p', text: 'Litibox ra đời để giải bài toán quen thuộc của người yêu làm đẹp: đứng trước quá nhiều bảng màu son, má, mắt nhưng không biết tông nào thực sự hợp với sắc da của mình.' },
-      { type: 'p', text: 'Thông qua bài quiz 7 câu theo 4 mùa Personal Color (Spring Warm, Autumn Warm, Summer Cool, Winter Cool), Litibox gợi ý sẵn các set phối màu hài hòa để bạn tiết kiệm thời gian chọn lựa mà vẫn giữ nét tự nhiên, cuốn hút.' },
+      { type: 'image', src: SITE_IMAGES.about1, alt: 'Swatch son và má theo 4 mùa Personal Color',
+        side: 'Litibox ra đời để giải bài toán quen thuộc của người yêu làm đẹp: đứng trước quá nhiều bảng màu son, má, mắt nhưng không biết tông nào thực sự hợp với sắc da của mình.\n\nThông qua bài quiz 7 câu theo 4 mùa Personal Color (Spring Warm, Autumn Warm, Summer Cool, Winter Cool), Litibox gợi ý sẵn các set phối màu hài hòa để bạn tiết kiệm thời gian chọn lựa mà vẫn giữ nét tự nhiên, cuốn hút.' },
       { type: 'heading', text: '3 phân khúc set rõ nhu cầu' },
       { type: 'cards', cols: 3, items: [
         { icon: 'sparkles', title: 'Set Mini', text: 'Bản mini, khối lượng nhỏ giúp dùng thử đúng tông trước khi nâng cấp.' },
         { icon: 'box', title: 'Set Tiêu chuẩn', text: 'Bản full-size kèm bộ cọ trang điểm 13 món cho nhu cầu trang điểm hằng ngày.' },
         { icon: 'gift', title: 'Set Quà tặng', text: 'Hộp quà chỉn chu kèm bộ cọ 13 món và thiệp viết thư tay theo yêu cầu.' },
       ] },
+      { type: 'image', src: SITE_IMAGES.about2, alt: 'Litibox đóng gói đơn hàng kèm thẻ phối màu',
+        side: 'Mỗi đơn hàng đều được Litibox đóng gói cẩn thận, kèm thẻ hướng dẫn phối màu theo Personal Color để bạn dùng đúng cách ngay từ lần đầu.' },
       { type: 'features', heading: 'Giá trị đồng hành cùng khách hàng', items: [
         { icon: 'palette', title: 'Thẻ phối màu miễn phí', text: 'Tặng thẻ hướng dẫn phối màu theo Personal Color cho mọi đơn hàng.' },
         { icon: 'truck', title: 'Freeship từ 340.000đ', text: 'Bao ship toàn bộ Set Tiêu chuẩn và Set Quà tặng.' },

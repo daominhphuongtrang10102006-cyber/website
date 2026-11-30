@@ -216,6 +216,28 @@ export type SupportRequestsRecordInput = {
   status: "Mới" | "Đang xử lý" | "Đã trả lời" | string | null;
 };
 
+/** A record in the "Site Images" table, as it is read back. */
+export type SiteImagesRecordType = {
+  id: string;
+  /** Primary field. "Key" */
+  key?: string;
+  group?: "Trang trí" | "Sản phẩm" | string;
+  description?: string;
+  prompt?: string;
+  image?: ZiteAttachment[];
+  approved?: boolean;
+};
+
+/** What you may write when creating or updating a record in the "Site Images" table. */
+export type SiteImagesRecordInput = {
+  key: string | null;
+  group: "Trang trí" | "Sản phẩm" | string | null;
+  description: string | null;
+  prompt: string | null;
+  image: ZiteAttachmentInput[] | ZiteAttachmentInput | null;
+  approved: string | boolean | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -230,6 +252,7 @@ export const zite = {
   customerProfiles: createTableClient<CustomerProfilesRecordType, CustomerProfilesRecordInput>('CustomerProfiles'), // "Customer Profiles"
   aiConsultations: createTableClient<AiConsultationsRecordType, AiConsultationsRecordInput>('AiConsultations'), // "AI Consultations"
   supportRequests: createTableClient<SupportRequestsRecordType, SupportRequestsRecordInput>('SupportRequests'), // "Support Requests"
+  siteImages: createTableClient<SiteImagesRecordType, SiteImagesRecordInput>('SiteImages'), // "Site Images"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

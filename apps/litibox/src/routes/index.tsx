@@ -5,6 +5,7 @@ import { ProductGrid, SectionTitle } from '../components/Product';
 import { GiftIcon } from '../components/Logo';
 import { PRODUCTS, SEASON_INFO } from '../lib/products';
 import { useMyColor } from '../lib/useMyColor';
+import { SEASON_IMAGES, SITE_IMAGES } from '../lib/siteImages';
 
 export const Route = createFileRoute('/')({ component: Home });
 
@@ -22,16 +23,24 @@ function Hero() {
           </div>
           <p className="text-sm text-muted-foreground flex items-center gap-2"><Truck className="size-4 text-primary" />Tặng thẻ phối màu mọi đơn · Freeship từ 340.000đ</p>
         </div>
-        <div className="relative grid grid-cols-2 gap-4">
-          {(Object.keys(SEASON_INFO) as (keyof typeof SEASON_INFO)[]).map((s, i) => (
-            <Link key={s} to="/kham-pha" search={{ season: s }} className={`rounded-3xl bg-card p-5 shadow-md hover:shadow-xl transition ${i % 2 ? 'translate-y-6' : ''}`}>
-              <div className="flex gap-1 mb-3">{SEASON_INFO[s].swatches.map(c => <span key={c} className="size-6 rounded-full ring-2 ring-white" style={{ background: c }} />)}</div>
-              <p className="font-display text-lg font-bold">{s}</p>
-              <p className="text-xs text-muted-foreground">{SEASON_INFO[s].tagline}</p>
-            </Link>
-          ))}
+        <div className="relative">
+          <img src={SITE_IMAGES.hero} alt="Hộp makeup Litibox theo 4 mùa Personal Color" className="w-full aspect-square object-cover rounded-[2rem] shadow-xl" />
           <GiftIcon className="absolute -top-8 -right-2 size-20 rotate-12" />
         </div>
+      </div>
+      <div className="container mx-auto px-4 pb-14 md:pb-20 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {(Object.keys(SEASON_INFO) as (keyof typeof SEASON_INFO)[]).map(s => (
+          <Link key={s} to="/kham-pha" search={{ season: s }} className="group rounded-3xl bg-card shadow-md hover:shadow-xl transition overflow-hidden">
+            <div className="aspect-[4/3] overflow-hidden">
+              <img src={SEASON_IMAGES[s]} alt={s} loading="lazy" className="size-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div className="p-4">
+              <div className="flex gap-1 mb-2">{SEASON_INFO[s].swatches.map(c => <span key={c} className="size-5 rounded-full ring-2 ring-white" style={{ background: c }} />)}</div>
+              <p className="font-display text-lg font-bold">{s}</p>
+              <p className="text-xs text-muted-foreground">{SEASON_INFO[s].tagline}</p>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );
@@ -72,6 +81,14 @@ function Home() {
         </section>
         <section>
           <SectionTitle title="Set Quà tặng" sub="Kèm cọ 13 món & thiệp viết tay theo lời chúc của bạn" />
+          <div className="mb-6 grid md:grid-cols-[1fr,1.2fr] gap-6 items-center rounded-3xl bg-gradient-to-br from-muted via-background to-secondary p-4 md:p-6">
+            <img src={SITE_IMAGES.giftBox} alt="Set Quà tặng Litibox" loading="lazy" className="w-full aspect-square object-cover rounded-2xl shadow-md" />
+            <div className="space-y-3 px-2">
+              <p className="font-display text-2xl md:text-3xl font-bold">Món quà đúng tông, đúng ý</p>
+              <p className="text-muted-foreground">Hộp quà chỉn chu, bộ cọ 13 món và thiệp viết tay theo lời nhắn của bạn. Chỉ cần chọn mùa của người nhận, Litibox lo phần còn lại.</p>
+              <p className="text-sm text-primary font-medium flex items-center gap-2"><Gift className="size-4" />Giảm 35.000đ · Freeship mọi Set Quà tặng</p>
+            </div>
+          </div>
           <ProductGrid products={PRODUCTS.filter(p => p.type === 'Quà tặng')} />
         </section>
         <section>

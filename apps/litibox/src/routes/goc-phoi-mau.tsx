@@ -4,6 +4,7 @@ import { Button } from '@project/components/ui/button';
 import { SectionTitle } from '../components/Product';
 import { SEASONS, SEASON_INFO, finalPrice, getBySlug, vnd, type Season } from '../lib/products';
 import { COLOR_GUIDE, type Layout, type Shade, type Swatch } from '../lib/colorCorner';
+import { SEASON_IMAGES } from '../lib/siteImages';
 
 export const Route = createFileRoute('/goc-phoi-mau')({
   head: () => ({
@@ -98,10 +99,13 @@ function SeasonSection({ season, index }: { season: Season; index: number }) {
       {/* Season header with gradient built from the best colors */}
       <div className="p-6 sm:p-8 text-white relative" style={{ background: `linear-gradient(120deg, ${g.best[0].hex}, ${g.best[Math.floor(g.best.length / 2)].hex}, ${g.best[g.best.length - 1].hex})` }}>
         <div className="absolute inset-0 bg-black/15" aria-hidden />
-        <div className="relative">
-          <p className="text-sm font-semibold opacity-90">{index + 1}. {g.vi.toUpperCase()}</p>
-          <h3 className="font-display text-3xl sm:text-4xl font-bold drop-shadow-sm">{season}</h3>
-          <p className="mt-1 text-sm opacity-95">{info.tagline}</p>
+        <div className="relative flex items-center gap-5">
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold opacity-90">{index + 1}. {g.vi.toUpperCase()}</p>
+            <h3 className="font-display text-3xl sm:text-4xl font-bold drop-shadow-sm">{season}</h3>
+            <p className="mt-1 text-sm opacity-95">{info.tagline}</p>
+          </div>
+          <img src={SEASON_IMAGES[season]} alt={`Bảng màu ${season}`} loading="lazy" className="size-24 sm:size-36 shrink-0 rounded-2xl object-cover ring-4 ring-white/70 shadow-lg" />
         </div>
       </div>
 

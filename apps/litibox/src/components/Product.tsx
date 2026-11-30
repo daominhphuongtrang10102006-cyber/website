@@ -5,6 +5,7 @@ import { Button } from '@project/components/ui/button';
 import { useCart } from '../lib/cart';
 import { SEASON_INFO, finalPrice, includesBrush, vnd, type Product } from '../lib/products';
 import { GiftIcon } from './Logo';
+import { PRODUCT_IMAGES } from '../lib/siteImages';
 
 /** Ảnh minh họa set: bảng màu theo mùa trên nền hộp quà. */
 export function SetVisual({ product, variant = 0, className = '' }: { product: Product; variant?: number; className?: string }) {
@@ -15,6 +16,16 @@ export function SetVisual({ product, variant = 0, className = '' }: { product: P
     <div key="c" className="flex items-end gap-3 h-1/2">{sw.slice(0, 4).map((c, i) => <div key={i} className="w-6 rounded-t-full rounded-b-md shadow-md" style={{ background: c, height: `${60 + i * 12}%` }} />)}</div>,
     <div key="d" className="flex flex-col items-center gap-2"><GiftIcon className="size-24" /><div className="flex gap-1">{sw.map((c, i) => <span key={i} className="size-4 rounded-full ring-2 ring-white" style={{ background: c }} />)}</div></div>,
   ];
+  const photo = variant === 0 ? PRODUCT_IMAGES[product.slug] : undefined;
+  if (photo) {
+    return (
+      <div className={`relative aspect-square rounded-2xl overflow-hidden bg-muted ${className}`}>
+        <img src={photo} alt={product.name} loading="lazy" className="absolute inset-0 size-full object-cover" />
+        {product.season && <span className="absolute bottom-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-white/85 rounded-full px-2 py-0.5">{product.season}</span>}
+        <span className="absolute bottom-2 right-2 text-[9px] text-foreground/70 bg-white/75 rounded-full px-1.5 py-0.5">Ảnh minh hoạ</span>
+      </div>
+    );
+  }
   return (
     <div className={`relative aspect-square rounded-2xl overflow-hidden grid place-items-center bg-gradient-to-br from-muted via-background to-secondary ${className}`}>
       {layouts[variant % layouts.length]}
