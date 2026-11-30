@@ -2,7 +2,6 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Gift, Palette, Sparkles, Star, Truck } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { ProductGrid, SectionTitle } from '../components/Product';
-import { GiftIcon } from '../components/Logo';
 import { PRODUCTS, SEASON_INFO } from '../lib/products';
 import { useMyColor } from '../lib/useMyColor';
 import { SEASON_IMAGES, SITE_IMAGES } from '../lib/siteImages';
@@ -12,20 +11,16 @@ export const Route = createFileRoute('/')({ component: Home });
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-muted via-background to-secondary">
-      <div className="container mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
-        <div className="space-y-6">
+      <div className="container mx-auto px-4 py-14 md:py-20">
+        <div className="space-y-6 max-w-3xl mx-auto text-center flex flex-col items-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary shadow-sm"><Sparkles className="size-3" />Personal Color Makeup Box</span>
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight">Makeup chuẩn tông màu — <span className="text-primary">sẵn sàng cho mọi dịp</span></h1>
           <p className="text-muted-foreground md:text-lg">Đúng tông – Đúng chất – Đúng là bạn. Một chiếc hộp, trọn vẹn sắc màu của riêng bạn.</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="rounded-full shadow-lg"><Link to="/quiz">Khám phá Personal Color qua 7 câu</Link></Button>
             <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/danh-muc">Xem 12 set có sẵn</Link></Button>
           </div>
           <p className="text-sm text-muted-foreground flex items-center gap-2"><Truck className="size-4 text-primary" />Tặng thẻ phối màu mọi đơn · Freeship từ 340.000đ</p>
-        </div>
-        <div className="relative">
-          <img src={SITE_IMAGES.hero} alt="Hộp makeup Litibox theo 4 mùa Personal Color" className="w-full aspect-square object-cover rounded-[2rem] shadow-xl" />
-          <GiftIcon className="absolute -top-8 -right-2 size-20 rotate-12" />
         </div>
       </div>
       <div className="container mx-auto px-4 pb-14 md:pb-20 grid grid-cols-2 lg:grid-cols-4 gap-4">

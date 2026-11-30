@@ -4,7 +4,6 @@ import { Button } from '@project/components/ui/button';
 import { SectionTitle } from '../components/Product';
 import { SEASONS, SEASON_INFO, finalPrice, getBySlug, vnd, type Season } from '../lib/products';
 import { COLOR_GUIDE, type Layout, type Shade, type Swatch } from '../lib/colorCorner';
-import { SEASON_IMAGES } from '../lib/siteImages';
 
 export const Route = createFileRoute('/goc-phoi-mau')({
   head: () => ({
@@ -105,7 +104,6 @@ function SeasonSection({ season, index }: { season: Season; index: number }) {
             <h3 className="font-display text-3xl sm:text-4xl font-bold drop-shadow-sm">{season}</h3>
             <p className="mt-1 text-sm opacity-95">{info.tagline}</p>
           </div>
-          <img src={SEASON_IMAGES[season]} alt={`Bảng màu ${season}`} loading="lazy" className="size-24 sm:size-36 shrink-0 rounded-2xl object-cover ring-4 ring-white/70 shadow-lg" />
         </div>
       </div>
 
