@@ -31,6 +31,7 @@ export const REAL_PRODUCT_IMAGES: Record<string, string> = {
   'mini-autumn-warm': BASE + 'qJgMBfpTignz7BnE96ydte/autumn-mini.jpg',
   'mini-summer-cool': BASE + 'oQtSDhURQxSV8TvzE6Jozf/summer-mini.jpg',
   'mini-winter-cool': BASE + '95TchKcGgibeM9BUmFc3eY/winter-mini.jpg',
+  'bo-co-13-mon': BASE + 'uzNneX7yKjHPsZN3QWpJAX/bo-co-13-mon.jpg',
 };
 
 /** AI illustration images, keyed by product slug. */

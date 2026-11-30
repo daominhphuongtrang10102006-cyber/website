@@ -102,7 +102,7 @@ export const COLOR_GUIDE: Record<Season, SeasonGuide> = {
         recipe: 'Tán bảng mắt khói hoa hồng, dặm má hồng lỏng và phủ son bóng hồng lạnh nhẹ nhàng.',
         shades: [
           { kind: 'Mắt', product: 'Veecci Bảng mắt Mini 10 ô', shade: 'S01 Bột khói hoa hồng', hex: '#C9A0A8' },
-          { kind: 'Má', product: 'Mooekiss Má hồng lỏng mờ', shade: '01 Quả vả', hex: '#C4728A' },
+          { kind: 'Má', product: 'Mooekiss Má hồng lỏng mờ', shade: '01 Quả vả – Hồng đất', hex: '#B9767C' },
           { kind: 'Son', product: 'Carslan Son bóng minisize', shade: 'G102 Hồng lạnh', hex: '#E37C9E' },
         ] },
       { set: 'Tiêu chuẩn', productSlug: 'tieu-chuan-summer-cool', name: 'Milky Foam Soft', occasion: 'Hằng ngày / thanh thoát',

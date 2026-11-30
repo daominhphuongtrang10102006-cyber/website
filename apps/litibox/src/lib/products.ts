@@ -68,7 +68,7 @@ export const PRODUCTS: Product[] = [
   { id: 'p2', slug: 'mini-autumn-warm', type: 'Mini', season: 'Autumn Warm', name: 'Set Mini · Autumn Warm', price: 269000, voucher: 10000, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V08 - Hạnh nhân rượu nếp'), c('Má hồng', 'Jill Leen Phấn Má Hồng Đơn Sắc', '22 Fig'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt 4 Ô 4.6g', 'D01 - Earth Palette')] },
   { id: 'p3', slug: 'mini-summer-cool', type: 'Mini', season: 'Summer Cool', name: 'Set Mini · Summer Cool', price: 239000, voucher: 10000, components: [
-    c('Son', 'Carslan Son bóng minisize 1g', 'G102 - Hồng lạnh'), c('Má hồng', 'Mooekiss Má hồng lỏng mờ 6.5g', '01 Quả vả'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
+    c('Son', 'Carslan Son bóng minisize 1g', 'G102 - Hồng lạnh'), c('Má hồng', 'Mooekiss Má hồng lỏng mờ 6.5g', '01 Quả vả - Hồng đất'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
   { id: 'p4', slug: 'mini-winter-cool', type: 'Mini', season: 'Winter Cool', name: 'Set Mini · Winter Cool', price: 259000, voucher: 10000, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V14 - Đỏ thẫm'), c('Má hồng', 'Jill Leen Phấn Má Hồng Đơn Sắc', '18 Plum'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
   { id: 'p5', slug: 'tieu-chuan-spring-warm', type: 'Tiêu chuẩn', season: 'Spring Warm', name: 'Set Tiêu chuẩn · Spring Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
