@@ -2,40 +2,37 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Gift, Palette, Sparkles, Star, Truck } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { ProductGrid, SectionTitle } from '../components/Product';
+import { GiftIcon } from '../components/Logo';
 import { PRODUCTS, SEASON_INFO } from '../lib/products';
 import { useMyColor } from '../lib/useMyColor';
-import { SEASON_IMAGES, SITE_IMAGES } from '../lib/siteImages';
+import { SITE_IMAGES } from '../lib/siteImages';
 
 export const Route = createFileRoute('/')({ component: Home });
 
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-muted via-background to-secondary">
-      <div className="container mx-auto px-4 py-14 md:py-20">
-        <div className="space-y-6 max-w-3xl mx-auto text-center flex flex-col items-center">
+      <div className="container mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div className="space-y-6">
           <span className="inline-flex items-center gap-2 rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary shadow-sm"><Sparkles className="size-3" />Personal Color Makeup Box</span>
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight">Makeup chuẩn tông màu — <span className="text-primary">sẵn sàng cho mọi dịp</span></h1>
           <p className="text-muted-foreground md:text-lg">Đúng tông – Đúng chất – Đúng là bạn. Một chiếc hộp, trọn vẹn sắc màu của riêng bạn.</p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full shadow-lg"><Link to="/quiz">Khám phá Personal Color qua 7 câu</Link></Button>
             <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/danh-muc">Xem 12 set có sẵn</Link></Button>
           </div>
           <p className="text-sm text-muted-foreground flex items-center gap-2"><Truck className="size-4 text-primary" />Tặng thẻ phối màu mọi đơn · Freeship từ 340.000đ</p>
         </div>
-      </div>
-      <div className="container mx-auto px-4 pb-14 md:pb-20 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {(Object.keys(SEASON_INFO) as (keyof typeof SEASON_INFO)[]).map(s => (
-          <Link key={s} to="/kham-pha" search={{ season: s }} className="group rounded-3xl bg-card shadow-md hover:shadow-xl transition overflow-hidden">
-            <div className="aspect-[4/3] overflow-hidden">
-              <img src={SEASON_IMAGES[s]} alt={s} loading="lazy" className="size-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div className="p-4">
-              <div className="flex gap-1 mb-2">{SEASON_INFO[s].swatches.map(c => <span key={c} className="size-5 rounded-full ring-2 ring-white" style={{ background: c }} />)}</div>
+        <div className="relative grid grid-cols-2 gap-4">
+          {(Object.keys(SEASON_INFO) as (keyof typeof SEASON_INFO)[]).map((s, i) => (
+            <Link key={s} to="/kham-pha" search={{ season: s }} className={`rounded-3xl bg-card p-5 shadow-md hover:shadow-xl transition ${i % 2 ? 'translate-y-6' : ''}`}>
+              <div className="flex gap-1 mb-3">{SEASON_INFO[s].swatches.map(c => <span key={c} className="size-6 rounded-full ring-2 ring-white" style={{ background: c }} />)}</div>
               <p className="font-display text-lg font-bold">{s}</p>
               <p className="text-xs text-muted-foreground">{SEASON_INFO[s].tagline}</p>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))}
+          <GiftIcon className="absolute -top-8 -right-2 size-20 rotate-12" />
+        </div>
       </div>
     </section>
   );
