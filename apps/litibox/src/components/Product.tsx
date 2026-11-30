@@ -5,7 +5,7 @@ import { Button } from '@project/components/ui/button';
 import { useCart } from '../lib/cart';
 import { SEASON_INFO, finalPrice, includesBrush, vnd, type Product } from '../lib/products';
 import { GiftIcon } from './Logo';
-import { PRODUCT_IMAGES } from '../lib/siteImages';
+import { PRODUCT_IMAGES, REAL_PRODUCT_IMAGES } from '../lib/siteImages';
 
 /** Ảnh minh họa set: bảng màu theo mùa trên nền hộp quà. */
 export function SetVisual({ product, variant = 0, className = '' }: { product: Product; variant?: number; className?: string }) {
@@ -16,6 +16,18 @@ export function SetVisual({ product, variant = 0, className = '' }: { product: P
     <div key="c" className="flex items-end gap-3 h-1/2">{sw.slice(0, 4).map((c, i) => <div key={i} className="w-6 rounded-t-full rounded-b-md shadow-md" style={{ background: c, height: `${60 + i * 12}%` }} />)}</div>,
     <div key="d" className="flex flex-col items-center gap-2"><GiftIcon className="size-24" /><div className="flex gap-1">{sw.map((c, i) => <span key={i} className="size-4 rounded-full ring-2 ring-white" style={{ background: c }} />)}</div></div>,
   ];
+  const real = variant === 0 ? REAL_PRODUCT_IMAGES[product.slug] : undefined;
+  if (real) {
+    // Real photos may be 4:3 with handwritten labels near the edges: show the whole photo,
+    // filling the square with a blurred copy behind it instead of cropping.
+    return (
+      <div className={`relative aspect-square rounded-2xl overflow-hidden bg-muted ${className}`}>
+        <img src={real} alt="" aria-hidden className="absolute inset-0 size-full object-cover scale-110 blur-xl opacity-70" />
+        <img src={real} alt={product.name} loading="lazy" className="relative size-full object-contain" />
+        {product.season && <span className="absolute bottom-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-white/85 rounded-full px-2 py-0.5">{product.season}</span>}
+      </div>
+    );
+  }
   const photo = variant === 0 ? PRODUCT_IMAGES[product.slug] : undefined;
   if (photo) {
     return (

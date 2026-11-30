@@ -22,7 +22,18 @@ export const SEASON_IMAGES: Record<Season, string> = {
   'Winter Cool': BASE + 'sd9Gjz3bGiLygtt16m77te/ai-generated-1796003178987.png',
 };
 
-/** Keyed by product slug. */
+/**
+ * Real product photos, keyed by product slug. These take priority over the AI images below
+ * and are shown without the "Ảnh minh hoạ" label. Fill in once uploaded to the matching "Site Images" row.
+ */
+export const REAL_PRODUCT_IMAGES: Record<string, string> = {
+  'mini-spring-warm': '',
+  'mini-autumn-warm': '',
+  'mini-summer-cool': '',
+  'mini-winter-cool': '',
+};
+
+/** AI illustration images, keyed by product slug. */
 export const PRODUCT_IMAGES: Record<string, string> = {
   'mini-spring-warm': BASE + 'anBx4uy6sJeg2akEEjJJwc/ai-generated-1796003178377.png',
   'tieu-chuan-spring-warm': BASE + 'emWUA1tJp1gN93bXjn6ovg/ai-generated-1796003182540.png',
