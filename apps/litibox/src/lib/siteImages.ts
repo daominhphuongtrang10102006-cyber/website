@@ -11,6 +11,8 @@ export const SITE_IMAGES = {
   giftBox: BASE + 'gCCAQAbrSpuzbbp1xDtUsd/ai-generated-1796003182516.png',
   about1: BASE + 'vGQ9VrpY5jGXoupVaDpxps/ai-generated-1796003178888.png',
   about2: BASE + '9wYBm3srophcbUaCL8ZAE8/ai-generated-1796003185035.png',
+  /** Brand cover (LiTi Box logo banner) — set once the image is uploaded to the "about-cover" row. */
+  aboutCover: '',
 };
 
 export const SEASON_IMAGES: Record<Season, string> = {

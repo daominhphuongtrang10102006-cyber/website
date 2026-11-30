@@ -209,6 +209,12 @@ function PolicyPage() {
       </aside>
 
       <article className="space-y-6 min-w-0">
+        {policy.cover && (
+          // Logo sits in the middle of the banner: crop the sides on phones so it stays large.
+          <div className="overflow-hidden rounded-3xl shadow-md ring-1 ring-border">
+            <img src={policy.cover} alt="Litibox" className="w-full aspect-[16/9] sm:aspect-[8/3] object-cover object-center" />
+          </div>
+        )}
         <header className="flex items-start gap-4 pb-2">
           <IconBadge name={policy.icon} size="lg" />
           <div className="min-w-0">

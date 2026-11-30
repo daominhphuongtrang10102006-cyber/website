@@ -587,8 +587,8 @@
             "aiGeneration": {
               "model": "zite-pro",
               "enabled": true,
-              "runOnCreate": true,
-              "promptTemplate": "{Prompt}\n\nGlobal style rules: square 1:1 image, high-end soft natural daylight photography, gentle soft shadows, pastel and airy, clean minimal composition, generous empty margin around the subject, realistic textures. Absolutely no text, no letters, no words, no logos, no brand names, no watermark.",
+              "runOnCreate": false,
+              "promptTemplate": "{f75onix3dEB}\n\nGlobal style rules: square 1:1 image, high-end soft natural daylight photography, gentle soft shadows, pastel and airy, clean minimal composition, generous empty margin around the subject, realistic textures. Absolutely no text, no letters, no words, no logos, no brand names, no watermark.",
               "runOnFieldChange": true,
               "skipIfManuallyEdited": true
             }

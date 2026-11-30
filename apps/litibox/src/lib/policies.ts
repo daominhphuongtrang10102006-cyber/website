@@ -34,6 +34,8 @@ export type Policy = {
   icon: IconName;
   summary: string;
   intro?: string;
+  /** Wide banner shown above the page title. */
+  cover?: string;
   blocks: Block[];
 };
 
@@ -45,6 +47,7 @@ export const POLICIES: Policy[] = [
     label: 'Về Litibox',
     title: 'Về Litibox',
     icon: 'info',
+    cover: SITE_IMAGES.aboutCover,
     summary: 'Chọn đúng tông màu, makeup nhẹ nhàng mỗi ngày.',
     intro: 'Chọn đúng tông màu, makeup nhẹ nhàng mỗi ngày.',
     blocks: [
