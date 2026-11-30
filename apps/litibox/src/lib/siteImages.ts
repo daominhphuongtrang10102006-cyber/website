@@ -12,7 +12,7 @@ export const SITE_IMAGES = {
   about1: BASE + 'vGQ9VrpY5jGXoupVaDpxps/ai-generated-1796003178888.png',
   about2: BASE + '9wYBm3srophcbUaCL8ZAE8/ai-generated-1796003185035.png',
   /** Brand cover (LiTi Box logo banner) — set once the image is uploaded to the "about-cover" row. */
-  aboutCover: '',
+  aboutCover: BASE + '4nH9dA8KnjskYFKnDhYNaV/BAA.jpg',
 };
 
 export const SEASON_IMAGES: Record<Season, string> = {
@@ -27,10 +27,10 @@ export const SEASON_IMAGES: Record<Season, string> = {
  * and are shown without the "Ảnh minh hoạ" label. Fill in once uploaded to the matching "Site Images" row.
  */
 export const REAL_PRODUCT_IMAGES: Record<string, string> = {
-  'mini-spring-warm': '',
-  'mini-autumn-warm': '',
-  'mini-summer-cool': '',
-  'mini-winter-cool': '',
+  'mini-spring-warm': BASE + 'jqVBKWBAPdr5xAnhF9Qrqv/spring-mini.jpg',
+  'mini-autumn-warm': BASE + 'qJgMBfpTignz7BnE96ydte/autumn-mini.jpg',
+  'mini-summer-cool': BASE + 'oQtSDhURQxSV8TvzE6Jozf/summer-mini.jpg',
+  'mini-winter-cool': BASE + '95TchKcGgibeM9BUmFc3eY/winter-mini.jpg',
 };
 
 /** AI illustration images, keyed by product slug. */
