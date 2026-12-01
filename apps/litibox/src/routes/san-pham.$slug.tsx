@@ -5,7 +5,8 @@ import { Check, Gift, Minus, Plus, ShoppingBag, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 import { loginWithRedirect } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
-import { PriceTag, ProductGrid, SetVisual } from '../components/Product';
+import { PhotoFrame, PriceTag, ProductGrid, SetVisual } from '../components/Product';
+import { PRODUCT_GALLERY } from '../lib/siteImages';
 import { useCart } from '../lib/cart';
 import { PRODUCTS, getBySlug, includesBrush } from '../lib/products';
 import { createOrder } from '../lib/shop.functions';
@@ -20,6 +21,7 @@ export const Route = createFileRoute('/san-pham/$slug')({
 function ProductPage() {
   const product = Route.useLoaderData();
   const [img, setImg] = useState(0);
+  const gallery = PRODUCT_GALLERY[product.slug] ?? [];
   const [qty, setQty] = useState(1);
   const { add } = useCart();
   const { user } = useRouteContext({ from: '__root__' });
@@ -33,14 +35,25 @@ function ProductPage() {
   return (
     <div className="container mx-auto px-4 py-10">
       <div className="grid md:grid-cols-2 gap-10">
-        <div className="space-y-3">
-          <SetVisual product={product} variant={img} className="shadow-md" />
-          <div className="grid grid-cols-4 gap-2">
-            {[0, 1, 2, 3].map(i => (
-              <button key={i} onClick={() => setImg(i)} className={`rounded-xl ring-2 ${img === i ? 'ring-primary' : 'ring-transparent'}`}><SetVisual product={product} variant={i} /></button>
-            ))}
+        {gallery.length > 0 ? (
+          <div className="space-y-3">
+            <PhotoFrame src={gallery[Math.min(img, gallery.length - 1)]} alt={product.name} className="shadow-md" />
+            <div className="grid grid-cols-4 gap-2">
+              {gallery.map((src, i) => (
+                <button key={src} onClick={() => setImg(i)} aria-label={`Ảnh ${i + 1}`} className={`rounded-2xl ring-2 ${img === i ? 'ring-primary' : 'ring-transparent'}`}><PhotoFrame src={src} alt="" small /></button>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="space-y-3">
+            <SetVisual product={product} variant={img} className="shadow-md" />
+            <div className="grid grid-cols-4 gap-2">
+              {[0, 1, 2, 3].map(i => (
+                <button key={i} onClick={() => setImg(i)} className={`rounded-xl ring-2 ${img === i ? 'ring-primary' : 'ring-transparent'}`}><SetVisual product={product} variant={i} /></button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="space-y-6">
           <div>
             <div className="flex gap-2 mb-2">
@@ -51,10 +64,15 @@ function ProductPage() {
           </div>
           <PriceTag product={product} large />
           <div className="rounded-2xl border border-border divide-y divide-border">
-            {product.components.map(c => (
-              <div key={c.kind + c.name} className="p-4 flex gap-3">
+            {product.components.map((c, i) => (
+              <div key={c.kind + c.name} className="p-4 flex gap-3 items-start">
                 <span className="text-xs font-bold text-primary w-16 shrink-0 pt-0.5">{c.kind}</span>
-                <div><p className="font-medium text-sm">{c.name}</p><p className="text-xs text-muted-foreground">Màu: {c.shade}</p></div>
+                <div className="flex-1"><p className="font-medium text-sm">{c.name}</p><p className="text-xs text-muted-foreground">Màu: {c.shade}</p></div>
+                {gallery[i + 1] && (
+                  <button onClick={() => setImg(i + 1)} aria-label={`Xem ảnh ${c.kind}`} className="size-12 shrink-0 rounded-lg overflow-hidden ring-1 ring-border hover:ring-primary">
+                    <img src={gallery[i + 1]} alt={c.name} loading="lazy" className="size-full object-cover" />
+                  </button>
+                )}
               </div>
             ))}
           </div>

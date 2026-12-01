@@ -5,7 +5,7 @@ import { Button } from '@project/components/ui/button';
 import { useCart } from '../lib/cart';
 import { SEASON_INFO, finalPrice, includesBrush, vnd, type Product } from '../lib/products';
 import { GiftIcon } from './Logo';
-import { PRODUCT_IMAGES, REAL_PRODUCT_IMAGES } from '../lib/siteImages';
+import { PRODUCT_IMAGES, REAL_PRODUCT_IMAGES, isIllustration } from '../lib/siteImages';
 
 /** Ảnh minh họa set: bảng màu theo mùa trên nền hộp quà. */
 export function SetVisual({ product, variant = 0, className = '' }: { product: Product; variant?: number; className?: string }) {
@@ -42,6 +42,17 @@ export function SetVisual({ product, variant = 0, className = '' }: { product: P
     <div className={`relative aspect-square rounded-2xl overflow-hidden grid place-items-center bg-gradient-to-br from-muted via-background to-secondary ${className}`}>
       {layouts[variant % layouts.length]}
       {product.season && <span className="absolute bottom-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-white/80 rounded-full px-2 py-0.5">{product.season}</span>}
+    </div>
+  );
+}
+
+/** One photo in a square frame: whole photo visible, blurred copy fills the edges. */
+export function PhotoFrame({ src, alt, className = '', small = false }: { src: string; alt: string; className?: string; small?: boolean }) {
+  return (
+    <div className={`relative aspect-square rounded-2xl overflow-hidden bg-muted ${className}`}>
+      <img src={src} alt="" aria-hidden className="absolute inset-0 size-full object-cover scale-110 blur-xl opacity-70" />
+      <img src={src} alt={alt} loading="lazy" className="relative size-full object-contain" />
+      {!small && isIllustration(src) && <span className="absolute bottom-2 right-2 text-[9px] text-foreground/70 bg-white/75 rounded-full px-1.5 py-0.5">Ảnh minh hoạ</span>}
     </div>
   );
 }
