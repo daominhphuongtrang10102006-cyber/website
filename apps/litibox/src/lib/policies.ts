@@ -56,8 +56,8 @@ export const POLICIES: Policy[] = [
       { type: 'heading', text: '3 phân khúc set rõ nhu cầu' },
       { type: 'cards', cols: 3, items: [
         { icon: 'sparkles', title: 'Set Mini', text: 'Bản mini, khối lượng nhỏ giúp dùng thử đúng tông trước khi nâng cấp.' },
-        { icon: 'box', title: 'Set Tiêu chuẩn', text: 'Bản full-size kèm bộ cọ trang điểm 13 món cho nhu cầu trang điểm hằng ngày.' },
-        { icon: 'gift', title: 'Set Quà tặng', text: 'Hộp quà chỉn chu kèm bộ cọ 13 món và thiệp viết thư tay theo yêu cầu.' },
+        { icon: 'box', title: 'Set Tiêu chuẩn', text: 'Bản full-size kèm bộ cọ trang điểm 6 món cho nhu cầu trang điểm hằng ngày.' },
+        { icon: 'gift', title: 'Set Quà tặng', text: 'Hộp quà chỉn chu kèm bộ cọ 6 món và thiệp viết thư tay theo yêu cầu.' },
       ] },
       { type: 'image', src: SITE_IMAGES.about2, alt: 'Litibox đóng gói đơn hàng kèm thẻ phối màu',
         side: 'Mỗi đơn hàng đều được Litibox đóng gói cẩn thận, kèm thẻ hướng dẫn phối màu theo Personal Color để bạn dùng đúng cách ngay từ lần đầu.' },

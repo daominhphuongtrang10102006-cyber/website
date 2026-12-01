@@ -64,7 +64,7 @@ function Home() {
       <Hero />
       <div className="container mx-auto px-4 space-y-16 mt-16">
         <section>
-          <SectionTitle title="Litibox có gì hot?" sub="Best seller · Set Tiêu chuẩn kèm cọ 13 món, đạt freeship ngay" />
+          <SectionTitle title="Litibox có gì hot?" sub="Best seller · Set Tiêu chuẩn kèm cọ 6 món, đạt freeship ngay" />
           <ProductGrid products={PRODUCTS.filter(p => p.bestSeller)} />
         </section>
         <section>
@@ -72,19 +72,19 @@ function Home() {
           <ProductGrid products={PRODUCTS.filter(p => p.type === 'Mini')} />
         </section>
         <section>
-          <SectionTitle title="Set Quà tặng" sub="Kèm cọ 13 món & thiệp viết tay theo lời chúc của bạn" />
+          <SectionTitle title="Set Quà tặng" sub="Kèm cọ 6 món & thiệp viết tay theo lời chúc của bạn" />
           <div className="mb-6 grid md:grid-cols-[1fr,1.2fr] gap-6 items-center rounded-3xl bg-gradient-to-br from-muted via-background to-secondary p-4 md:p-6">
             <img src={SITE_IMAGES.giftBox} alt="Set Quà tặng Litibox" loading="lazy" className="w-full aspect-square object-cover rounded-2xl shadow-md" />
             <div className="space-y-3 px-2">
               <p className="font-display text-2xl md:text-3xl font-bold">Món quà đúng tông, đúng ý</p>
-              <p className="text-muted-foreground">Hộp quà chỉn chu, bộ cọ 13 món và thiệp viết tay theo lời nhắn của bạn. Chỉ cần chọn mùa của người nhận, Litibox lo phần còn lại.</p>
+              <p className="text-muted-foreground">Hộp quà chỉn chu, bộ cọ 6 món và thiệp viết tay theo lời nhắn của bạn. Chỉ cần chọn mùa của người nhận, Litibox lo phần còn lại.</p>
               <p className="text-sm text-primary font-medium flex items-center gap-2"><Gift className="size-4" />Giảm 35.000đ · Freeship mọi Set Quà tặng</p>
             </div>
           </div>
           <ProductGrid products={PRODUCTS.filter(p => p.type === 'Quà tặng')} />
         </section>
         <section>
-          <SectionTitle title="Mua kèm" sub="Bộ cọ 13 món · 29.000đ · dùng kèm Set Mini (Set Tiêu chuẩn & Quà tặng đã tặng sẵn)" />
+          <SectionTitle title="Mua kèm" sub="Hộp cọ 6 món mini · 59.000đ · dùng kèm Set Mini (Set Tiêu chuẩn & Quà tặng đã tặng sẵn)" />
           <ProductGrid products={PRODUCTS.filter(p => p.type === 'Dụng cụ')} />
         </section>
         <section>
@@ -104,7 +104,7 @@ function Home() {
           </div>
         </section>}
         <section className="grid sm:grid-cols-3 gap-4 text-center">
-          {[[Truck, 'Freeship từ 340.000đ'], [Palette, 'Thẻ phối màu mọi đơn'], [Gift, 'Cọ 13 món & thiệp viết tay']].map(([Icon, t]) => {
+          {[[Truck, 'Freeship từ 340.000đ'], [Palette, 'Thẻ phối màu mọi đơn'], [Gift, 'Cọ 6 món & thiệp viết tay']].map(([Icon, t]) => {
             const I = Icon as typeof Truck;
             return <div key={t as string} className="rounded-3xl bg-muted p-6"><I className="mx-auto size-8 text-primary mb-2" /><p className="font-semibold">{t as string}</p></div>;
           })}

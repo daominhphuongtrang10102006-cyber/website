@@ -122,7 +122,7 @@ function OrderPage() {
         {order.items.map(i => { const p = getProduct(i.productId); if (!p) return null; return (
           <div key={i.productId} className="p-4 flex gap-4 items-center">
             <div className="w-16"><SetVisual product={p} /></div>
-            <div className="flex-1"><p className="font-semibold">{p.name}</p><p className="text-xs text-muted-foreground">{vnd(p.price)} × {i.qty}{includesBrush(p) ? ' · Tặng cọ 13 món' : ''}</p></div>
+            <div className="flex-1"><p className="font-semibold">{p.name}</p><p className="text-xs text-muted-foreground">{vnd(p.price)} × {i.qty}{includesBrush(p) ? ' · Tặng cọ 6 món' : ''}</p></div>
           </div>); })}
         {order.items.some(i => { const t = getProduct(i.productId)?.type; return t && t !== 'Dụng cụ'; }) && <div className="p-4 text-sm text-muted-foreground">+ Thẻ hướng dẫn phối màu theo Personal Color (quà tặng)</div>}
       </div>

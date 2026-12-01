@@ -60,7 +60,7 @@ function ProductPage() {
           </div>
           <ul className="text-sm space-y-1.5">
             <li className="flex gap-2"><Check className="size-4 text-primary" />Tặng thẻ hướng dẫn phối màu theo Personal Color</li>
-            {includesBrush(product) && <li className="flex gap-2"><Gift className="size-4 text-primary" />Tặng kèm bộ cọ trang điểm 13 món</li>}
+            {includesBrush(product) && <li className="flex gap-2"><Gift className="size-4 text-primary" />Tặng kèm bộ cọ trang điểm 6 món</li>}
             {product.type === 'Quà tặng' && <li className="flex gap-2"><Gift className="size-4 text-primary" />Thiệp viết tay theo lời chúc của bạn</li>}
           </ul>
           <div className="flex items-center gap-3">

@@ -71,24 +71,24 @@ export const PRODUCTS: Product[] = [
     c('Son', 'Carslan Son bóng minisize 1g', 'G102 - Hồng đất'), c('Má hồng', 'Mooekiss Má hồng lỏng mờ 6.5g', '01 Quả vả'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
   { id: 'p4', slug: 'mini-winter-cool', type: 'Mini', season: 'Winter Cool', name: 'Set Mini · Winter Cool', price: 259000, voucher: 10000, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V14 - Đỏ thẫm'), c('Má hồng', 'Jill Leen Phấn Má Hồng Đơn Sắc', '18 Plum'), c('Phấn mắt', 'Veecci Bảng Phấn Mắt Mini 10 Ô 4.2g', 'S01 - Bột khói hoa hồng')] },
-  { id: 'p5', slug: 'tieu-chuan-spring-warm', type: 'Tiêu chuẩn', season: 'Spring Warm', name: 'Set Tiêu chuẩn · Spring Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
+  { id: 'p5', slug: 'tieu-chuan-spring-warm', type: 'Tiêu chuẩn', season: 'Spring Warm', name: 'Set Tiêu chuẩn · Spring Warm', price: 374000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son Tint Tinh Chất Hai Tác Dụng 3ml+3ml', 'D08 Trà Vải Ngọt'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '03 Hồng đào'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC05 Bưởi Ngọt')] },
-  { id: 'p6', slug: 'tieu-chuan-autumn-warm', type: 'Tiêu chuẩn', season: 'Autumn Warm', name: 'Set Tiêu chuẩn · Autumn Warm', price: 359000, voucher: 15000, bestSeller: true, components: [
+  { id: 'p6', slug: 'tieu-chuan-autumn-warm', type: 'Tiêu chuẩn', season: 'Autumn Warm', name: 'Set Tiêu chuẩn · Autumn Warm', price: 374000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V19 - Latte Đậu phộng'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '02 Hồng trà'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC01 Hạt Phỉ Cacao')] },
-  { id: 'p7', slug: 'tieu-chuan-summer-cool', type: 'Tiêu chuẩn', season: 'Summer Cool', name: 'Set Tiêu chuẩn · Summer Cool', price: 359000, voucher: 15000, bestSeller: true, components: [
+  { id: 'p7', slug: 'tieu-chuan-summer-cool', type: 'Tiêu chuẩn', season: 'Summer Cool', name: 'Set Tiêu chuẩn · Summer Cool', price: 374000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son bùn lì mịn 2g', 'V13 Sữa muối'), c('Má hồng', 'Jill Leen Má hồng dạng kem', '101 (Milky Foam)'), c('Phấn mắt', 'Veecci Bảng phấn mắt 6 ô 8g', 'S01 Hồng xám bông mịn')] },
-  { id: 'p8', slug: 'tieu-chuan-winter-cool', type: 'Tiêu chuẩn', season: 'Winter Cool', name: 'Set Tiêu chuẩn · Winter Cool', price: 359000, voucher: 15000, bestSeller: true, components: [
+  { id: 'p8', slug: 'tieu-chuan-winter-cool', type: 'Tiêu chuẩn', season: 'Winter Cool', name: 'Set Tiêu chuẩn · Winter Cool', price: 374000, voucher: 15000, bestSeller: true, components: [
     c('Son', 'Mooekiss Son Tint Tinh Chất Hai Tác Dụng 3ml+3ml', 'D07'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '09 Hồng mun'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC02 Socola Trắng Quả Mọng')] },
-  { id: 'p9', slug: 'qua-tang-spring-warm', type: 'Quà tặng', season: 'Spring Warm', name: 'Set Quà tặng · Spring Warm', price: 559000, voucher: 35000, components: [
+  { id: 'p9', slug: 'qua-tang-spring-warm', type: 'Quà tặng', season: 'Spring Warm', name: 'Set Quà tặng · Spring Warm', price: 564000, voucher: 35000, components: [
     c('Son', 'Carslan Son Tint Cấp Ẩm Căng Mọng 4.5g', 'G112 - Hồng cam'), c('Má hồng', 'Judydoll Má hồng dạng kem Liquid Blush Serum', '03 Salmon'), c('Phấn mắt', 'Veecci Bảng phấn mắt 6 ô 8g', 'S04 Phấn hồng bông mịn mờ')] },
-  { id: 'p10', slug: 'qua-tang-autumn-warm', type: 'Quà tặng', season: 'Autumn Warm', name: 'Set Quà tặng · Autumn Warm', price: 539000, voucher: 35000, components: [
+  { id: 'p10', slug: 'qua-tang-autumn-warm', type: 'Quà tặng', season: 'Autumn Warm', name: 'Set Quà tặng · Autumn Warm', price: 534000, voucher: 35000, components: [
     c('Son', 'Judydoll Son Dưỡng Có Màu Stay Shine Lipstick 3g', '105 Đỏ đất, Đỏ trà'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '02 Hồng trà'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC01 Hạt Phỉ Cacao')] },
-  { id: 'p11', slug: 'qua-tang-summer-cool', type: 'Quà tặng', season: 'Summer Cool', name: 'Set Quà tặng · Summer Cool', price: 519000, voucher: 35000, components: [
+  { id: 'p11', slug: 'qua-tang-summer-cool', type: 'Quà tặng', season: 'Summer Cool', name: 'Set Quà tặng · Summer Cool', price: 524000, voucher: 35000, components: [
     c('Son', 'Judydoll Son Tint Bóng Iced Tea Watery Lip Gloss 2.4g', 'N03 Ổi hồng'), c('Má hồng', 'Mooekiss Má hồng lỏng mờ / lì mịn 6.5g', '01 Quả vả'), c('Phấn mắt', 'Veecci Bảng phấn mắt 6 ô 8g', 'S01 Hồng xám bông mịn')] },
-  { id: 'p12', slug: 'qua-tang-winter-cool', type: 'Quà tặng', season: 'Winter Cool', name: 'Set Quà tặng · Winter Cool', price: 509000, voucher: 35000, components: [
+  { id: 'p12', slug: 'qua-tang-winter-cool', type: 'Quà tặng', season: 'Winter Cool', name: 'Set Quà tặng · Winter Cool', price: 524000, voucher: 35000, components: [
     c('Son', 'Carslan Son Tint Cấp Ẩm Căng Mọng 4.5g', 'G107 - Đỏ rượu vang'), c('Má hồng', 'Mooekiss Phấn má đơn sắc Lãng Mạn Đa Sắc 5g', '09 Hồng mun'), c('Phấn mắt', 'Jill Leen Bảng phấn mắt 9 ô 9g', 'CC02 Socola Trắng Quả Mọng')] },
-  { id: 'p13', slug: 'bo-co-13-mon', type: 'Dụng cụ', name: 'Bộ cọ trang điểm 13 món', price: 29000, voucher: 0, components: [
-    c('Dụng cụ', 'Bộ cọ trang điểm cá nhân 13 món', 'Mua kèm Set Mini · đã tặng sẵn trong Set Tiêu chuẩn & Quà tặng')] },
+  { id: 'p13', slug: 'hop-co-6-mon', type: 'Dụng cụ', name: 'Hộp cọ trang điểm 6 món mini', price: 59000, voucher: 0, components: [
+    c('Dụng cụ', 'Hộp cọ trang điểm 6 món mini tiện lợi', 'Mua kèm Set Mini · đã tặng sẵn trong Set Tiêu chuẩn & Quà tặng')] },
 ];
 
 export const BRUSH_ID = 'p13';

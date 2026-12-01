@@ -18,9 +18,9 @@ import { Logo } from './Logo';
 
 const ANNOUNCEMENTS = [
   'Freeship đơn từ 340.000đ · Bao ship trọn bộ Set Tiêu chuẩn & Set Quà tặng · Tặng thẻ phối màu mọi đơn',
-  'Nâng cấp makeup chuẩn sắc: Set Tiêu chuẩn & Quà tặng kèm cọ 13 món · Quà tặng có thiệp viết tay riêng',
+  'Nâng cấp makeup chuẩn sắc: Set Tiêu chuẩn & Quà tặng kèm cọ 6 món · Quà tặng có thiệp viết tay riêng',
   'Chưa biết hợp tông nào? Chơi quiz 7 câu chốt ngay set Spring / Autumn / Summer / Winter chỉ trong 60 giây',
-  'Giảm ngay đến 35.000đ theo gói · Đơn từ 340.000đ tự động freeship (áp dụng mọi Set Tiêu chuẩn 344k & Set Quà tặng)',
+  'Giảm ngay đến 35.000đ theo gói · Đơn từ 340.000đ tự động freeship (áp dụng mọi Set Tiêu chuẩn 359k & Set Quà tặng)',
 ];
 
 const NAV = [

@@ -17,7 +17,7 @@ export const Route = createFileRoute('/goc-phoi-mau')({
 
 const SET_NOTE: Record<Layout['set'], string | null> = {
   Mini: null,
-  'Tiêu chuẩn': 'Kèm cọ 13 món',
+  'Tiêu chuẩn': 'Kèm cọ 6 món',
   'Quà tặng': 'Kèm cọ & thiệp',
 };
 
@@ -189,7 +189,7 @@ function ColorCorner() {
         </div>
         <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm opacity-90">
           <span className="flex items-center gap-1.5"><Palette className="size-4" />Tặng thẻ phối màu mọi đơn</span>
-          <span className="flex items-center gap-1.5"><Brush className="size-4" />Kèm cọ 13 món ở Set Tiêu chuẩn & Quà tặng</span>
+          <span className="flex items-center gap-1.5"><Brush className="size-4" />Kèm cọ 6 món ở Set Tiêu chuẩn & Quà tặng</span>
           <span className="flex items-center gap-1.5"><Truck className="size-4" />Freeship đơn từ 340.000đ</span>
         </p>
       </section>
