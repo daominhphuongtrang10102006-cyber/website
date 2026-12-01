@@ -39,6 +39,7 @@ export const PRODUCT_GALLERY: Record<string, string[]> = {
   'qua-tang-spring-warm': [BASE + 'bqTnMh4Juh9V57oGFg6Zr4/spring-gift.png', BASE + 'pPi8FknkXKKyTfcUxErQVg/carslan-4.5g-g112.jpg', BASE + 'noodQRG8dtDQ4uXTo2xra6/SP-JD-03.jpg', BASE + '4rtG2E5FKaGLKGXNeeXXMG/SP-VC-S04.jpg'],
   'qua-tang-autumn-warm': [BASE + 'bS17T5YZrxsPj12k9rfdQd/autumn-gift.png', BASE + 'eYotA5JbKzfAroXY6gM8Th/AT-JD-105.jpg', BASE + 'bQmbv2vZdVSzE3VwXFrap7/AT-Mooekiss-02-Hong-tra.jpg', BASE + '87M23CNE2rvCRKv9eMRVzu/AT-JL-CC01.jpg'],
   'qua-tang-summer-cool': [BASE + '4AXNMXj5hJLhouvEEFjNNE/summer-gift.png', BASE + 'iQnJngLcSUse4bjtge3qx3/SM-JD-N03.jpg', BASE + 's6KaMQznuAjsDXMnUCeKLm/SM-Mooekiss-01-Qua-va.jpg', BASE + 'jTaJGuufqnntssMJwsbH8c/SM-VC-S01.jpg'],
+  'hop-co-6-mon': [BASE + 'o9pAsTxYrVFNC82ys3PBtE/Ca-1.jpg', BASE + 'ebHq6jPy3nxTKDraBWa1m5/Ca-2.png', BASE + 'xBnkRfvBrr618etAqw88Qz/Ca-3.jpg'],
   'qua-tang-winter-cool': [BASE + '9vAQsjVZb9CevR4TPSLsDk/winter-gift.png', BASE + '51WPE1Jxsdryc4JsoHLpqV/carslan-4.5g-g107.jpg', BASE + 'pzc8cvafs86SvV5Qx6AiCk/Mooekiss-09-Hong-mun.jpg', BASE + 'h26fJ5oBJKWwV1WcCaCawi/JL-CC02.jpg'],
 };
 
