@@ -53,7 +53,7 @@ function InfoTab({ p }: { p: Profile }) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       <Field label="Tên"><Input value={f.fullName} onChange={e => setF({ ...f, fullName: e.target.value })} /></Field>
-      <Field label="ID"><Input value={p.userId} readOnly className="bg-muted text-xs" /></Field>
+      <Field label="ID"><Input value={p.userId} readOnly className="bg-muted" /></Field>
       <Field label="Ngày sinh"><Input type="date" value={f.birthDate} onChange={e => setF({ ...f, birthDate: e.target.value })} /></Field>
       <Field label="Email"><Input value={p.email} readOnly className="bg-muted" /></Field>
       <Field label="Số điện thoại"><Input value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} />{err && <p className="text-xs text-destructive">{err}</p>}</Field>

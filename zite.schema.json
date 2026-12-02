@@ -350,6 +350,15 @@
             "type": "single_line_text",
             "template": {}
           }
+        },
+        {
+          "id": "fkxTZgd8jgw",
+          "sdkName": "customerNumber",
+          "definition": {
+            "name": "Customer Number",
+            "type": "autonumber",
+            "template": {}
+          }
         }
       ]
     },

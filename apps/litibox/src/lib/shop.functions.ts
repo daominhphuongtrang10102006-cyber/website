@@ -22,9 +22,13 @@ const profileFields = z.object({
 export const getMyProfile = signedInFn({ method: 'GET', description: 'Hồ sơ của người đang đăng nhập (null nếu chưa đăng nhập)' })
   .handler(async ({ context }) => {
     if (!context.user) return null;
-    const p = await findProfile(context.user.id);
+    let p = await findProfile(context.user.id);
+    if (!p) {
+      await zite.customerProfiles.bulkCreate({ records: [{ user: context.user.id }], matchOn: ['user'] });
+      p = await findProfile(context.user.id);
+    }
     return {
-      userId: context.user.id,
+      userId: p?.customerNumber != null ? String(p.customerNumber) : '',
       email: context.user.email,
       fullName: p?.fullName ?? context.user.name ?? '',
       birthDate: p?.birthDate ?? '',

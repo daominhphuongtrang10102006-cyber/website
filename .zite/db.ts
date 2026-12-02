@@ -153,6 +153,8 @@ export type CustomerProfilesRecordType = {
   paymentMethod?: string;
   bankName?: string;
   bankAccount?: string;
+  /** Read-only. "Customer Number" */
+  customerNumber?: number;
 };
 
 /** What you may write when creating or updating a record in the "Customer Profiles" table. */
