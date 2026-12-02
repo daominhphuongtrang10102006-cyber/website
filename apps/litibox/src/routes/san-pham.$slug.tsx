@@ -67,7 +67,7 @@ function ProductPage() {
             {product.components.map((c, i) => (
               <div key={c.kind + c.name} className="p-4 flex gap-3 items-start">
                 <span className="text-xs font-bold text-primary w-16 shrink-0 pt-0.5">{c.kind}</span>
-                <div className="flex-1"><p className="font-medium text-sm">{c.name}</p><p className="text-xs text-muted-foreground">Màu: {c.shade}</p></div>
+                <div className="flex-1"><p className="font-medium text-sm">{c.name}</p>{c.shade && <p className="text-xs text-muted-foreground">Màu: {c.shade}</p>}</div>
                 {gallery[i + 1] && (
                   <button onClick={() => setImg(i + 1)} aria-label={`Xem ảnh ${c.kind}`} className="size-12 shrink-0 rounded-lg overflow-hidden ring-1 ring-border hover:ring-primary">
                     <img src={gallery[i + 1]} alt={c.name} loading="lazy" className="size-full object-cover" />

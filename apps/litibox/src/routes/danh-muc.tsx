@@ -23,7 +23,7 @@ function Catalog() {
   const list = PRODUCTS.filter(p => (!type || p.type === type) && (!season || p.season === season));
   return (
     <div className="container mx-auto px-4 py-10">
-      <SectionTitle title="Danh mục sản phẩm" sub="3 nhóm set · 4 nhóm Personal Color · bộ cọ mua kèm" />
+      <SectionTitle title="Danh mục sản phẩm" sub="3 nhóm set · 4 nhóm Personal Color · bộ cọ bán lẻ" />
       <div className="space-y-3 mb-8">
         <div className="flex flex-wrap gap-2 items-center"><span className="text-sm font-semibold w-24">Loại set</span>
           <Chip active={!type} search={{ season }}>Tất cả</Chip>

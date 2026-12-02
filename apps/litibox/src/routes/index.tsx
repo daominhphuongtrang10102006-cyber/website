@@ -84,7 +84,7 @@ function Home() {
           <ProductGrid products={PRODUCTS.filter(p => p.type === 'Quà tặng')} />
         </section>
         <section>
-          <SectionTitle title="Mua kèm" sub="Hộp cọ 6 món mini · 59.000đ · dùng kèm Set Mini (Set Tiêu chuẩn & Quà tặng đã tặng sẵn)" />
+          <SectionTitle title="Mua kèm" sub="Hộp cọ 6 món mini · 59.000đ" />
           <ProductGrid products={PRODUCTS.filter(p => p.type === 'Dụng cụ')} />
         </section>
         <section>
