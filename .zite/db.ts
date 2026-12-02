@@ -92,7 +92,7 @@ export type OrdersRecordType = {
   /** Primary field. "Order Code" */
   orderCode?: string;
   customer?: string | string[];
-  status?: "Chờ xác nhận" | "Đang đóng gói" | "Đang giao" | "Đã giao" | "Đổi trả" | "Đã huỷ" | string;
+  status?: "Chờ xác nhận" | "Đang đóng gói" | "Đang giao" | "Đã giao" | "Đổi trả" | "Đã huỷ" | "Chờ shop duyệt" | string;
   items?: string;
   /** "Subtotal". Value is a raw number; display as currency with symbol "đ", 0 decimal places, format: local (e.g. 1,000,000.50) */
   subtotal?: number;
@@ -119,7 +119,7 @@ export type OrdersRecordType = {
 export type OrdersRecordInput = {
   orderCode: string | null;
   customer: string | string[] | null;
-  status: "Chờ xác nhận" | "Đang đóng gói" | "Đang giao" | "Đã giao" | "Đổi trả" | "Đã huỷ" | string | null;
+  status: "Chờ xác nhận" | "Đang đóng gói" | "Đang giao" | "Đã giao" | "Đổi trả" | "Đã huỷ" | "Chờ shop duyệt" | string | null;
   items: string | null;
   subtotal: string | number | null;
   discount: string | number | null;

@@ -12,6 +12,7 @@ export const fmtDate = (s: string) => (s ? dtf.format(new Date(s)) : '—');
 
 const STATUS_STYLE: Record<string, string> = {
   'Chờ xác nhận': 'bg-amber-100 text-amber-900',
+  'Chờ shop duyệt': 'bg-orange-100 text-orange-900',
   'Đang đóng gói': 'bg-sky-100 text-sky-900',
   'Đang giao': 'bg-indigo-100 text-indigo-900',
   'Đã giao': 'bg-emerald-100 text-emerald-900',

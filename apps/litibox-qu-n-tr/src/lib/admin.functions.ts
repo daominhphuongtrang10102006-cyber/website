@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { signedInFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 
-export const ORDER_STATUSES = ['Chờ xác nhận', 'Đang đóng gói', 'Đang giao', 'Đã giao', 'Đổi trả', 'Đã huỷ'] as const;
+export const ORDER_STATUSES = ['Chờ xác nhận', 'Chờ shop duyệt', 'Đang đóng gói', 'Đang giao', 'Đã giao', 'Đổi trả', 'Đã huỷ'] as const;
 export const SUPPORT_STATUSES = ['Mới', 'Đang xử lý', 'Đã trả lời'] as const;
 const PAGE = 20;
 

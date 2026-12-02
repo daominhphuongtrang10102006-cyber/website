@@ -65,6 +65,11 @@
                   "value": "tp3q",
                   "label": "Đã huỷ",
                   "color": "yellow"
+                },
+                {
+                  "value": "gAK8",
+                  "label": "Chờ shop duyệt",
+                  "color": "orange"
                 }
               ],
               "disableColors": false

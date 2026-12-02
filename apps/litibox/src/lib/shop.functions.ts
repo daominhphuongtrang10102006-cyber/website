@@ -98,7 +98,8 @@ export const getMyOrder = signedInFn({ method: 'GET', description: 'Chi tiết m
   .handler(async ({ data, context }) => toOrderView(await myOrder(data.id, context.user.id)));
 
 const NEXT: Record<string, Record<string, string>> = {
-  'Chờ xác nhận': { confirm: 'Đang đóng gói', cancel: 'Đã huỷ' },
+  'Chờ xác nhận': { confirm: 'Chờ shop duyệt', cancel: 'Đã huỷ' },
+  'Chờ shop duyệt': { cancel: 'Đã huỷ' },
   'Đang đóng gói': { cancel: 'Đã huỷ' },
   'Đang giao': { cancel: 'Đã huỷ' },
   'Đã giao': { return: 'Đổi trả' },

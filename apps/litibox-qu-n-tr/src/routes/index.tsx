@@ -47,7 +47,7 @@ function Home() {
 function Stats() {
   const { data } = useSuspenseQuery(statsQuery);
   const cards = [
-    { label: 'Chờ xác nhận', value: String(data.counts['Chờ xác nhận'] ?? 0), hint: 'cần kiểm tra & xử lý' },
+    { label: 'Chờ shop duyệt', value: String(data.counts['Chờ shop duyệt'] ?? 0), hint: 'khách đã xác nhận, cần kiểm tra' },
     { label: 'Đơn hôm nay', value: String(data.today), hint: 'đặt từ 0h hôm nay' },
     { label: 'Doanh thu tháng này', value: vnd(data.monthRevenue), hint: 'không tính đơn huỷ' },
     { label: 'Tổng doanh thu', value: vnd(data.revenue), hint: 'không tính đơn huỷ' },
