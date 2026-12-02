@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { publicFn, signedInFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 import { getProduct, priceCart } from './products';
-import { findProfile, toOrderView } from './shop.server';
+import { customerStatus, findProfile, toOrderView } from './shop.server';
 
 const profileFields = z.object({
   fullName: z.string().max(120).optional(),
@@ -131,7 +131,7 @@ export const updateMyOrder = signedInFn({ method: 'POST', description: 'Chuyển
     }
     if (data.returnReason) record.returnReason = data.returnReason;
     await zite.orders.update({ id: o.id, record });
-    return { status: next };
+    return { status: customerStatus(next) };
   });
 
 export const lookupOrder = publicFn({ method: 'GET', description: 'Tra cứu trạng thái đơn bằng mã đơn và số điện thoại' })

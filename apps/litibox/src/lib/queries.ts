@@ -6,4 +6,4 @@ export const ordersQuery = queryOptions({ queryKey: ['orders', 'mine'], queryFn:
 export const orderQuery = (id: string) => queryOptions({ queryKey: ['orders', 'detail', id], queryFn: () => getMyOrder({ data: { id } }) });
 export const consultationsQuery = queryOptions({ queryKey: ['aiConsultations', 'mine'], queryFn: () => listMyConsultations() });
 
-export const ORDER_STATUSES = ['Chờ xác nhận', 'Chờ shop duyệt', 'Đang đóng gói', 'Đang giao', 'Đã giao', 'Đổi trả', 'Đã huỷ'] as const;
+export const ORDER_STATUSES = ['Chờ xác nhận', 'Shop đang xác nhận', 'Đang đóng gói', 'Đang giao', 'Đã giao', 'Đổi trả', 'Đã huỷ'] as const;

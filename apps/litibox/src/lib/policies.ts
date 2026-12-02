@@ -83,7 +83,7 @@ export const POLICIES: Policy[] = [
         { title: 'Xác nhận đơn hàng', text: 'Kiểm tra đơn vị vận chuyển (Giao hàng nhanh – GHN, ước tính giao sau 5 ngày kể từ ngày đặt), chọn hình thức thanh toán (Tiền mặt hoặc Chuyển khoản ngân hàng) và bấm Xác nhận đặt hàng.' },
         { title: 'Theo dõi hành trình', text: 'Vào Tài khoản → Đơn hàng, hoặc mục Tra cứu đơn hàng để xem đơn đang ở bước nào.' },
       ] },
-      { type: 'flow', label: 'Các trạng thái đơn hàng', items: ['Chờ xác nhận', 'Chờ shop duyệt', 'Đang đóng gói', 'Đang giao', 'Đã giao'] },
+      { type: 'flow', label: 'Các trạng thái đơn hàng', items: ['Chờ xác nhận', 'Shop đang xác nhận', 'Đang đóng gói', 'Đang giao', 'Đã giao'] },
     ],
   },
   {
@@ -136,7 +136,7 @@ export const POLICIES: Policy[] = [
         { title: 'Gửi hình ảnh cho shop', text: `Liên hệ CSKH kèm hình ảnh/video thực tế của sản phẩm. ${HOTLINE_NOTE}.` },
       ] },
       { type: 'note', tone: 'info', title: 'Muốn huỷ đơn chưa giao?', bullets: [
-        'Đơn đang ở Chờ xác nhận, Chờ shop duyệt, Đang đóng gói hoặc Đang giao: bấm Hủy đơn, đơn sẽ chuyển thẳng sang Đã huỷ.',
+        'Đơn đang ở Chờ xác nhận, Shop đang xác nhận, Đang đóng gói hoặc Đang giao: bấm Hủy đơn, đơn sẽ chuyển thẳng sang Đã huỷ.',
         'Đơn đã ở Đã giao: chọn lý do đổi trả, hệ thống ghi nhận yêu cầu và chuyển đơn sang trạng thái hủy/đổi trả theo quy trình.',
       ] },
     ],

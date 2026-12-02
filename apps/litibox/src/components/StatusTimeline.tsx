@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 
-const FLOW = ['Chờ xác nhận', 'Chờ shop duyệt', 'Đang đóng gói', 'Đang giao', 'Đã giao'];
+const FLOW = ['Chờ xác nhận', 'Shop đang xác nhận', 'Đang đóng gói', 'Đang giao', 'Đã giao'];
 
 export function StatusTimeline({ status }: { status: string }) {
   if (status === 'Đã huỷ' || status === 'Đổi trả') {
