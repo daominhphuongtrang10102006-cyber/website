@@ -105,7 +105,7 @@ function CartPage() {
       </div>
       <aside className="rounded-3xl border border-border bg-card p-6 h-fit space-y-3 lg:sticky lg:top-40">
         <p className="font-semibold text-lg">Tóm tắt đơn</p>
-        <Row l="Tổng tiền (giá niêm yết)" v={vnd(price.subtotal)} />
+        <Row l="Tổng tiền" v={vnd(price.subtotal)} />
         <Row l="Voucher gói" v={'-' + vnd(price.discount)} />
         <Row l="Phí vận chuyển" v={price.freeship ? 'Miễn phí' : vnd(price.shippingFee)} />
         <div className="border-t border-border pt-3"><Row l="Thanh toán" v={vnd(price.total)} bold /></div>
