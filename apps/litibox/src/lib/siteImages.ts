@@ -10,7 +10,7 @@ export const SITE_IMAGES = {
   hero: BASE + 'wP6qRBGNC2D5WVQUCfC2wy/ai-generated-1796003180583.png',
   giftBox: BASE + 'r86jsyuPEzYeT8oKKKFvEe/summer-gift.png',
   about1: BASE + 'vGQ9VrpY5jGXoupVaDpxps/ai-generated-1796003178888.png',
-  about2: BASE + '9wYBm3srophcbUaCL8ZAE8/ai-generated-1796003185035.png',
+  about2: BASE + '2r4nePEP6gtHS6ZniJpp6z/tha-phai-mAu.png',
   /** Brand cover (LiTi Box logo banner) — set once the image is uploaded to the "about-cover" row. */
   aboutCover: BASE + '4nH9dA8KnjskYFKnDhYNaV/BAA.jpg',
 };
@@ -33,9 +33,9 @@ export const PRODUCT_GALLERY: Record<string, string[]> = {
   'mini-summer-cool': [BASE + '6K4bj8Za86Q5PxNVRSwUzn/summer-mini.jpg', BASE + '1B9vjEWXwgvoH7S67oHJ8C/MN-SM-CL-G102.jpg', BASE + '5L33RcZ5nGLUx2y7mVVv11/SM-Mooekiss-01-Qua-va.jpg', BASE + 'kc2m3MdEZ7S3KCozGk4zKi/MN-SM-VC-S01.jpg'],
   'mini-winter-cool': [BASE + '4DMg4s9ic8J8A9WV4DMeNH/winter-mini.jpg', BASE + 'rizZgZgqS5KijkZTAHqDab/MN-WT-Mooekiss-V14.jpg', BASE + 'u7mcMiPNgWHL8MVE25H5Jp/MN-WT-JL-18.jpg', BASE + 'aud3ACr8KPXJuegcLvgfxH/MN-SM-VC-S01.jpg'],
   'tieu-chuan-spring-warm': [BASE + 'dvMx47MQbLsToWBLnYmR9Y/spring-std.jpg', BASE + 'vBP3V46hg2EE2BQKppQjwa/STD-SP-Mooekiss-D08.jpg', BASE + '1bdo1nNUNeqADaHUtD2WNF/STD-SP-Mooekiss-03.jpg', BASE + '2ULHMzc13JUegUqQNv7yZx/STD-SP-JL-CC05.jpg'],
-  'tieu-chuan-autumn-warm': [BASE + 'qe5SqncxwUrNZ921D9acYa/autumn-std.jpg', BASE + 'ngkkL86kzBSPAAM5Mr6hGS/STD-AT-Mooekiss-V19.jpg', BASE + 'kBZHFaruGcY4uSDaswu2vW/AT-Mooekiss-02-Hong-tra.jpg', BASE + 'gimuFGwa7xEkjuvUMAuo9h/AT-JL-CC01.jpg'],
-  'tieu-chuan-summer-cool': [BASE + 'fJWTPKSSGEK1Sd9pKM455a/ai-generated-1796003182648.png', BASE + 'j67oncAzoGrGUw4bvt3MFE/STD-SM-Mooekiss-V13.jpg', BASE + '2hpKrYCzE8dGJBiLdiesPj/STD-SM-JL-101.jpg', BASE + 'k9JwRZ3B5Hyt4DjLJeHYbv/SM-VC-S01.jpg'],
-  'tieu-chuan-winter-cool': [BASE + 'v2ebi3742c6ZgcRWdCRQhF/ai-generated-1796003182954.png', BASE + 'xrgJ4hxZ9ux8bYKuCwd8ra/STD-WT-Mooekiss-D07.jpg', BASE + 'wYBnKa75B7mr4u1aBBF85A/Mooekiss-09-Hong-mun.jpg', BASE + '5woZGNZ4YU4JRjtzWadEdE/JL-CC02.jpg'],
+  'tieu-chuan-autumn-warm': [BASE + 'etPd2fU9wHsnCFsiVnoB3w/autumn-std.jpg', BASE + 'm8WYub3Sc52Ru6Z89undTo/STD-AT-Mooekiss-D11.jpg', BASE + 'dNcaiQHZdxBhfx4S1qXwqv/AT-Mooekiss-02-Hong-tra.jpg', BASE + 'hwxh85wWjrNsgaNwPqobYY/AT-JL-CC01.jpg'],
+  'tieu-chuan-summer-cool': [BASE + 'i41bkUVDnhFpU9t4zDyPGp/summer-std.jpg', BASE + '8HR5BFRwGVQ6umr7akgeHZ/STD-SM-Mooekiss-D12.jpg', BASE + '2Y36VbsiwdeCxqGHXWdQRe/STD-SM-JL-101.jpg', BASE + 'ver6VcV1fnU7uzZV31fFpF/SM-VC-S01.jpg'],
+  'tieu-chuan-winter-cool': [BASE + 'sewkBt2UVy24YnoFfYvAsC/winter-std.jpg', BASE + 'mUNsGgwQGXZQwttm3bvpa4/STD-WT-Mooekiss-D07.jpg', BASE + 'nEDDh6UjA1oUaLxL4wtJBT/Mooekiss-09-Hong-mun.jpg', BASE + 'ifuJ3wiAwdiKfA4sMN4vCc/JL-CC02.jpg'],
   'qua-tang-spring-warm': [BASE + 'bqTnMh4Juh9V57oGFg6Zr4/spring-gift.png', BASE + 'pPi8FknkXKKyTfcUxErQVg/carslan-4.5g-g112.jpg', BASE + 'noodQRG8dtDQ4uXTo2xra6/SP-JD-03.jpg', BASE + '4rtG2E5FKaGLKGXNeeXXMG/SP-VC-S04.jpg'],
   'qua-tang-autumn-warm': [BASE + 'bS17T5YZrxsPj12k9rfdQd/autumn-gift.png', BASE + 'eYotA5JbKzfAroXY6gM8Th/AT-JD-105.jpg', BASE + 'bQmbv2vZdVSzE3VwXFrap7/AT-Mooekiss-02-Hong-tra.jpg', BASE + '87M23CNE2rvCRKv9eMRVzu/AT-JL-CC01.jpg'],
   'qua-tang-summer-cool': [BASE + '4AXNMXj5hJLhouvEEFjNNE/summer-gift.png', BASE + 'iQnJngLcSUse4bjtge3qx3/SM-JD-N03.jpg', BASE + 's6KaMQznuAjsDXMnUCeKLm/SM-Mooekiss-01-Qua-va.jpg', BASE + 'jTaJGuufqnntssMJwsbH8c/SM-VC-S01.jpg'],
