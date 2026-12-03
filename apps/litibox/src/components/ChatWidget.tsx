@@ -236,7 +236,7 @@ export function ChatWidget() {
               <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-400 ring-2 ring-primary" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold leading-tight">Liti · Bạn thân mê makeup</p>
+              <p className="font-semibold leading-tight">Litibox</p>
               <p className="text-xs opacity-80">Thường trả lời trong vài giây</p>
             </div>
             <button aria-label="Gặp người bán" title="Gặp người bán" onClick={connectSeller} className="flex items-center gap-1 rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-1 text-xs font-medium">
