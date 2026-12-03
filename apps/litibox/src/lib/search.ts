@@ -2,7 +2,7 @@ import { PRODUCTS, finalPrice, type Product, type Season, type SetType } from '.
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 
-export interface SearchIntent { season?: Season; type?: SetType; maxPrice?: number; keywords: string[]; need?: string }
+export interface SearchIntent { season?: Season; type?: SetType; maxPrice?: number; minPrice?: number; keywords: string[]; need?: string }
 
 export function parseQuery(raw: string): SearchIntent {
   const q = norm(raw);
@@ -18,6 +18,8 @@ export function parseQuery(raw: string): SearchIntent {
   if (/daily|hang ngay|di hoc|di lam/.test(q)) intent.need = 'Daily';
   const m = q.match(/(duoi|<|toi da|max|khong qua)\s*(\d+(?:[.,]\d+)?)\s*(k|nghin|ngan|000|d)?/);
   if (m) { let n = parseFloat(m[2].replace(',', '.')); if (n < 10000) n *= 1000; intent.maxPrice = n; }
+  const mn = q.match(/(tren|>|tu|it nhat|min|hon)\s*(\d+(?:[.,]\d+)?)\s*(k|nghin|ngan|000|d)?/);
+  if (mn) { let n = parseFloat(mn[2].replace(',', '.')); if (n < 10000) n *= 1000; intent.minPrice = n; }
   const kw: [RegExp, string][] = [[/dang kem|kem\b/, 'kem'], [/bong/, 'bong'], [/\bli\b|li min|matte/, 'li'], [/tint/, 'tint'], [/long/, 'long'], [/duong/, 'duong']];
   for (const [re, k] of kw) if (re.test(q)) intent.keywords.push(k);
   return intent;
@@ -33,8 +35,9 @@ export function searchProducts(raw: string) {
     if (intent.type) score += p.type === intent.type ? 4 : -2;
     if (intent.need === 'Daily' && (p.type === 'Tiêu chuẩn' || p.type === 'Mini')) score += 2;
     if (intent.maxPrice !== undefined) score += finalPrice(p) <= intent.maxPrice ? 3 : -20;
+    if (intent.minPrice !== undefined) score += finalPrice(p) >= intent.minPrice ? 3 : -20;
     for (const k of intent.keywords) if (text.includes(k)) score += 2;
-    if (!intent.season && !intent.type && !intent.keywords.length && intent.maxPrice === undefined && q) {
+    if (!intent.season && !intent.type && !intent.keywords.length && intent.maxPrice === undefined && intent.minPrice === undefined && q) {
       score += q.split(/\s+/).filter(w => w.length > 1 && text.includes(w)).length * 2;
     }
     if (p.type === 'Dụng cụ' && intent.type !== 'Dụng cụ') score -= 3;
@@ -49,6 +52,7 @@ export function describeIntent(i: SearchIntent) {
   if (i.type) parts.push(i.type === 'Dụng cụ' ? 'Bộ cọ' : 'Set ' + i.type);
   if (i.need) parts.push(i.need);
   if (i.maxPrice) parts.push('≤ ' + i.maxPrice.toLocaleString('vi-VN') + 'đ (sau giảm)');
+  if (i.minPrice) parts.push('≥ ' + i.minPrice.toLocaleString('vi-VN') + 'đ (sau giảm)');
   if (i.keywords.length) parts.push('ưu tiên: ' + i.keywords.join(', '));
   return parts;
 }

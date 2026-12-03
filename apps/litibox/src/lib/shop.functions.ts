@@ -141,7 +141,7 @@ export const lookupOrder = signedInFn({ method: 'GET', description: 'Tra cứu t
     const digits = (s: string) => s.replace(/\D/g, '');
     if (!o || digits(o.recipientPhone ?? '') !== digits(data.phone)) return null;
     const v = toOrderView(o);
-    return { orderCode: v.orderCode, status: v.status, items: v.items, total: v.total, estimatedDelivery: v.estimatedDelivery, shippingCarrier: v.shippingCarrier, createdAt: v.createdAt };
+    return { orderCode: v.orderCode, status: v.status, items: v.items, total: v.total, estimatedDelivery: v.estimatedDelivery, shippingCarrier: v.shippingCarrier, createdAt: v.createdAt, paymentMethod: v.paymentMethod, paid: v.status === 'Đã giao' || v.paymentMethod !== 'Tiền mặt' };
   });
 
 export const logConsultation = signedInFn({ method: 'POST', description: 'Lưu lịch sử tư vấn AI (tìm kiếm thông minh) cho người đã đăng nhập' })

@@ -135,6 +135,11 @@ function OrderList({ orders }: { orders: OrderView[] }) {
   );
 }
 
+function shortQuery(q: string) {
+  const first = q.split('\n').find(l => l.startsWith('Khách:')) ?? q;
+  return first.replace(/^Khách:\s*/, '').slice(0, 80);
+}
+
 function HistoryTab() {
   const { data: orders } = useSuspenseQuery(ordersQuery);
   const { data: logs } = useSuspenseQuery(consultationsQuery);
@@ -143,10 +148,9 @@ function HistoryTab() {
     <div className="grid lg:grid-cols-2 gap-6">
       <section><h3 className="font-semibold mb-3">Lịch sử mua hàng</h3>{bought.length ? <OrderList orders={bought} /> : <p className="text-sm text-muted-foreground">Chưa có.</p>}</section>
       <section><h3 className="font-semibold mb-3">Lịch sử tư vấn AI</h3>
-        {logs.length ? <div className="space-y-3">{logs.map(l => (
-          <Link key={l.id} to="/tim-kiem" search={{ q: l.query }} className="block rounded-2xl border border-border p-4 hover:border-primary">
-            <p className="text-sm font-medium">“{l.query}”</p><p className="text-xs text-muted-foreground mt-1">{l.summary}</p>
-            <p className="text-[11px] text-muted-foreground mt-1">{l.createdAt.slice(0, 10)}</p>
+        {logs.length ? <div className="space-y-2 max-h-96 overflow-y-auto">{logs.map(l => (
+          <Link key={l.id} to="/tim-kiem" search={{ q: shortQuery(l.query) }} className="block rounded-xl border border-border px-3 py-2 hover:border-primary">
+            <div className="flex justify-between gap-3"><p className="text-sm font-medium line-clamp-1">“{shortQuery(l.query)}”</p><span className="text-[11px] text-muted-foreground shrink-0">{l.createdAt.slice(0, 10)}</span></div><p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{l.summary}</p>
           </Link>))}</div> : <p className="text-sm text-muted-foreground">Dùng thanh tìm kiếm thông minh để được tư vấn.</p>}
       </section>
     </div>

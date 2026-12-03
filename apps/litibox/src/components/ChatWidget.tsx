@@ -7,7 +7,34 @@ import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Textarea } from '@project/components/ui/textarea';
 import { Markdown } from '@project/components/markdown';
+import { Link } from '@tanstack/react-router';
 import { askLiti, requestSeller } from '../lib/shop.functions';
+import { PRODUCTS, type Product } from '../lib/products';
+
+const nz = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const TYPE_KW: Record<string, RegExp> = { 'Mini': /\bmini\b/, 'Tiêu chuẩn': /tieu chuan/, 'Quà tặng': /qua tang/ };
+function mentionedProducts(text: string): Product[] {
+  const lines = nz(text).split(/\n|\.\s/);
+  const found = PRODUCTS.filter(p => {
+    const re = TYPE_KW[p.type]; const season = nz(p.season ?? '');
+    return re && season && lines.some(l => re.test(l) && l.includes(season));
+  });
+  return found.slice(0, 4);
+}
+
+function ProductLinks({ text }: { text: string }) {
+  const items = mentionedProducts(text);
+  if (!items.length) return null;
+  return (
+    <div className="pl-9 flex flex-wrap gap-1.5">
+      {items.map(p => (
+        <Link key={p.id} to="/san-pham/$slug" params={{ slug: p.slug }} className="text-[13px] rounded-full bg-primary text-primary-foreground px-3 py-1.5 hover:opacity-90">
+          Xem {p.name} →
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 type Msg = { role: 'user' | 'ai'; text: string; suggestions?: string[]; handoff?: boolean };
 
@@ -187,6 +214,7 @@ export function ChatWidget() {
                           <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-4 prose-li:my-1 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
                         </div>
                       </div>
+                      <ProductLinks text={m.text} />
                       {m.handoff && <SellerCard history={msgs.slice(0, i + 1)} />}
                       {i === lastIndex && !ask.isPending && m.suggestions && (
                         <div className="pl-9">
