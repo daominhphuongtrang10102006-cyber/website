@@ -18,12 +18,27 @@ import { PRODUCTS, type Product } from '../lib/products';
 
 const nz = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 const TYPE_KW: Record<string, RegExp> = { 'Mini': /\bmini\b/, 'Tiêu chuẩn': /tieu chuan/, 'Quà tặng': /qua tang/ };
-function mentionedProducts(text: string): Product[] {
-  const lines = nz(text).split(/\n|\.\s/);
-  const found = PRODUCTS.filter(p => {
-    const re = TYPE_KW[p.type]; const season = nz(p.season ?? '');
-    return re && season && lines.some(l => re.test(l) && l.includes(season));
-  });
+const SEASON_ALIASES: Record<string, string[]> = {
+  'Spring Warm': ['spring', 'xuan'], 'Autumn Warm': ['autumn', 'thu am', 'mua thu'],
+  'Summer Cool': ['summer', 'ha mat', 'mua ha'], 'Winter Cool': ['winter', 'dong lanh', 'mua dong'],
+};
+const seasonsIn = (s: string) => Object.keys(SEASON_ALIASES).filter(k => SEASON_ALIASES[k].some(a => s.includes(a)));
+/** Sets named in a reply. A line naming a set line without a season uses the season
+ *  from elsewhere in the reply, then the conversation, then the customer's own color. */
+function mentionedProducts(text: string, fallback?: string | null): Product[] {
+  const all = nz(text);
+  const ctx = seasonsIn(all)[0] ?? fallback ?? null;
+  const found: Product[] = [];
+  for (const l of all.split(/\n|\.\s/)) {
+    for (const [type, re] of Object.entries(TYPE_KW)) {
+      if (!re.test(l)) continue;
+      const ss = seasonsIn(l);
+      for (const s of ss.length ? ss : ctx ? [ctx] : []) {
+        const p = PRODUCTS.find(x => x.type === type && x.season === s);
+        if (p && !found.includes(p)) found.push(p);
+      }
+    }
+  }
   return found.slice(0, 4);
 }
 
@@ -219,9 +234,12 @@ export function ChatWidget() {
   const lastIndex = msgs.length - 1;
   // Show a set's card only the first time Liti suggests it in this conversation
   const shown = new Set<string>();
+  let convSeason: string | null = myColor;
   const cards = msgs.map(m => {
-    if (m.role !== 'ai') return [];
-    const fresh = mentionedProducts(m.text).filter(p => !shown.has(p.id));
+    const s = seasonsIn(nz(m.text))[0];
+    if (m.role !== 'ai') { if (s) convSeason = s; return []; }
+    const fresh = mentionedProducts(m.text, convSeason).filter(p => !shown.has(p.id));
+    if (s) convSeason = s;
     fresh.forEach(p => shown.add(p.id));
     return fresh;
   });
