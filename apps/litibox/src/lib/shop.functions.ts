@@ -161,7 +161,8 @@ export const listMyConsultations = signedInFn({ method: 'GET', description: 'L�
 export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu hỏi cho trợ lý AI Liti và chờ câu trả lời' })
   .validator(z.object({ messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(1000) })).min(1).max(20) }))
   .handler(async ({ data, context }) => {
-    const transcript = data.messages.map(m => `${m.role === 'user' ? 'Khách' : 'Liti'}: ${m.text}`).join('\n');
+    const style = '[Lưu ý cho Liti: trả lời THẬT NGẮN GỌN, tối đa 2-3 câu ngắn hoặc 3 gạch đầu dòng, không chào hỏi dài dòng, không lặp lại điều kiện của khách. Khi gợi ý set, ghi rõ tên dòng set và mùa trên cùng một dòng (vd: "Set Mini 3 món · Xuân ấm") kèm giá, không cần mô tả chi tiết vì khách sẽ thấy thẻ sản phẩm bên dưới.]';
+    const transcript = style + '\n' + data.messages.map(m => `${m.role === 'user' ? 'Khách' : 'Liti'}: ${m.text}`).join('\n');
     const rec = await zite.aiConsultations.create({ record: { query: transcript, resultSummary: 'Chat tư vấn', customer: context.user?.id ?? null } });
     for (let i = 0; i < 30; i++) {
       await new Promise(r => setTimeout(r, 1500));
