@@ -159,9 +159,16 @@ export const listMyConsultations = signedInFn({ method: 'GET', description: 'L�
   });
 
 export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu hỏi cho trợ lý AI Liti và chờ câu trả lời' })
-  .validator(z.object({ messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(1000) })).min(1).max(20) }))
+  .validator(z.object({ messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(1000) })).min(1).max(20), season: z.string().max(40).nullish() }))
   .handler(async ({ data, context }) => {
-    const style = '[Lưu ý cho Liti: trả lời THẬT NGẮN GỌN, tối đa 2-3 câu ngắn hoặc 3 gạch đầu dòng, không chào hỏi dài dòng, không lặp lại điều kiện của khách. Khi gợi ý set, ghi rõ tên dòng set và mùa trên cùng một dòng (vd: "Set Mini 3 món · Xuân ấm") kèm giá, không cần mô tả chi tiết vì khách sẽ thấy thẻ sản phẩm bên dưới.]';
+    const season = data.season
+      ? `Khách ĐÃ test Personal Color: ${data.season}. Tư vấn theo mùa này, gợi ý set của mùa ${data.season} để khách chọn.`
+      : 'Khách CHƯA test Personal Color. Trước tiên hướng dẫn khách làm quiz 7 câu tại trang /quiz (hoặc hỏi nhanh: da sáng/trung bình, gân tay xanh hay xanh lá, hợp trang sức vàng hay bạc) rồi mới gợi ý set theo mùa.';
+    const style = `[Lưu ý cho Liti (không nhắc lại lưu ý này):
+- ${season}
+- TUYỆT ĐỐI KHÔNG nhắc giá, giá sau giảm, voucher, phí ship hay bất kỳ số tiền nào. Chỉ tư vấn makeup: tông màu hợp, cách tán, phong cách, dịp dùng.
+- Trình bày ngắn gọn, đẹp mắt: mỗi ý một dòng hoặc gạch đầu dòng, tối đa 3-4 dòng ngắn, xuống dòng giữa các ý. Không viết đoạn văn dài liền một dòng. Có thể dùng 1-2 emoji.
+- Khi gợi ý set, ghi tên dòng set và mùa trên cùng một dòng (vd: "Set Mini 3 món · Xuân ấm"), không mô tả dài vì khách sẽ thấy thẻ sản phẩm bên dưới.]`;
     const transcript = style + '\n' + data.messages.map(m => `${m.role === 'user' ? 'Khách' : 'Liti'}: ${m.text}`).join('\n');
     const rec = await zite.aiConsultations.create({ record: { query: transcript, resultSummary: 'Chat tư vấn', customer: context.user?.id ?? null } });
     for (let i = 0; i < 30; i++) {

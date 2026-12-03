@@ -12,6 +12,7 @@ import { ShoppingBag, Zap } from 'lucide-react';
 import { loginWithRedirect } from 'zitejs/auth';
 import { askLiti, createOrder, requestSeller } from '../lib/shop.functions';
 import { useCart } from '../lib/cart';
+import { useMyColor } from '../lib/useMyColor';
 import { PriceTag, SetVisual } from './Product';
 import { PRODUCTS, type Product } from '../lib/products';
 
@@ -167,10 +168,11 @@ export function ChatWidget() {
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
   const [text, setText] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
+  const myColor = useMyColor();
 
   const ask = useMutation({
     mutationFn: (history: Msg[]) =>
-      askLiti({ data: { messages: history.slice(-12).map(m => ({ role: m.role, text: m.text.slice(0, 1000) })) } }),
+      askLiti({ data: { season: myColor, messages: history.slice(-12).map(m => ({ role: m.role, text: m.text.slice(0, 1000) })) } }),
     onSuccess: r => setMsgs(m => [...m, parseReply(r.reply)]),
     onError: e => setMsgs(m => [...m, {
       role: 'ai',
