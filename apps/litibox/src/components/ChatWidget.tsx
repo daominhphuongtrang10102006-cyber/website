@@ -108,7 +108,12 @@ function parseReply(raw: string): Msg {
   const text = raw.replace(SUGGEST_RE, '').replace(HANDOFF_RE, '')
     .split('\n').filter(l => !/m[ớo]i t[ậa]p|h[ộo]p c[ọo]|t[áa]n m[àa]u t[ừu] t[ừu]/i.test(l))
     // put each suggested set on its own line
-    .join('\n').replace(/([.!?:;,])[ \t]+(?=\**Set (?:Mini|Tiêu chuẩn|Quà tặng))/g, '$1\n- ').trim();
+    .join('\n').replace(/([.!?:;,])[ \t]+(?=\**Set (?:Mini|Tiêu chuẩn|Quà tặng))/g, '$1\n- ')
+    // every set line becomes an indented bullet, separated from the intro by a blank line
+    .split('\n').map(l => {
+      const t = l.trim();
+      return /^([-•*]\s*|\d+[.)]\s*)?\**Set (Mini|Tiêu chuẩn|Quà tặng)/.test(t) ? '- ' + t.replace(/^([-•*]|\d+[.)])\s*/, '') : l;
+    }).join('\n').replace(/([^\n])\n(- )/, '$1\n\n$2').trim();
   return { role: 'ai', text, suggestions: suggestions.length ? suggestions : undefined, handoff };
 }
 
@@ -247,7 +252,7 @@ export function ChatWidget() {
                       <div className="flex items-end gap-2 max-w-[92%]">
                         <span className="shrink-0 size-7 rounded-full bg-primary/15 text-primary grid place-items-center"><Sparkles className="size-3.5" /></span>
                         <div className="rounded-2xl rounded-bl-sm bg-background border border-border shadow-sm px-4 py-3">
-                          <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-4 prose-li:my-1 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
+                          <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-5 prose-ul:list-disc prose-li:my-1.5 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
                         </div>
                       </div>
                       <ProductLinks text={m.text} />
