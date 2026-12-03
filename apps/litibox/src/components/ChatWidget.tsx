@@ -17,6 +17,7 @@ import { PriceTag, SetVisual } from './Product';
 import { PRODUCTS, type Product } from '../lib/products';
 
 const nz = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const NOT_TESTED_RE = /chua (test|lam|biet|thu|kiem tra|xac dinh)|khong biet .*(mua|tong|personal|mau)|test (o|cho) dau|lam sao .*test|muon test/;
 const TYPE_KW: Record<string, RegExp> = { 'Mini': /\bmini\b/, 'Tiêu chuẩn': /tieu chuan/, 'Quà tặng': /qua tang/ };
 const SEASON_ALIASES: Record<string, string[]> = {
   'Spring Warm': ['spring', 'xuan'], 'Autumn Warm': ['autumn', 'thu am', 'mua thu'],
@@ -281,7 +282,7 @@ export function ChatWidget() {
                         </div>
                       </div>
                       <ProductLinks items={cards[i]} />
-                      {!myColor && i === lastIndex && !ask.isPending && !m.handoff && (
+                      {(!myColor || NOT_TESTED_RE.test(nz(msgs[i - 1]?.role === 'user' ? msgs[i - 1].text : ''))) && i === lastIndex && !ask.isPending && !m.handoff && (
                         <Link to="/quiz" onClick={() => setOpen(false)} className="ml-9 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-3 hover:bg-primary/10 transition max-w-[85%]">
                           <span className="size-9 shrink-0 rounded-full bg-primary text-primary-foreground grid place-items-center"><Sparkles className="size-4" /></span>
                           <span className="min-w-0">
