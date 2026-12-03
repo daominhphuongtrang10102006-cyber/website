@@ -58,8 +58,7 @@ function ChatProductCard({ product }: { product: Product }) {
   );
 }
 
-function ProductLinks({ text }: { text: string }) {
-  const items = mentionedProducts(text);
+function ProductLinks({ items }: { items: Product[] }) {
   if (!items.length) return null;
   return (
     <div className="pl-9 space-y-2 max-w-[92%]">
@@ -218,6 +217,14 @@ export function ChatWidget() {
 
   const reset = () => { setMsgs([GREETING]); setText(''); };
   const lastIndex = msgs.length - 1;
+  // Show a set's card only the first time Liti suggests it in this conversation
+  const shown = new Set<string>();
+  const cards = msgs.map(m => {
+    if (m.role !== 'ai') return [];
+    const fresh = mentionedProducts(m.text).filter(p => !shown.has(p.id));
+    fresh.forEach(p => shown.add(p.id));
+    return fresh;
+  });
 
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
@@ -255,7 +262,7 @@ export function ChatWidget() {
                           <Markdown className="prose-sm text-[14.5px] leading-relaxed text-foreground prose-p:my-2 first:prose-p:mt-0 prose-ul:my-2 prose-ul:pl-5 prose-ul:list-disc prose-li:my-1.5 prose-li:marker:text-primary prose-strong:text-primary prose-strong:font-semibold">{m.text}</Markdown>
                         </div>
                       </div>
-                      <ProductLinks text={m.text} />
+                      <ProductLinks items={cards[i]} />
                       {m.handoff && <SellerCard history={msgs.slice(0, i + 1)} />}
                       {i === lastIndex && !ask.isPending && m.suggestions && (
                         <div className="pl-9">
