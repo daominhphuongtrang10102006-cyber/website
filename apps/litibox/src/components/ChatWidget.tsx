@@ -7,8 +7,12 @@ import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Textarea } from '@project/components/ui/textarea';
 import { Markdown } from '@project/components/markdown';
-import { Link } from '@tanstack/react-router';
-import { askLiti, requestSeller } from '../lib/shop.functions';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { ShoppingBag, Zap } from 'lucide-react';
+import { loginWithRedirect } from 'zitejs/auth';
+import { askLiti, createOrder, requestSeller } from '../lib/shop.functions';
+import { useCart } from '../lib/cart';
+import { PriceTag, SetVisual } from './Product';
 import { PRODUCTS, type Product } from '../lib/products';
 
 const nz = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
@@ -22,16 +26,43 @@ function mentionedProducts(text: string): Product[] {
   return found.slice(0, 4);
 }
 
+function ChatProductCard({ product }: { product: Product }) {
+  const { add } = useCart();
+  const { user } = useRouteContext({ from: '__root__' });
+  const navigate = useNavigate();
+  const buy = useMutation({
+    mutationFn: () => createOrder({ data: { items: [{ productId: product.id, qty: 1 }] } }),
+    onSuccess: r => navigate({ to: '/don-hang/$id', params: { id: r.id } }),
+    onError: e => toast.error(e.message),
+  });
+  return (
+    <div className="rounded-2xl border border-border bg-background p-3 shadow-sm space-y-2.5">
+      <Link to="/san-pham/$slug" params={{ slug: product.slug }} className="flex gap-3 group">
+        <SetVisual product={product} className="w-16 shrink-0 rounded-xl" />
+        <div className="min-w-0">
+          <p className="font-semibold text-sm leading-snug group-hover:text-primary">{product.name}</p>
+          <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">{product.components.map(c => c.shade).filter(Boolean).join(' · ')}</p>
+        </div>
+      </Link>
+      <PriceTag product={product} />
+      <div className="grid grid-cols-2 gap-2">
+        <Button size="sm" className="rounded-full" onClick={() => { add(product.id); toast.success(`Đã thêm ${product.name} vào giỏ`); }}>
+          <ShoppingBag className="size-4" />Thêm vào giỏ
+        </Button>
+        <Button size="sm" variant="outline" className="rounded-full" disabled={buy.isPending} onClick={() => (user ? buy.mutate() : loginWithRedirect())}>
+          <Zap className="size-4" />{buy.isPending ? 'Đang tạo…' : 'Mua ngay'}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function ProductLinks({ text }: { text: string }) {
   const items = mentionedProducts(text);
   if (!items.length) return null;
   return (
-    <div className="pl-9 flex flex-wrap gap-1.5">
-      {items.map(p => (
-        <Link key={p.id} to="/san-pham/$slug" params={{ slug: p.slug }} className="text-[13px] rounded-full bg-primary text-primary-foreground px-3 py-1.5 hover:opacity-90">
-          Xem {p.name} →
-        </Link>
-      ))}
+    <div className="pl-9 space-y-2 max-w-[92%]">
+      {items.map(p => <ChatProductCard key={p.id} product={p} />)}
     </div>
   );
 }
