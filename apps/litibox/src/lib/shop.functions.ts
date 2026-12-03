@@ -158,6 +158,14 @@ export const listMyConsultations = signedInFn({ method: 'GET', description: 'L�
     return records.map(r => ({ id: r.id, query: r.query ?? '', summary: r.resultSummary ?? '', createdAt: r.createdAt ?? '' }));
   });
 
+export const clearMyConsultations = signedInFn({ method: 'POST', description: 'Xoá toàn bộ lịch sử tư vấn AI của người dùng' })
+  .handler(async ({ context }) => {
+    if (!context.user) return { deleted: 0 };
+    const { records } = await zite.aiConsultations.findAll({ filters: { customer: context.user.id }, limit: 500, fields: ['id'] });
+    for (const r of records) await zite.aiConsultations.delete({ id: r.id });
+    return { deleted: records.length };
+  });
+
 export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu hỏi cho trợ lý AI Liti và chờ câu trả lời' })
   .validator(z.object({ messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(1000) })).min(1).max(20), season: z.string().max(40).nullish() }))
   .handler(async ({ data, context }) => {

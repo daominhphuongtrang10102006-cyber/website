@@ -14,8 +14,8 @@ import { Skeleton } from '@project/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@project/components/ui/tabs';
 import { consultationsQuery, ORDER_STATUSES, ordersQuery, profileQuery } from '../../lib/queries';
-import { getMyProfile, saveMyProfile } from '../../lib/shop.functions';
-import { SEASONS, SEASON_INFO, getProduct, vnd, type Season } from '../../lib/products';
+import { clearMyConsultations, getMyProfile, saveMyProfile } from '../../lib/shop.functions';
+import { PRODUCTS, SEASONS, SEASON_INFO, getProduct, vnd, type Season } from '../../lib/products';
 
 const TABS = ['info', 'color', 'payment', 'orders', 'history'] as const;
 
@@ -135,23 +135,75 @@ function OrderList({ orders }: { orders: OrderView[] }) {
   );
 }
 
-function shortQuery(q: string) {
-  const first = q.split('\n').find(l => l.startsWith('Khách:')) ?? q;
-  return first.replace(/^Khách:\s*/, '').slice(0, 80);
+const pad = (n: number) => String(n).padStart(2, '0');
+function fmtTime(iso: string) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+}
+
+/** Một lượt tư vấn: giờ, yêu cầu của khách và danh sách set đã đề xuất (mỗi set một dòng, không lặp tên). */
+function ConsultationCard({ log }: { log: { id: string; query: string; summary: string; createdAt: string } }) {
+  const isChat = log.summary === 'Chat tư vấn';
+  const request = isChat
+    ? (log.query.split('\n').filter(x => x.startsWith('Khách: ')).pop() ?? '').replace('Khách: ', '') || 'Trò chuyện với Liti'
+    : log.query;
+  const picks = log.summary.startsWith('Gợi ý:')
+    ? log.summary.replace('Gợi ý:', '').split(';').map(s => s.trim()).filter(Boolean).map(s => {
+        const m = s.match(/^(.*?)\s*\(([^()]*)\)$/);
+        const name = m ? m[1] : s;
+        return { name, price: m?.[2], product: PRODUCTS.find(p => p.name === name) };
+      })
+    : [];
+  return (
+    <div className="rounded-2xl border border-border p-4">
+      <p className="text-xs text-muted-foreground">{fmtTime(log.createdAt)}</p>
+      {isChat
+        ? <p className="mt-1 font-medium">Hỏi Liti: {request}</p>
+        : <Link to="/tim-kiem" search={{ q: log.query }} className="mt-1 block font-medium hover:text-primary">Yêu cầu: {request}</Link>}
+      {picks.length > 0 ? (
+        <div className="mt-2">
+          <p className="text-xs font-semibold text-muted-foreground">Đã đề xuất:</p>
+          <ul className="mt-1 space-y-1 text-sm">
+            {picks.map(p => (
+              <li key={p.name} className="flex justify-between gap-3">
+                {p.product
+                  ? <Link to="/san-pham/$slug" params={{ slug: p.product.slug }} className="hover:text-primary">{p.name}</Link>
+                  : <span>{p.name}</span>}
+                {p.price && <span className="shrink-0 text-muted-foreground">{p.price}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-muted-foreground">{isChat ? 'Liti đã trả lời trong khung chat.' : 'Chưa có set phù hợp.'}</p>
+      )}
+    </div>
+  );
 }
 
 function HistoryTab() {
   const { data: orders } = useSuspenseQuery(ordersQuery);
   const { data: logs } = useSuspenseQuery(consultationsQuery);
+  const qc = useQueryClient();
+  const clear = useMutation({
+    mutationFn: () => clearMyConsultations(),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['aiConsultations', 'mine'] }); toast.success('Đã xoá lịch sử tư vấn AI'); },
+    onError: e => toast.error(e.message),
+  });
   const bought = orders.filter(o => o.status !== 'Đã huỷ' && o.status !== 'Chờ xác nhận');
   return (
     <div className="grid lg:grid-cols-2 gap-6">
       <section><h3 className="font-semibold mb-3">Lịch sử mua hàng</h3>{bought.length ? <OrderList orders={bought} /> : <p className="text-sm text-muted-foreground">Chưa có.</p>}</section>
       <section><h3 className="font-semibold mb-3">Lịch sử tư vấn AI</h3>
-        {logs.length ? <div className="space-y-2 max-h-96 overflow-y-auto">{logs.map(l => (
-          <Link key={l.id} to="/tim-kiem" search={{ q: shortQuery(l.query) }} className="block rounded-xl border border-border px-3 py-2 hover:border-primary">
-            <div className="flex justify-between gap-3"><p className="text-sm font-medium line-clamp-1">“{shortQuery(l.query)}”</p><span className="text-[11px] text-muted-foreground shrink-0">{l.createdAt.slice(0, 10)}</span></div><p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{l.summary}</p>
-          </Link>))}</div> : <p className="text-sm text-muted-foreground">Dùng thanh tìm kiếm thông minh để được tư vấn.</p>}
+        {logs.length ? (
+          <div className="space-y-3">
+            {logs.map(l => <ConsultationCard key={l.id} log={l} />)}
+            <Button variant="outline" className="rounded-full" disabled={clear.isPending} onClick={() => { if (window.confirm('Xoá toàn bộ lịch sử tư vấn AI?')) clear.mutate(); }}>
+              {clear.isPending ? 'Đang xoá…' : 'Xóa lịch sử AI'}
+            </Button>
+          </div>
+        ) : <p className="text-sm text-muted-foreground">Dùng thanh tìm kiếm thông minh để được tư vấn.</p>}
       </section>
     </div>
   );
