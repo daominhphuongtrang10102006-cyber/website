@@ -281,6 +281,15 @@ export function ChatWidget() {
                         </div>
                       </div>
                       <ProductLinks items={cards[i]} />
+                      {!myColor && i === lastIndex && !ask.isPending && !m.handoff && (
+                        <Link to="/quiz" onClick={() => setOpen(false)} className="ml-9 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-3 hover:bg-primary/10 transition max-w-[85%]">
+                          <span className="size-9 shrink-0 rounded-full bg-primary text-primary-foreground grid place-items-center"><Sparkles className="size-4" /></span>
+                          <span className="min-w-0">
+                            <span className="block text-sm font-semibold text-primary">Test Personal Color miễn phí →</span>
+                            <span className="block text-xs text-muted-foreground">7 câu, 1 phút để biết set nào hợp bạn nhất</span>
+                          </span>
+                        </Link>
+                      )}
                       {m.handoff && <SellerCard history={msgs.slice(0, i + 1)} />}
                       {i === lastIndex && !ask.isPending && m.suggestions && (
                         <div className="pl-9">
