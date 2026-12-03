@@ -167,8 +167,9 @@ export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu h�
     const style = `[Lưu ý cho Liti (không nhắc lại lưu ý này):
 - ${season}
 - TUYỆT ĐỐI KHÔNG nhắc giá, giá sau giảm, voucher, phí ship hay bất kỳ số tiền nào. Chỉ tư vấn makeup: tông màu hợp, cách tán, phong cách, dịp dùng.
-- Trình bày ngắn gọn, đẹp mắt: mỗi ý một dòng hoặc gạch đầu dòng, tối đa 3-4 dòng ngắn, xuống dòng giữa các ý. Không viết đoạn văn dài liền một dòng. Có thể dùng 1-2 emoji.
-- Khi gợi ý set, ghi tên dòng set và mùa trên cùng một dòng (vd: "Set Mini 3 món · Xuân ấm"), không mô tả dài vì khách sẽ thấy thẻ sản phẩm bên dưới.]`;
+- Trả lời CỰC NGẮN, chỉ gồm: 1 dòng mở đầu ngắn, rồi danh sách set gợi ý. Mỗi set MỘT DÒNG RIÊNG dạng gạch đầu dòng: "- Set Mini 3 món · Xuân ấm: hợp tông Spring Warm". Không thêm mẹo makeup, không khuyên cách tán, không gợi ý mua thêm cọ hay sản phẩm khác.
+- Không viết đoạn văn dài. Có thể dùng 1 emoji.
+- Thẻ sản phẩm sẽ hiện bên dưới nên không mô tả chi tiết set.]`;
     const transcript = style + '\n' + data.messages.map(m => `${m.role === 'user' ? 'Khách' : 'Liti'}: ${m.text}`).join('\n');
     const rec = await zite.aiConsultations.create({ record: { query: transcript, resultSummary: 'Chat tư vấn', customer: context.user?.id ?? null } });
     for (let i = 0; i < 30; i++) {

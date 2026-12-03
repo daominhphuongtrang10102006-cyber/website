@@ -105,7 +105,10 @@ function parseReply(raw: string): Msg {
     ? match[1].split('|').map(s => s.trim().replace(/^["“]|["”]$/g, '')).filter(Boolean).slice(0, 4)
     : [];
   const handoff = HANDOFF_RE.test(raw);
-  const text = raw.replace(SUGGEST_RE, '').replace(HANDOFF_RE, '').trim();
+  const text = raw.replace(SUGGEST_RE, '').replace(HANDOFF_RE, '')
+    .split('\n').filter(l => !/m[ớo]i t[ậa]p|h[ộo]p c[ọo]|t[áa]n m[àa]u t[ừu] t[ừu]/i.test(l))
+    // put each suggested set on its own line
+    .join('\n').replace(/([.!?:;,])[ \t]+(?=\**Set (?:Mini|Tiêu chuẩn|Quà tặng))/g, '$1\n- ').trim();
   return { role: 'ai', text, suggestions: suggestions.length ? suggestions : undefined, handoff };
 }
 
