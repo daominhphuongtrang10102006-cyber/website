@@ -8,7 +8,7 @@ import { Input } from '@project/components/ui/input';
 import { Textarea } from '@project/components/ui/textarea';
 import { Markdown } from '@project/components/markdown';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { ShoppingBag, Zap } from 'lucide-react';
+import { Eye, ShoppingBag, Zap } from 'lucide-react';
 import { loginWithRedirect } from 'zitejs/auth';
 import { askLiti, createOrder, requestSeller } from '../lib/shop.functions';
 import { useCart } from '../lib/cart';
@@ -63,6 +63,9 @@ function ChatProductCard({ product }: { product: Product }) {
       </Link>
       <PriceTag product={product} />
       <div className="grid grid-cols-2 gap-2">
+        <Button asChild size="sm" variant="outline" className="rounded-full col-span-2">
+          <Link to="/san-pham/$slug" params={{ slug: product.slug }}><Eye className="size-4" />Xem chi tiết</Link>
+        </Button>
         <Button size="sm" className="rounded-full" onClick={() => { add(product.id); toast.success(`Đã thêm ${product.name} vào giỏ`); }}>
           <ShoppingBag className="size-4" />Thêm vào giỏ
         </Button>
@@ -77,8 +80,12 @@ function ChatProductCard({ product }: { product: Product }) {
 function ProductLinks({ items }: { items: Product[] }) {
   if (!items.length) return null;
   return (
-    <div className="pl-9 space-y-2 max-w-[92%]">
-      {items.map(p => <ChatProductCard key={p.id} product={p} />)}
+    <div className={items.length > 1 ? 'pl-9 -mr-4 pr-4 flex gap-2 overflow-x-auto snap-x pb-1' : 'pl-9 max-w-[92%]'}>
+      {items.map(p => (
+        <div key={p.id} className={items.length > 1 ? 'w-[250px] shrink-0 snap-start' : ''}>
+          <ChatProductCard product={p} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -234,15 +241,13 @@ export function ChatWidget() {
   const reset = () => { setMsgs([GREETING]); setText(''); };
   const lastIndex = msgs.length - 1;
   // Show a set's card only the first time Liti suggests it in this conversation
-  const shown = new Set<string>();
   let convSeason: string | null = myColor;
   const cards = msgs.map(m => {
     const s = seasonsIn(nz(m.text))[0];
     if (m.role !== 'ai') { if (s) convSeason = s; return []; }
-    const fresh = mentionedProducts(m.text, convSeason).filter(p => !shown.has(p.id));
+    const found = m === GREETING || m.handoff ? [] : mentionedProducts(m.text, convSeason);
     if (s) convSeason = s;
-    fresh.forEach(p => shown.add(p.id));
-    return fresh;
+    return found;
   });
 
   return (
