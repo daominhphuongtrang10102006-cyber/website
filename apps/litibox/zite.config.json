@@ -16,5 +16,13 @@
       "appleTouchIconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/apple-touch-icon.png",
       "favicon32Url": "https://images.fillout.com/orgid-940056/flowpublicid-exvfjmeueh/pwa/43f0cd1c4d51c486/favicon-32.png"
     }
+  },
+  "authentication": {
+    "signup": "open",
+    "authenticationMethods": {
+      "emailSignIn": true,
+      "googleSignIn": true,
+      "sso": false
+    }
   }
 }
