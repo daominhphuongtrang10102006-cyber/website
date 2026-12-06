@@ -1,4 +1,10 @@
 {
   "id": "vwlqrmfs4u",
-  "accessMode": "internal"
+  "accessMode": "internal",
+  "seoSettings": {
+    "title": "",
+    "description": "",
+    "thumbnailUrl": "",
+    "faviconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-vwlqrmfs4u/widgetid-default/qucJcjnFkrwHZsvEXqDhQ4/16160.jpg"
+  }
 }
