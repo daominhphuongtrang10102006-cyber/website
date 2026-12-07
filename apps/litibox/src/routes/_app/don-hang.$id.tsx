@@ -1,3 +1,4 @@
+import { BankQR } from '../../components/BankQR';
 import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
@@ -94,6 +95,7 @@ function ConfirmForm({ order }: { order: OrderView }) {
           {(['Tiền mặt', 'Thanh toán ngân hàng'] as const).map(p => <Label key={p} className="flex items-center gap-2 font-normal"><RadioGroupItem value={p} />{p}</Label>)}
         </RadioGroup>
       </div>
+      {pay === 'Thanh toán ngân hàng' && <div className="rounded-2xl bg-muted/50 p-4"><BankQR amount={order.total} orderCode={order.orderCode} /></div>}
       {err && <p className="text-sm text-destructive">{err}</p>}
       <div className="flex gap-3"><Button size="lg" className="rounded-full" disabled={act.isPending} onClick={submit}>{act.isPending ? 'Đang xác nhận…' : 'Xác nhận đặt hàng'}</Button><CancelButton id={order.id} /></div>
     </div>
@@ -142,6 +144,9 @@ function OrderPage() {
           <div className="border-t border-border pt-2"><Row l="Thanh toán cuối cùng" v={vnd(order.total)} bold /></div>
         </div>
       </div>
+      {order.paymentMethod === 'Thanh toán ngân hàng' && ['Chờ shop duyệt', 'Đang đóng gói'].includes(order.status) && (
+        <div className="rounded-3xl border border-primary/30 bg-card p-5"><p className="font-semibold mb-3">Chuyển khoản thanh toán</p><BankQR amount={order.total} orderCode={order.orderCode} /></div>
+      )}
       <div className="rounded-3xl border border-border bg-card p-5"><Actions order={order} /></div>
     </div>
   );
