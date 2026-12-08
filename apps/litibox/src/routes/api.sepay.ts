@@ -75,7 +75,7 @@ export const Route = createFileRoute('/api/sepay')({
 
         // 4. Kiểm tra tài khoản nhận tiền nếu đã cấu hình secret
         const expectedAccountNumber =
-          process.env.SEPAY_MB_ACCOUNT_NUMBER;
+          process.env.ZITE_SEPAY_MB_ACCOUNT_NUMBER;
 
         if (
           expectedAccountNumber &&
