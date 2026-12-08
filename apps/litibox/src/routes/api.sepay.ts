@@ -1,7 +1,13 @@
+
 import { createFileRoute } from '@tanstack/react-router';
+import { anyone } from 'zitejs/start';
 
 export const Route = createFileRoute('/api/sepay')({
+  staticData: {
+    description: 'Nhan thong bao giao dich thanh toan tu SePay',
+  },
   server: {
+    middleware: [anyone],
     handlers: {
       GET: async () => {
         return Response.json({
