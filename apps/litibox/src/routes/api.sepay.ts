@@ -127,7 +127,7 @@ export const Route = createFileRoute('/api/sepay')({
           }
 
           // 9. Không ghi nhận lại đơn đã thanh toán
-          if (order.paymentStatus === 'Đã thanh toán') {
+          if ((order as any).paymentStatus === 'Đã thanh toán') {
             return Response.json({ success: true });
           }
 
@@ -138,7 +138,7 @@ export const Route = createFileRoute('/api/sepay')({
               paymentStatus: 'Đã thanh toán',
               transactionId: String(body.id),
               paidAt: new Date().toISOString(),
-            },
+            } as any,
           });
 
           console.log('Litibox order paid:', orderCode);

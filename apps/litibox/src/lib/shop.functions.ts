@@ -89,8 +89,8 @@ const order = await zite.orders.create({ record: {
   recipientName: profile?.fullName ?? context.user.name ?? '',
   recipientPhone: profile?.phone ?? '',
   recipientAddress: profile?.address ?? '',
-  giftMessage: hasGift ? data.giftMessage ?? '' : '',
-} });
+    giftMessage: hasGift ? data.giftMessage ?? '' : '',
+} as any });
 
     return { id: order.id };
   });
