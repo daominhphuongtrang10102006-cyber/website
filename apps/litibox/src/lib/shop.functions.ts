@@ -140,9 +140,24 @@ export const updateMyOrder = signedInFn({ method: 'POST', description: 'Chuyển
     if (data.action === 'return' && !data.returnReason) throw new ZiteError('BAD_REQUEST', 'Chọn lý do đổi trả');
     const record: Record<string, string> = { status: next };
     if (data.action === 'confirm') {
-      Object.assign(record, { paymentMethod: data.paymentMethod ?? 'Tiền mặt', recipientName: data.recipientName, recipientPhone: data.recipientPhone, recipientAddress: data.recipientAddress });
-      if (data.giftMessage !== undefined) record.giftMessage = data.giftMessage;
-    }
+  const method = data.paymentMethod ?? 'Tiền mặt';
+  const isBankTransfer = method === 'Thanh toán ngân hàng';
+
+  Object.assign(record, {
+    paymentMethod: method,
+    paymentStatus: isBankTransfer ? 'Chưa thanh toán' : 'Thanh toán khi nhận hàng',
+    paymentReference: isBankTransfer ? (o.orderCode ?? '') : '',
+    transactionId: '',
+    paidAt: '',
+    recipientName: data.recipientName,
+    recipientPhone: data.recipientPhone,
+    recipientAddress: data.recipientAddress,
+  });
+
+  if (data.giftMessage !== undefined) {
+    record.giftMessage = data.giftMessage;
+  }
+}
     if (data.returnReason) record.returnReason = data.returnReason;
     await zite.orders.update({ id: o.id, record });
     return { status: customerStatus(next) };
