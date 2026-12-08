@@ -24,5 +24,10 @@
       "googleSignIn": true,
       "sso": false
     }
+  },
+  "envVars": {
+    "ZITE_SEPAY_WEBHOOK_API_KEY": {
+      "description": "API Key xác thực webhook SePay của Litibox"
+    }
   }
 }

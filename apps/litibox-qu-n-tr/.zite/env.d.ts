@@ -5,6 +5,8 @@ declare namespace NodeJS {
   interface ProcessEnv {
     /** Public URL of the current app. */
     ZITE_APP_URL: string;
+    /** API Key xác thực webhook SePay của Litibox */
+    ZITE_SEPAY_WEBHOOK_API_KEY: string;
     [key: string]: string | undefined;
   }
 }

@@ -6,5 +6,10 @@
     "description": "",
     "thumbnailUrl": "",
     "faviconUrl": "https://images.fillout.com/orgid-940056/flowpublicid-vwlqrmfs4u/widgetid-default/qucJcjnFkrwHZsvEXqDhQ4/16160.jpg"
+  },
+  "envVars": {
+    "ZITE_SEPAY_WEBHOOK_API_KEY": {
+      "description": "API Key xác thực webhook SePay của Litibox"
+    }
   }
 }
