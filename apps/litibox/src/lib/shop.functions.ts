@@ -64,20 +64,34 @@ export const createOrder = signedInFn({ method: 'POST', description: 'Tạo đơ
     const profile = await findProfile(context.user.id);
     const est = new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10);
     const hasGift = items.some(i => getProduct(i.productId)?.type === 'Quà tặng');
-    const order = await zite.orders.create({ record: {
-      orderCode: 'LB' + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(Math.random() * 90 + 10),
-      customer: context.user.id,
-      status: 'Chờ xác nhận',
-      items: JSON.stringify(items),
-      subtotal: price.subtotal, discount: price.discount, shippingFee: price.shippingFee, total: price.total,
-      paymentMethod: profile?.paymentMethod === 'Thanh toán ngân hàng' ? 'Thanh toán ngân hàng' : 'Tiền mặt',
-      shippingCarrier: 'Giao hàng nhanh - GHN',
-      estimatedDelivery: est,
-      recipientName: profile?.fullName ?? context.user.name ?? '',
-      recipientPhone: profile?.phone ?? '',
-      recipientAddress: profile?.address ?? '',
-      giftMessage: hasGift ? data.giftMessage ?? '' : '',
-    } });
+    
+const orderCode = 'LB' + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(Math.random() * 90 + 10);
+const isBankTransfer = profile?.paymentMethod === 'Thanh toán ngân hàng';
+
+const order = await zite.orders.create({ record: {
+  orderCode,
+  customer: context.user.id,
+  status: 'Chờ xác nhận',
+  items: JSON.stringify(items),
+  subtotal: price.subtotal,
+  discount: price.discount,
+  shippingFee: price.shippingFee,
+  total: price.total,
+  paymentMethod: isBankTransfer ? 'Thanh toán ngân hàng' : 'Tiền mặt',
+
+  paymentStatus: isBankTransfer ? 'Chưa thanh toán' : 'Thanh toán khi nhận hàng',
+  paymentReference: isBankTransfer ? orderCode : '',
+  transactionId: '',
+  paidAt: '',
+
+  shippingCarrier: 'Giao hàng nhanh - GHN',
+  estimatedDelivery: est,
+  recipientName: profile?.fullName ?? context.user.name ?? '',
+  recipientPhone: profile?.phone ?? '',
+  recipientAddress: profile?.address ?? '',
+  giftMessage: hasGift ? data.giftMessage ?? '' : '',
+} });
+
     return { id: order.id };
   });
 
