@@ -1,7 +1,16 @@
-
 import { createFileRoute } from '@tanstack/react-router';
 import { anyone } from 'zitejs/start';
 import { zite } from 'zitejs/db';
+
+type SePayPayload = {
+  id: number | string;
+  gateway: string;
+  accountNumber: string;
+  content: string;
+  transferType: string;
+  transferAmount: number;
+  referenceCode?: string;
+};
 
 export const Route = createFileRoute('/api/sepay')({
   staticData: {
@@ -18,12 +27,14 @@ export const Route = createFileRoute('/api/sepay')({
       },
 
       POST: async ({ request }) => {
+        // 1. Xác thực API Key
         const expectedApiKey =
           process.env.ZITE_SEPAY_WEBHOOK_API_KEY;
 
         if (!expectedApiKey) {
+          console.error('Missing SePay API Key secret');
           return Response.json(
-            { success: false, message: 'Server configuration error' },
+            { success: false },
             { status: 500 }
           );
         }
@@ -35,12 +46,13 @@ export const Route = createFileRoute('/api/sepay')({
 
         if (!match || match[1].trim() !== expectedApiKey) {
           return Response.json(
-            { success: false, message: 'Unauthorized' },
+            { success: false },
             { status: 401 }
           );
         }
 
-        let body: any;
+        // 2. Đọc dữ liệu SePay gửi đến
+        let body: SePayPayload;
 
         try {
           body = await request.json();
@@ -51,91 +63,92 @@ export const Route = createFileRoute('/api/sepay')({
           );
         }
 
-        // Chỉ nhận giao dịch tiền vào
-        if (body.transferType !== 'in') {
-          return Response.json({ success: true });
-        }
-
-        const transactionId = String(body.id ?? '');
-        const amount = Number(body.transferAmount);
-        const content = String(body.content ?? '');
-
-        // Gửi thử từ SePay thường có id = 0.
-        // Không cập nhật đơn hàng bằng giao dịch thử.
+        // 3. Chỉ nhận giao dịch tiền vào
         if (
-          !transactionId ||
-          transactionId === '0' ||
-          !Number.isFinite(amount) ||
-          amount <= 0
+          body.transferType !== 'in' ||
+          !body.content ||
+          !body.id ||
+          !Number.isFinite(Number(body.transferAmount))
         ) {
           return Response.json({ success: true });
         }
 
-        // Lấy mã đơn từ nội dung: LITIBOX LBE...
-        const orderMatch = content.match(
-          /LITIBOX\s+(LB[A-Z0-9]+)/i
+        // 4. Kiểm tra tài khoản nhận tiền nếu đã cấu hình secret
+        const expectedAccountNumber =
+          process.env.SEPAY_MB_ACCOUNT_NUMBER;
+
+        if (
+          expectedAccountNumber &&
+          String(body.accountNumber).replace(/\D/g, '') !==
+            expectedAccountNumber.replace(/\D/g, '')
+        ) {
+          console.error('SePay account number mismatch');
+          return Response.json({ success: true });
+        }
+
+        // 5. Lấy mã đơn từ nội dung: LITIBOX LBE9FY1134
+        const orderMatch = body.content.match(
+          /\bLITIBOX\s+(LB[A-Z0-9]+)\b/i
         );
 
         if (!orderMatch) {
-          console.warn('SePay: Không tìm thấy mã đơn trong nội dung');
+          console.log('SePay transaction has no Litibox order code');
           return Response.json({ success: true });
         }
 
         const orderCode = orderMatch[1].toUpperCase();
 
         try {
-          // Chống xử lý lại cùng một giao dịch
-          const duplicate = await zite.orders.findOne({
-            filters: { transactionId },
-          });
-
-          if (duplicate) {
-            return Response.json({ success: true });
-          }
-
-          // Tìm đơn hàng theo mã đơn
+          // 6. Tìm đơn hàng
           const order = await zite.orders.findOne({
             filters: { orderCode },
           });
 
           if (!order) {
-            console.warn('SePay: Không tìm thấy đơn', orderCode);
+            console.log('Litibox order not found:', orderCode);
             return Response.json({ success: true });
           }
 
-          // Không nhận thanh toán cho đơn đã hủy
-          if (order.status === 'Đã huỷ') {
+          // 7. Chỉ xử lý đơn thanh toán ngân hàng
+          if (order.paymentMethod !== 'Thanh toán ngân hàng') {
             return Response.json({ success: true });
           }
 
-          // Kiểm tra số tiền phải khớp chính xác
-          if (Number(order.total) !== amount) {
-            console.warn('SePay: Sai số tiền đơn', orderCode);
+          // 8. Kiểm tra số tiền chuyển có khớp đơn hàng
+          const receivedAmount = Number(body.transferAmount);
+          const orderAmount = Number(order.total);
+
+          if (
+            !Number.isFinite(orderAmount) ||
+            receivedAmount !== orderAmount
+          ) {
+            console.error('Payment amount mismatch:', orderCode);
             return Response.json({ success: true });
           }
 
-          // Đơn đã thanh toán thì không cập nhật lần nữa
+          // 9. Không ghi nhận lại đơn đã thanh toán
           if (order.paymentStatus === 'Đã thanh toán') {
             return Response.json({ success: true });
           }
 
+          // 10. Cập nhật đơn hàng
           await zite.orders.update({
             id: order.id,
             record: {
               paymentStatus: 'Đã thanh toán',
-              transactionId,
+              transactionId: String(body.id),
               paidAt: new Date().toISOString(),
             },
           });
 
-          console.log('Litibox: Đã nhận thanh toán', orderCode);
+          console.log('Litibox order paid:', orderCode);
 
           return Response.json({ success: true });
         } catch (error) {
-          console.error('SePay webhook error:', error);
+          console.error('SePay webhook processing error:', error);
 
           return Response.json(
-            { success: false, message: 'Payment processing failed' },
+            { success: false },
             { status: 500 }
           );
         }
