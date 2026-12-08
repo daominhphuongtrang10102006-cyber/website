@@ -4,10 +4,10 @@ import { vnd } from '../lib/products';
 
 /** Tài khoản nhận tiền của shop. BANK_ID là mã ngân hàng theo VietQR (vd: VCB, MB, TCB, ACB, ICB, BIDV, VPB, TPB). */
 export const BANK = {
-  BANK_ID: '',
-  BANK_NAME: '',
-  ACCOUNT_NO: '',
-  ACCOUNT_NAME: '',
+  BANK_ID: 'MB',
+  BANK_NAME: 'MB Bank',
+  ACCOUNT_NO: '0819355459',
+  ACCOUNT_NAME: 'DANH THI TU MINH',
 };
 
 export function BankQR({ amount, orderCode }: { amount: number; orderCode: string }) {
