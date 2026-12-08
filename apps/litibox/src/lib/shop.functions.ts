@@ -179,8 +179,9 @@ export const lookupOrder = signedInFn({ method: 'GET', description: 'Tra cứu t
   shippingCarrier: v.shippingCarrier,
   createdAt: v.createdAt,
   paymentMethod: v.paymentMethod,
-  paid: v.paymentStatus === 'Đã thanh toán',
-};
+        paid: v.paymentStatus === 'Đã thanh toán',
+    };
+  });
 
 export const logConsultation = signedInFn({ method: 'POST', description: 'Lưu lịch sử tư vấn AI (tìm kiếm thông minh) cho người đã đăng nhập' })
   .validator(z.object({ query: z.string().max(500), summary: z.string().max(1000) }))
