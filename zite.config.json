@@ -5,6 +5,7 @@
     "basePublicIdentifier": "96b5289b4af037d7"
   },
   "envVars": {
+    "ZITE_SEPAY_MB_ACCOUNT_NUMBER": {},
     "ZITE_SEPAY_WEBHOOK_API_KEY": {
       "description": "API Key xác thực webhook SePay của Litibox"
     }
