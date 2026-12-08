@@ -20,6 +20,7 @@ import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as TimKiemRouteImport } from './routes/tim-kiem'
 import { Route as TraCuuRouteImport } from './routes/tra-cuu'
 import { Route as AppTaiKhoanRouteImport } from './routes/_app/tai-khoan'
+import { Route as ApiSepayRouteImport } from './routes/api.sepay'
 import { Route as ChinhSachSlugRouteImport } from './routes/chinh-sach.$slug'
 import { Route as SanPhamSlugRouteImport } from './routes/san-pham.$slug'
 import { Route as AppDonHangIdRouteImport } from './routes/_app/don-hang.$id'
@@ -78,6 +79,11 @@ const AppTaiKhoanRoute = AppTaiKhoanRouteImport.update({
   path: '/tai-khoan',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiSepayRoute = ApiSepayRouteImport.update({
+  id: '/api/sepay',
+  path: '/api/sepay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChinhSachSlugRoute = ChinhSachSlugRouteImport.update({
   id: '/chinh-sach/$slug',
   path: '/chinh-sach/$slug',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/tim-kiem': typeof TimKiemRoute
   '/tra-cuu': typeof TraCuuRoute
   '/tai-khoan': typeof AppTaiKhoanRoute
+  '/api/sepay': typeof ApiSepayRoute
   '/chinh-sach/$slug': typeof ChinhSachSlugRoute
   '/san-pham/$slug': typeof SanPhamSlugRoute
   '/don-hang/$id': typeof AppDonHangIdRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/tim-kiem': typeof TimKiemRoute
   '/tra-cuu': typeof TraCuuRoute
   '/tai-khoan': typeof AppTaiKhoanRoute
+  '/api/sepay': typeof ApiSepayRoute
   '/chinh-sach/$slug': typeof ChinhSachSlugRoute
   '/san-pham/$slug': typeof SanPhamSlugRoute
   '/don-hang/$id': typeof AppDonHangIdRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/tim-kiem': typeof TimKiemRoute
   '/tra-cuu': typeof TraCuuRoute
   '/_app/tai-khoan': typeof AppTaiKhoanRoute
+  '/api/sepay': typeof ApiSepayRoute
   '/chinh-sach/$slug': typeof ChinhSachSlugRoute
   '/san-pham/$slug': typeof SanPhamSlugRoute
   '/_app/don-hang/$id': typeof AppDonHangIdRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/tim-kiem'
     | '/tra-cuu'
     | '/tai-khoan'
+    | '/api/sepay'
     | '/chinh-sach/$slug'
     | '/san-pham/$slug'
     | '/don-hang/$id'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/tim-kiem'
     | '/tra-cuu'
     | '/tai-khoan'
+    | '/api/sepay'
     | '/chinh-sach/$slug'
     | '/san-pham/$slug'
     | '/don-hang/$id'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/tim-kiem'
     | '/tra-cuu'
     | '/_app/tai-khoan'
+    | '/api/sepay'
     | '/chinh-sach/$slug'
     | '/san-pham/$slug'
     | '/_app/don-hang/$id'
@@ -201,6 +213,7 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   TimKiemRoute: typeof TimKiemRoute
   TraCuuRoute: typeof TraCuuRoute
+  ApiSepayRoute: typeof ApiSepayRoute
   ChinhSachSlugRoute: typeof ChinhSachSlugRoute
   SanPhamSlugRoute: typeof SanPhamSlugRoute
 }
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppTaiKhoanRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/sepay': {
+      id: '/api/sepay'
+      path: '/api/sepay'
+      fullPath: '/api/sepay'
+      preLoaderRoute: typeof ApiSepayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chinh-sach/$slug': {
       id: '/chinh-sach/$slug'
       path: '/chinh-sach/$slug'
@@ -331,6 +351,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   TimKiemRoute: TimKiemRoute,
   TraCuuRoute: TraCuuRoute,
+  ApiSepayRoute: ApiSepayRoute,
   ChinhSachSlugRoute: ChinhSachSlugRoute,
   SanPhamSlugRoute: SanPhamSlugRoute,
 }
