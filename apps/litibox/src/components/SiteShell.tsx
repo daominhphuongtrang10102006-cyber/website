@@ -186,7 +186,19 @@ function Footer() {
           <FooterHeading>Gian hàng & Kết nối</FooterHeading>
           <ul className="space-y-2.5">
             <li><a href={CONTACT.tiktok} target="_blank" rel="noreferrer" className={social}><TikTokIcon />TikTok Shop & TikTok</a></li>
-            <li><span className="flex items-center gap-2.5 text-muted-foreground"><ShoppingBag className="size-4" />Shopee <span className="text-[11px] rounded-full bg-muted px-2 py-0.5">Coming soon</span></span></li>
+            ```tsx
+<li>
+  <a
+    href="https://vn.shp.ee/oe7Y27p2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex items-center gap-2.5 text-muted-foreground hover:text-primary transition-colors"
+  >
+    <ShoppingBag className="size-4" />
+    Shopee
+  </a>
+</li>
+```
             <li><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className={social}><Facebook className="size-4" />Facebook</a></li>
           </ul>
         </div>
