@@ -186,7 +186,6 @@ function Footer() {
           <FooterHeading>Gian hàng & Kết nối</FooterHeading>
           <ul className="space-y-2.5">
             <li><a href={CONTACT.tiktok} target="_blank" rel="noreferrer" className={social}><TikTokIcon />TikTok Shop & TikTok</a></li>
-            ```tsx
 <li>
   <a
     href="https://vn.shp.ee/oe7Y27p2"
@@ -198,7 +197,6 @@ function Footer() {
     Shopee
   </a>
 </li>
-```
             <li><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className={social}><Facebook className="size-4" />Facebook</a></li>
           </ul>
         </div>
