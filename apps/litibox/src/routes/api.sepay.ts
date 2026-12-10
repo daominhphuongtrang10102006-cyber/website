@@ -81,11 +81,6 @@ export const Route = createFileRoute('/api/sepay')({
             return Response.json({ success: true, processed: false, reason: 'Order not found' });
           }
 
-          if (String(order.paymentMethod ?? '').trim() !== 'Thanh toán ngân hàng') {
-            console.error('SePay: Wrong payment method:', order.paymentMethod);
-            return Response.json({ success: true, processed: false, reason: 'Wrong payment method' });
-          }
-
           const receivedAmount = Number(body.transferAmount);
           const orderAmount = Number(order.total);
 

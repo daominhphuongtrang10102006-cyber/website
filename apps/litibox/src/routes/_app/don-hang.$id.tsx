@@ -120,32 +120,29 @@ function OrderPage() {
   const { data: order } = useSuspenseQuery({
     ...orderQuery(id),
     refetchInterval: (query) => {
-      const currentOrder = query.state.data;
+  const currentOrder = query.state.data;
 
-      if (
-        currentOrder?.paymentMethod === 'Thanh toán ngân hàng' &&
-        currentOrder?.paymentStatus !== 'Đã thanh toán'
-      ) {
-        return 3000;
-      }
+  if (currentOrder?.paymentStatus !== 'Đã thanh toán') {
+    return 3000;
+  }
 
-      return false;
-    },
+  return false;
+},
   });
 
   const [showPaymentSuccess, setShowPaymentSuccess] = useState(false);
 
   useEffect(() => {
-    if (order.paymentStatus === 'Đã thanh toán') {
-      setShowPaymentSuccess(true);
+  if (order.paymentStatus !== 'Đã thanh toán') return;
 
-      const timer = setTimeout(() => {
-        setShowPaymentSuccess(false);
-      }, 2000);
+  setShowPaymentSuccess(true);
 
-      return () => clearTimeout(timer);
-    }
-  }, [order.paymentStatus]);
+  const timer = window.setTimeout(() => {
+    setShowPaymentSuccess(false);
+  }, 2000);
+
+  return () => window.clearTimeout(timer);
+}, [order.paymentStatus]);
 
   return (
     <>
