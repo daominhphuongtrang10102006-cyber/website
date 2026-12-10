@@ -1,6 +1,5 @@
 import { BankQR } from '../../components/BankQR';
 import { useState, useEffect } from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft, Gift, Truck } from 'lucide-react';
@@ -116,72 +115,69 @@ function Actions({ order }: { order: OrderView }) {
 
 function OrderPage() {
   const { id } = Route.useParams();
+  const qc = useQueryClient();
 
-  // Tự kiểm tra trạng thái thanh toán mỗi 2 giây
   const { data: order } = useSuspenseQuery({
     ...orderQuery(id),
-    refetchInterval: 2000,
+    refetchInterval: (query) => {
+      const currentOrder = query.state.data;
+
+      if (
+        currentOrder?.paymentMethod === 'Thanh toán ngân hàng' &&
+        currentOrder?.paymentStatus !== 'Đã thanh toán'
+      ) {
+        return 3000;
+      }
+
+      return false;
+    },
   });
 
-  const [showPaidSuccess, setShowPaidSuccess] = useState(false);
+  const [showPaymentSuccess, setShowPaymentSuccess] = useState(false);
 
-  // Khi SePay cập nhật đơn thành Đã thanh toán
   useEffect(() => {
-    if (order.paymentStatus !== 'Đã thanh toán') return;
+    if (order.paymentStatus === 'Đã thanh toán') {
+      setShowPaymentSuccess(true);
 
-    setShowPaidSuccess(true);
-    toast.success('Thanh toán thành công!');
+      const timer = setTimeout(() => {
+        setShowPaymentSuccess(false);
+      }, 2000);
 
-    const timer = setTimeout(() => {
-      setShowPaidSuccess(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
+      return () => clearTimeout(timer);
+    }
   }, [order.paymentStatus]);
 
   return (
     <>
-      {/* Thông báo thanh toán thành công */}
-      {showPaidSuccess && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl animate-in zoom-in duration-300">
+      {showPaymentSuccess && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4">
+          <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl">
             <div className="mx-auto mb-5 flex size-20 items-center justify-center rounded-full bg-green-100">
-              <CheckCircle2 className="size-12 text-green-600" />
+              <span className="text-5xl text-green-600">✓</span>
             </div>
 
             <h2 className="mb-3 text-2xl font-bold text-green-700">
               Thanh toán thành công!
             </h2>
 
-            <p className="text-muted-foreground">
+            <p className="text-gray-600">
               Litibox đã nhận được thanh toán của bạn.
             </p>
 
-            <p className="mt-3 text-sm font-semibold">
-              Đơn hàng: {order.orderCode}
-            </p>
-
-            <p className="mt-5 text-xs text-muted-foreground">
-              Đang cập nhật trang chi tiết đơn hàng...
+            <p className="mt-3 text-sm text-gray-500">
+              Đang cập nhật thông tin đơn hàng...
             </p>
           </div>
         </div>
       )}
 
       <div className="container mx-auto px-4 py-10 max-w-4xl space-y-6">
-        <Link
-          to="/tai-khoan"
-          search={{ tab: 'orders' }}
-          className="text-sm text-muted-foreground flex items-center gap-1 hover:text-primary"
-        >
-          <ArrowLeft className="size-4" />
-          Đơn hàng của tôi
+        <Link to="/tai-khoan" search={{ tab: 'orders' }} className="text-sm text-muted-foreground flex items-center gap-1 hover:text-primary">
+          <ArrowLeft className="size-4" />Đơn hàng của tôi
         </Link>
 
         <div className="flex flex-wrap justify-between items-end gap-2">
-          <h1 className="font-display text-3xl font-bold">
-            Đơn {order.orderCode}
-          </h1>
+          <h1 className="font-display text-3xl font-bold">Đơn {order.orderCode}</h1>
           <span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold">
             {order.status}
           </span>
@@ -226,30 +222,12 @@ function OrderPage() {
               <Truck className="size-4 text-primary" />
               {order.shippingCarrier}
             </p>
-
             <p className="text-muted-foreground">
-              Dự kiến giao:{' '}
-              <b className="text-foreground">{order.estimatedDelivery}</b>
+              Dự kiến giao: <b className="text-foreground">{order.estimatedDelivery}</b>
             </p>
-
             <p className="text-muted-foreground">
-              Thanh toán:{' '}
-              <b className="text-foreground">{order.paymentMethod}</b>
+              Thanh toán: <b className="text-foreground">{order.paymentMethod}</b>
             </p>
-
-            {order.paymentMethod === 'Thanh toán ngân hàng' && (
-              <p className="font-semibold text-sm">
-                Trạng thái thanh toán:{' '}
-                <span className={
-                  order.paymentStatus === 'Đã thanh toán'
-                    ? 'text-green-600'
-                    : 'text-orange-600'
-                }>
-                  {order.paymentStatus}
-                </span>
-              </p>
-            )}
-
             {order.status !== 'Chờ xác nhận' && (
               <p className="text-muted-foreground">
                 Người nhận: {order.recipientName} · {order.recipientPhone}
@@ -257,7 +235,6 @@ function OrderPage() {
                 {order.recipientAddress}
               </p>
             )}
-
             {order.giftMessage && order.status !== 'Chờ xác nhận' && (
               <p className="italic">Thiệp: “{order.giftMessage}”</p>
             )}
@@ -283,10 +260,18 @@ function OrderPage() {
               <p className="font-semibold mb-3">Chuyển khoản thanh toán</p>
               <BankQR amount={order.total} orderCode={order.orderCode} />
               <p className="mt-3 text-sm text-muted-foreground">
-                Trang sẽ tự kiểm tra và cập nhật khi shop nhận được tiền.
+                Hệ thống tự động kiểm tra thanh toán. Bạn không cần gửi ảnh chuyển khoản.
               </p>
             </div>
           )}
+
+        {order.paymentStatus === 'Đã thanh toán' && (
+          <div className="rounded-2xl border border-green-200 bg-green-50 p-4">
+            <p className="font-semibold text-green-700">
+              ✓ Đã thanh toán thành công
+            </p>
+          </div>
+        )}
 
         <div className="rounded-3xl border border-border bg-card p-5">
           <Actions order={order} />
@@ -295,4 +280,3 @@ function OrderPage() {
     </>
   );
 }
-
