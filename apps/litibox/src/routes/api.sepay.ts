@@ -109,10 +109,13 @@ export const Route = createFileRoute('/api/sepay')({
             return Response.json({ success: true });
           }
 
-          // 7. Chỉ xử lý đơn thanh toán ngân hàng
-          if (order.paymentMethod !== 'Thanh toán ngân hàng') {
-            return Response.json({ success: true });
-          }
+          // 7. Chỉ xử lý đơn chuyển khoản chưa bị hủy
+if (
+  order.paymentMethod !== 'Thanh toán ngân hàng' ||
+  order.status === 'Đã hủy'
+) {
+  return Response.json({ success: true });
+}
 
           // 8. Kiểm tra số tiền chuyển có khớp đơn hàng
           const receivedAmount = Number(body.transferAmount);
