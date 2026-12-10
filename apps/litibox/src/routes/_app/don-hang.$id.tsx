@@ -1,5 +1,6 @@
 import { BankQR } from '../../components/BankQR';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft, Gift, Truck } from 'lucide-react';
@@ -112,42 +113,186 @@ function Actions({ order }: { order: OrderView }) {
   return null;
 }
 
+
 function OrderPage() {
   const { id } = Route.useParams();
-  const { data: order } = useSuspenseQuery(orderQuery(id));
+
+  // Tự kiểm tra trạng thái thanh toán mỗi 2 giây
+  const { data: order } = useSuspenseQuery({
+    ...orderQuery(id),
+    refetchInterval: 2000,
+  });
+
+  const [showPaidSuccess, setShowPaidSuccess] = useState(false);
+
+  // Khi SePay cập nhật đơn thành Đã thanh toán
+  useEffect(() => {
+    if (order.paymentStatus !== 'Đã thanh toán') return;
+
+    setShowPaidSuccess(true);
+    toast.success('Thanh toán thành công!');
+
+    const timer = setTimeout(() => {
+      setShowPaidSuccess(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [order.paymentStatus]);
+
   return (
-    <div className="container mx-auto px-4 py-10 max-w-4xl space-y-6">
-      <Link to="/tai-khoan" search={{ tab: 'orders' }} className="text-sm text-muted-foreground flex items-center gap-1 hover:text-primary"><ArrowLeft className="size-4" />Đơn hàng của tôi</Link>
-      <div className="flex flex-wrap justify-between items-end gap-2"><h1 className="font-display text-3xl font-bold">Đơn {order.orderCode}</h1><span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold">{order.status}</span></div>
-      <StatusTimeline status={order.status} />
-      <div className="rounded-3xl border border-border bg-card divide-y divide-border">
-        {order.items.map(i => { const p = getProduct(i.productId); if (!p) return null; return (
-          <div key={i.productId} className="p-4 flex gap-4 items-center">
-            <div className="w-16"><SetVisual product={p} /></div>
-            <div className="flex-1"><p className="font-semibold">{p.name}</p><p className="text-xs text-muted-foreground">{vnd(p.price)} × {i.qty}{includesBrush(p) ? ' · Tặng cọ 6 món' : ''}</p></div>
-          </div>); })}
-        {order.items.some(i => { const t = getProduct(i.productId)?.type; return t && t !== 'Dụng cụ'; }) && <div className="p-4 text-sm text-muted-foreground">+ Thẻ hướng dẫn phối màu theo Personal Color (quà tặng)</div>}
-      </div>
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="rounded-3xl border border-border bg-card p-5 space-y-2 text-sm">
-          <p className="flex items-center gap-2 font-semibold"><Truck className="size-4 text-primary" />{order.shippingCarrier}</p>
-          <p className="text-muted-foreground">Dự kiến giao: <b className="text-foreground">{order.estimatedDelivery}</b></p>
-          <p className="text-muted-foreground">Thanh toán: <b className="text-foreground">{order.paymentMethod}</b></p>
-          {order.status !== 'Chờ xác nhận' && <p className="text-muted-foreground">Người nhận: {order.recipientName} · {order.recipientPhone}<br />{order.recipientAddress}</p>}
-          {order.giftMessage && order.status !== 'Chờ xác nhận' && <p className="italic">Thiệp: “{order.giftMessage}”</p>}
+    <>
+      {/* Thông báo thanh toán thành công */}
+      {showPaidSuccess && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4">
+          <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl animate-in zoom-in duration-300">
+            <div className="mx-auto mb-5 flex size-20 items-center justify-center rounded-full bg-green-100">
+              <CheckCircle2 className="size-12 text-green-600" />
+            </div>
+
+            <h2 className="mb-3 text-2xl font-bold text-green-700">
+              Thanh toán thành công!
+            </h2>
+
+            <p className="text-muted-foreground">
+              Litibox đã nhận được thanh toán của bạn.
+            </p>
+
+            <p className="mt-3 text-sm font-semibold">
+              Đơn hàng: {order.orderCode}
+            </p>
+
+            <p className="mt-5 text-xs text-muted-foreground">
+              Đang cập nhật trang chi tiết đơn hàng...
+            </p>
+          </div>
         </div>
-        <div className="rounded-3xl border border-border bg-card p-5 space-y-2">
-          <Row l="Tổng tiền" v={vnd(order.subtotal)} />
-          <Row l="Ưu đãi voucher" v={'-' + vnd(order.discount)} />
-          <Row l="Phí vận chuyển" v={vnd(order.shippingFee || SHIPPING_FEE)} />
-          {!order.shippingFee && <Row l="Freeship (đơn từ 340.000đ)" v={'-' + vnd(SHIPPING_FEE)} />}
-          <div className="border-t border-border pt-2"><Row l="Thanh toán cuối cùng" v={vnd(order.total)} bold /></div>
-        </div>
-      </div>
-      {order.paymentMethod === 'Thanh toán ngân hàng' && ['Chờ shop duyệt', 'Đang đóng gói'].includes(order.status) && (
-        <div className="rounded-3xl border border-primary/30 bg-card p-5"><p className="font-semibold mb-3">Chuyển khoản thanh toán</p><BankQR amount={order.total} orderCode={order.orderCode} /></div>
       )}
-      <div className="rounded-3xl border border-border bg-card p-5"><Actions order={order} /></div>
-    </div>
+
+      <div className="container mx-auto px-4 py-10 max-w-4xl space-y-6">
+        <Link
+          to="/tai-khoan"
+          search={{ tab: 'orders' }}
+          className="text-sm text-muted-foreground flex items-center gap-1 hover:text-primary"
+        >
+          <ArrowLeft className="size-4" />
+          Đơn hàng của tôi
+        </Link>
+
+        <div className="flex flex-wrap justify-between items-end gap-2">
+          <h1 className="font-display text-3xl font-bold">
+            Đơn {order.orderCode}
+          </h1>
+          <span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold">
+            {order.status}
+          </span>
+        </div>
+
+        <StatusTimeline status={order.status} />
+
+        <div className="rounded-3xl border border-border bg-card divide-y divide-border">
+          {order.items.map(i => {
+            const p = getProduct(i.productId);
+            if (!p) return null;
+
+            return (
+              <div key={i.productId} className="p-4 flex gap-4 items-center">
+                <div className="w-16">
+                  <SetVisual product={p} />
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold">{p.name}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {vnd(p.price)} × {i.qty}
+                    {includesBrush(p) ? ' · Tặng cọ 6 món' : ''}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+
+          {order.items.some(i => {
+            const t = getProduct(i.productId)?.type;
+            return t && t !== 'Dụng cụ';
+          }) && (
+            <div className="p-4 text-sm text-muted-foreground">
+              + Thẻ hướng dẫn phối màu theo Personal Color (quà tặng)
+            </div>
+          )}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-3xl border border-border bg-card p-5 space-y-2 text-sm">
+            <p className="flex items-center gap-2 font-semibold">
+              <Truck className="size-4 text-primary" />
+              {order.shippingCarrier}
+            </p>
+
+            <p className="text-muted-foreground">
+              Dự kiến giao:{' '}
+              <b className="text-foreground">{order.estimatedDelivery}</b>
+            </p>
+
+            <p className="text-muted-foreground">
+              Thanh toán:{' '}
+              <b className="text-foreground">{order.paymentMethod}</b>
+            </p>
+
+            {order.paymentMethod === 'Thanh toán ngân hàng' && (
+              <p className="font-semibold text-sm">
+                Trạng thái thanh toán:{' '}
+                <span className={
+                  order.paymentStatus === 'Đã thanh toán'
+                    ? 'text-green-600'
+                    : 'text-orange-600'
+                }>
+                  {order.paymentStatus}
+                </span>
+              </p>
+            )}
+
+            {order.status !== 'Chờ xác nhận' && (
+              <p className="text-muted-foreground">
+                Người nhận: {order.recipientName} · {order.recipientPhone}
+                <br />
+                {order.recipientAddress}
+              </p>
+            )}
+
+            {order.giftMessage && order.status !== 'Chờ xác nhận' && (
+              <p className="italic">Thiệp: “{order.giftMessage}”</p>
+            )}
+          </div>
+
+          <div className="rounded-3xl border border-border bg-card p-5 space-y-2">
+            <Row l="Tổng tiền" v={vnd(order.subtotal)} />
+            <Row l="Ưu đãi voucher" v={'-' + vnd(order.discount)} />
+            <Row l="Phí vận chuyển" v={vnd(order.shippingFee || SHIPPING_FEE)} />
+            {!order.shippingFee && (
+              <Row l="Freeship (đơn từ 340.000đ)" v={'-' + vnd(SHIPPING_FEE)} />
+            )}
+            <div className="border-t border-border pt-2">
+              <Row l="Thanh toán cuối cùng" v={vnd(order.total)} bold />
+            </div>
+          </div>
+        </div>
+
+        {order.paymentMethod === 'Thanh toán ngân hàng' &&
+          order.paymentStatus !== 'Đã thanh toán' &&
+          ['Chờ shop duyệt', 'Đang đóng gói'].includes(order.status) && (
+            <div className="rounded-3xl border border-primary/30 bg-card p-5">
+              <p className="font-semibold mb-3">Chuyển khoản thanh toán</p>
+              <BankQR amount={order.total} orderCode={order.orderCode} />
+              <p className="mt-3 text-sm text-muted-foreground">
+                Trang sẽ tự kiểm tra và cập nhật khi shop nhận được tiền.
+              </p>
+            </div>
+          )}
+
+        <div className="rounded-3xl border border-border bg-card p-5">
+          <Actions order={order} />
+        </div>
+      </div>
+    </>
   );
 }
+
