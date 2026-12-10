@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { anyone } from 'zitejs/start';
+import { signedIn } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 
 type SePayPayload = {
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/api/sepay')({
     description: 'Nhan thong bao giao dich thanh toan tu SePay',
   },
   server: {
-    middleware: [anyone],
+    middleware: [signedIn],
     handlers: {
       GET: async () => {
         return Response.json({

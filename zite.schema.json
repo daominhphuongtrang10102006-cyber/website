@@ -224,6 +224,44 @@
               "displayTimeZone": false
             }
           }
+        },
+        {
+          "id": "f1XYJqwGj4t",
+          "sdkName": "paymentStatus",
+          "definition": {
+            "name": "paymentStatus",
+            "type": "single_line_text",
+            "template": {
+              "defaultValue": "Chưa thanh toán"
+            }
+          }
+        },
+        {
+          "id": "fvgddzwxooh",
+          "sdkName": "paymentReference",
+          "definition": {
+            "name": "paymentReference",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbPwpJ3JUSy",
+          "sdkName": "transactionId",
+          "definition": {
+            "name": "transactionId",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5f5wsnEc57",
+          "sdkName": "paidAt",
+          "definition": {
+            "name": "paidAt",
+            "type": "single_line_text",
+            "template": {}
+          }
         }
       ]
     },

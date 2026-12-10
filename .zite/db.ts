@@ -113,6 +113,10 @@ export type OrdersRecordType = {
   returnReason?: string;
   /** Read-only. "Created At". Auto-set when record was created (ISO 8601) */
   createdAt?: string;
+  paymentStatus?: string;
+  paymentReference?: string;
+  transactionId?: string;
+  paidAt?: string;
 };
 
 /** What you may write when creating or updating a record in the "Orders" table. */
@@ -133,6 +137,10 @@ export type OrdersRecordInput = {
   recipientAddress: string | null;
   giftMessage: string | null;
   returnReason: string | null;
+  paymentStatus: string | null;
+  paymentReference: string | null;
+  transactionId: string | null;
+  paidAt: string | null;
 };
 
 /** A record in the "Customer Profiles" table, as it is read back. */
