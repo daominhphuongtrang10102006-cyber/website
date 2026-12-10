@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { signedInFn, ZiteError } from 'zitejs/start';
+import { publicFn, signedInFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 import { getProduct, priceCart } from './products';
 import { customerStatus, findProfile, toOrderView } from './shop.server';
@@ -19,7 +19,7 @@ const profileFields = z.object({
   bankAccount: z.string().max(60).optional(),
 });
 
-export const getMyProfile = signedInFn({ method: 'GET', description: 'Hồ sơ của người đang đăng nhập (null nếu chưa đăng nhập)' })
+export const getMyProfile = publicFn({ method: 'GET', description: 'Hồ sơ của người đang đăng nhập (null nếu chưa đăng nhập)' })
   .handler(async ({ context }) => {
     if (!context.user) return null;
     let p = await findProfile(context.user.id);
@@ -163,7 +163,7 @@ export const updateMyOrder = signedInFn({ method: 'POST', description: 'Chuyển
     return { status: customerStatus(next) };
   });
 
-export const lookupOrder = signedInFn({ method: 'GET', description: 'Tra cứu trạng thái đơn bằng mã đơn và số điện thoại' })
+export const lookupOrder = publicFn({ method: 'GET', description: 'Tra cứu trạng thái đơn bằng mã đơn và số điện thoại' })
   .validator(z.object({ code: z.string().min(3).max(30), phone: z.string().min(6).max(30) }))
   .handler(async ({ data }) => {
     const o = await zite.orders.findOne({ filters: { orderCode: data.code.trim().toUpperCase() } });
@@ -183,7 +183,7 @@ export const lookupOrder = signedInFn({ method: 'GET', description: 'Tra cứu t
     };
   });
 
-export const logConsultation = signedInFn({ method: 'POST', description: 'Lưu lịch sử tư vấn AI (tìm kiếm thông minh) cho người đã đăng nhập' })
+export const logConsultation = publicFn({ method: 'POST', description: 'Lưu lịch sử tư vấn AI (tìm kiếm thông minh) cho người đã đăng nhập' })
   .validator(z.object({ query: z.string().max(500), summary: z.string().max(1000) }))
   .handler(async ({ data, context }) => {
     if (!context.user) return { ok: false };
@@ -205,7 +205,7 @@ export const clearMyConsultations = signedInFn({ method: 'POST', description: 'X
     return { deleted: records.length };
   });
 
-export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu hỏi cho trợ lý AI Liti và chờ câu trả lời' })
+export const askLiti = publicFn({ method: 'POST', description: 'Gửi câu hỏi cho trợ lý AI Liti và chờ câu trả lời' })
   .validator(z.object({ messages: z.array(z.object({ role: z.enum(['user', 'ai']), text: z.string().max(1000) })).min(1).max(20), season: z.string().max(40).nullish() }))
   .handler(async ({ data, context }) => {
     const season = data.season
@@ -227,7 +227,7 @@ export const askLiti = signedInFn({ method: 'POST', description: 'Gửi câu h�
     throw new ZiteError('RATE_LIMITED', 'Liti đang bận, bạn thử lại sau ít phút nhé!');
   });
 
-export const requestSeller = signedInFn({ method: 'POST', description: 'Khách để lại câu hỏi để người bán liên hệ lại' })
+export const requestSeller = publicFn({ method: 'POST', description: 'Khách để lại câu hỏi để người bán liên hệ lại' })
   .validator(z.object({
     name: z.string().trim().min(1, { error: 'Bạn cho Liti xin tên nha' }).max(100),
     phone: z.string().trim().regex(/^\+?[\d\s.-]{9,15}$/, { error: 'Số điện thoại chưa đúng' }),
