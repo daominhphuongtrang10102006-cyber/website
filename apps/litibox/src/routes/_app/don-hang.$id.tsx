@@ -138,8 +138,9 @@ function OrderPage() {
   setShowPaymentSuccess(true);
 
   const timer = window.setTimeout(() => {
-    setShowPaymentSuccess(false);
-  }, 2000);
+  setShowPaymentSuccess(false);
+  window.location.href = `/don-hang/${id}`;
+}, 2000);
 
   return () => window.clearTimeout(timer);
 }, [order.paymentStatus]);
